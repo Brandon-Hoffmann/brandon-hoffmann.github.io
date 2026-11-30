@@ -1,0 +1,1297 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Potomac Archives, Private Home Documentation</title>
+    <meta name="description" content="Potomac Archives creates a private photographic record and itemized inventory of fine homes in Potomac, Bethesda, Chevy Chase, and Washington, DC, held in encrypted storage and sent to you for safekeeping." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f6f2ea;
+        --bg-raised: #fffdf8;
+        --ink: #1c1a17;
+        --ink-soft: #4c463e;
+        --ink-faint: #7d7466;
+        --line: #ddd3c0;
+        --brass: #96762f;
+        --brass-soft: #b08d4f;
+        --dark-band: #16130f;
+        --dark-band-ink: #ece5d5;
+        --dark-band-soft: #b7ab93;
+        --card-shadow: 0 18px 44px rgba(28, 24, 16, 0.10);
+        --hero-veil: linear-gradient(180deg, rgba(12,10,8,0.52) 0%, rgba(12,10,8,0.34) 42%, rgba(12,10,8,0.66) 100%);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --bg: #131110;
+          --bg-raised: #1c1916;
+          --ink: #ede6d8;
+          --ink-soft: #c6bba6;
+          --ink-faint: #948a76;
+          --line: #38322a;
+          --brass: #c8a45e;
+          --brass-soft: #c8a45e;
+          --dark-band: #0c0a08;
+          --dark-band-ink: #ece5d5;
+          --dark-band-soft: #b7ab93;
+          --card-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Jost", "Avenir Next", "Segoe UI", sans-serif;
+        font-weight: 300;
+        font-size: 1.0625rem;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      img { display: block; max-width: 100%; }
+      a { color: var(--brass); }
+      ::selection { background: var(--brass); color: #fff; }
+
+      .serif { font-family: "Cormorant Garamond", "Libre Caslon Text", Georgia, serif; }
+
+      /* ---------- Header ---------- */
+      header {
+        position: fixed;
+        inset: 0 0 auto 0;
+        z-index: 50;
+        transition: background 0.35s ease, box-shadow 0.35s ease;
+      }
+      header.scrolled {
+        background: color-mix(in srgb, var(--bg) 92%, transparent);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 1px 0 var(--line);
+      }
+      header.scrolled .wordmark, header.scrolled nav a { color: var(--ink); }
+      header.scrolled .nav-cta { border-color: var(--brass); color: var(--brass); }
+      .header-inner {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0.65rem 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .wordmark {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 600;
+        font-size: 1.3rem;
+        letter-spacing: 0.22em;
+        color: #f3ecdd;
+        text-decoration: none;
+        white-space: nowrap;
+        padding: 0.45rem 0;
+      }
+      .wordmark span { color: var(--brass-soft); }
+      nav { display: flex; align-items: center; gap: 0.25rem; }
+      nav a {
+        color: #efe8d8;
+        text-decoration: none;
+        font-size: 0.82rem;
+        font-weight: 400;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        padding: 0.7rem 0.8rem;
+        min-height: 2.75rem;
+        display: inline-flex;
+        align-items: center;
+      }
+      nav a:hover { color: var(--brass-soft); }
+      .nav-cta {
+        border: 1px solid rgba(243, 236, 221, 0.65);
+        margin-left: 0.5rem;
+      }
+      .nav-cta:hover { border-color: var(--brass-soft); }
+      @media (max-width: 760px) {
+        nav a:not(.nav-cta) { display: none; }
+        .header-inner { padding: 0.55rem 0.9rem; }
+        .wordmark { font-size: 1rem; letter-spacing: 0.13em; }
+        .nav-cta { margin-left: 0; padding: 0.6rem 0.7rem; font-size: 0.76rem; letter-spacing: 0.1em; }
+      }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        position: relative;
+        min-height: 94svh;
+        display: flex;
+        align-items: stretch;
+        color: #f5efe1;
+        overflow: hidden;
+      }
+      .hero img.bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 38%;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--hero-veil);
+      }
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 1240px;
+        margin: 0 auto;
+        width: 100%;
+        padding: 6.8rem 1.25rem 2.4rem;
+        display: flex;
+        flex-direction: column;
+      }
+      .hero .locale {
+        font-size: 0.85rem;
+        letter-spacing: 0.34em;
+        text-transform: uppercase;
+        color: #d9c491;
+        margin: auto 0 0;
+        padding-top: 2.5rem;
+        font-weight: 400;
+        text-align: center;
+        width: 100%;
+        align-self: center;
+      }
+      .hero h1 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 500;
+        font-size: clamp(2.7rem, 6.4vw, 4.9rem);
+        line-height: 1.04;
+        margin: 0 0 1.3rem;
+        max-width: 13.5em;
+      }
+      .hero h1 em { font-style: italic; color: #e6d3a3; }
+      .hero p.lede {
+        font-size: clamp(1.05rem, 2vw, 1.28rem);
+        font-weight: 300;
+        max-width: 37em;
+        margin: 0 0 2.2rem;
+        color: #efe9db;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85), 0 2px 6px rgba(0, 0, 0, 0.65), 0 4px 18px rgba(0, 0, 0, 0.55), 0 0 32px rgba(0, 0, 0, 0.4);
+      }
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.9rem;
+        justify-content: center;
+        width: 100%;
+        margin-bottom: 2.2rem;
+      }
+      .hero-actions .btn {
+        flex: 1 1 0;
+        max-width: 21rem;
+      }
+      @media (max-width: 760px) {
+        .hero-actions { justify-content: center; }
+        .hero-actions .btn {
+          flex: 1 1 100%;
+          width: 100%;
+          max-width: 26rem;
+          height: 3.75rem;
+          min-height: 3.75rem;
+          max-height: 3.75rem;
+          margin-left: auto;
+          margin-right: auto;
+          padding: 0.4rem 1rem;
+          font-size: 0.82rem;
+          line-height: 1.25;
+          text-align: center;
+        }
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 3.25rem;
+        padding: 0.8rem 1.9rem;
+        font-family: "Jost", sans-serif;
+        font-size: 0.88rem;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        text-decoration: none;
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+      }
+      .btn-gold { background: #b08d4f; color: #171310; }
+      .btn-gold:hover { background: #c39f5c; }
+      .btn-ghost { border-color: rgba(245, 239, 225, 0.7); color: #f5efe1; background: transparent; }
+      .btn-ghost:hover { border-color: #e6d3a3; color: #e6d3a3; }
+      .btn-outline { border-color: var(--brass); color: var(--brass); background: transparent; }
+      .btn-outline:hover { background: var(--brass); color: #fff; }
+
+      /* ---------- Layout ---------- */
+      .wrap { max-width: 1240px; margin: 0 auto; padding: 0 1.25rem; }
+      section { padding: 4.5rem 0; }
+      .section-head { max-width: 46rem; margin-bottom: 3rem; }
+      .section-head h2 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 500;
+        font-size: clamp(2rem, 4.2vw, 3rem);
+        line-height: 1.12;
+        margin: 0 0 1rem;
+      }
+      .section-head p { color: var(--ink-soft); margin: 0; font-size: 1.1rem; }
+      .rule {
+        width: 3.4rem;
+        height: 1px;
+        background: var(--brass);
+        margin-bottom: 1.6rem;
+      }
+
+      /* ---------- Standards strip ---------- */
+      .standards {
+        border-bottom: 1px solid var(--line);
+        padding: 1.6rem 0;
+      }
+      .standards ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem 2.6rem;
+        justify-content: center;
+      }
+      .standards li {
+        font-size: 0.84rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        font-weight: 400;
+        color: var(--ink-soft);
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+      }
+      .standards li::before {
+        content: "";
+        width: 5px; height: 5px;
+        background: var(--brass);
+        transform: rotate(45deg);
+        flex: none;
+      }
+
+      /* ---------- Why ---------- */
+      .why-grid {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 3.5rem;
+        align-items: start;
+      }
+      @media (max-width: 880px) { .why-grid { grid-template-columns: 1fr; gap: 2.4rem; } }
+      .why-copy p { color: var(--ink-soft); margin: 0 0 1.2rem; font-size: 1.09rem; }
+      .why-copy p strong { color: var(--ink); font-weight: 500; }
+      .big-figure {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: clamp(3.4rem, 7vw, 5.2rem);
+        font-weight: 500;
+        line-height: 1;
+        color: var(--ink);
+        margin: 0.4rem 0 0.4rem;
+      }
+      .big-figure em { color: var(--brass); font-style: normal; }
+      .figure-note { color: var(--ink-faint); font-size: 0.98rem; max-width: 30em; }
+      .limits {
+        background: var(--bg-raised);
+        border: 1px solid var(--line);
+        box-shadow: var(--card-shadow);
+        padding: 1.9rem 2rem;
+      }
+      .limits h3 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 600;
+        font-size: 1.45rem;
+        margin: 0 0 0.4rem;
+      }
+      .limits > p { color: var(--ink-soft); margin: 0 0 1.2rem; font-size: 0.99rem; }
+      .limits table { width: 100%; border-collapse: collapse; }
+      .limits td {
+        padding: 0.62rem 0;
+        border-top: 1px solid var(--line);
+        font-size: 1rem;
+      }
+      .limits tr:first-child td { border-top: none; }
+      .limits td:last-child {
+        text-align: right;
+        font-weight: 500;
+        color: var(--ink);
+        white-space: nowrap;
+        padding-left: 1rem;
+      }
+      .limits .fineprint { margin: 1.1rem 0 0; font-size: 0.86rem; color: var(--ink-faint); }
+
+      /* ---------- Process ---------- */
+      .process-grid {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 3.5rem;
+        align-items: stretch;
+      }
+      @media (max-width: 880px) { .process-grid { grid-template-columns: 1fr; } }
+      .process-photo { min-height: 26rem; }
+      .process-photo img {
+        width: 100%; height: 100%;
+        object-fit: cover;
+      }
+      .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+      .steps li {
+        display: grid;
+        grid-template-columns: 4.2rem 1fr;
+        gap: 1.2rem;
+        padding: 1.7rem 0;
+        border-top: 1px solid var(--line);
+      }
+      .steps li:first-child { border-top: none; padding-top: 0.4rem; }
+      .steps .num {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 2.5rem;
+        font-weight: 500;
+        color: var(--brass);
+        line-height: 1;
+      }
+      .steps h3 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 600;
+        font-size: 1.5rem;
+        margin: 0 0 0.35rem;
+      }
+      .steps p { margin: 0; color: var(--ink-soft); }
+
+      /* ---------- Vault (dark band) ---------- */
+      .vault {
+        background: var(--dark-band);
+        color: var(--dark-band-ink);
+      }
+      .vault .section-head p { color: var(--dark-band-soft); }
+      .vault-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 3.5rem;
+        align-items: center;
+      }
+      @media (max-width: 880px) { .vault-grid { grid-template-columns: 1fr; } }
+      .vault-points { list-style: none; margin: 0; padding: 0; }
+      .vault-points li { padding: 1.35rem 0; border-top: 1px solid #37312a; }
+      .vault-points li:first-child { border-top: none; padding-top: 0; }
+      .vault-points h3 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 600;
+        font-size: 1.45rem;
+        margin: 0 0 0.3rem;
+        color: var(--dark-band-ink);
+      }
+      .vault-points p { margin: 0; color: var(--dark-band-soft); }
+      .vault-photo img { width: 100%; height: 100%; object-fit: cover; min-height: 22rem; }
+
+      /* ---------- Collections ---------- */
+      .collections-grid {
+        display: grid;
+        grid-template-columns: 0.95fr 1.05fr;
+        gap: 3.5rem;
+        align-items: center;
+      }
+      @media (max-width: 880px) { .collections-grid { grid-template-columns: 1fr; } }
+      .collections-photo img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+      .collection-tags {
+        display: flex; flex-wrap: wrap; gap: 0.55rem;
+        margin: 1.4rem 0 0; padding: 0; list-style: none;
+      }
+      .collection-tags li {
+        border: 1px solid var(--line);
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-weight: 400;
+        color: var(--ink-soft);
+      }
+      .collections-copy p { color: var(--ink-soft); margin: 0 0 1.1rem; font-size: 1.09rem; }
+      .collections-copy p strong { color: var(--ink); font-weight: 500; }
+
+      /* ---------- Pricing ---------- */
+      .pricing { background: var(--bg-raised); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      @media (prefers-color-scheme: dark) { .pricing { background: #17140f; } }
+      .tiers {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.4rem;
+        align-items: stretch;
+      }
+      @media (max-width: 920px) { .tiers { grid-template-columns: 1fr; } }
+      .tier {
+        border: 1px solid var(--line);
+        background: var(--bg);
+        padding: 2.3rem 2rem 2rem;
+        display: flex;
+        flex-direction: column;
+      }
+      @media (prefers-color-scheme: dark) { .tier { background: var(--bg-raised); } }
+      .tier.featured {
+        border-color: var(--brass);
+        box-shadow: var(--card-shadow);
+        position: relative;
+      }
+      .tier .tier-flag {
+        position: absolute;
+        top: -0.72rem; left: 2rem;
+        background: var(--brass);
+        color: #fff;
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        padding: 0.28rem 0.8rem;
+      }
+      .tier h3 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 600;
+        font-size: 1.75rem;
+        margin: 0 0 0.2rem;
+      }
+      .tier .price {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 2.5rem;
+        font-weight: 500;
+        margin: 0.5rem 0 0.1rem;
+      }
+      .tier .price small {
+        font-family: "Jost", sans-serif;
+        font-size: 0.82rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-faint);
+        display: block;
+        margin-bottom: 0.15rem;
+      }
+      .tier .tier-sub { color: var(--ink-soft); margin: 0 0 1.3rem; font-size: 0.99rem; }
+      .tier ul { list-style: none; margin: 0 0 1.8rem; padding: 0; }
+      .tier li {
+        padding: 0.5rem 0 0.5rem 1.45rem;
+        position: relative;
+        color: var(--ink-soft);
+        font-size: 0.99rem;
+        border-top: 1px solid var(--line);
+      }
+      .tier li:first-child { border-top: none; }
+      .tier li::before {
+        content: "";
+        position: absolute;
+        left: 0.1rem; top: 1.02rem;
+        width: 5px; height: 5px;
+        background: var(--brass);
+        transform: rotate(45deg);
+      }
+      .tier .btn { margin-top: auto; width: 100%; }
+      .update-band {
+        margin-top: 1.4rem;
+        border: 1px solid var(--line);
+        padding: 1.8rem 2rem;
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        gap: 1.2rem 2.5rem;
+        align-items: center;
+        background: var(--bg);
+      }
+      @media (prefers-color-scheme: dark) { .update-band { background: var(--bg-raised); } }
+      @media (max-width: 720px) { .update-band { grid-template-columns: 1fr; } }
+      .update-band h3 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 600;
+        font-size: 1.6rem;
+        margin: 0 0 0.3rem;
+      }
+      .update-band p { margin: 0; color: var(--ink-soft); }
+      .update-price {
+        text-align: right;
+      }
+      .update-price .amount {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 2.4rem;
+        font-weight: 500;
+        line-height: 1;
+        display: block;
+      }
+      .update-price .per {
+        font-size: 0.82rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-faint);
+        display: block;
+        margin-top: 0.3rem;
+      }
+      @media (max-width: 720px) { .update-price { text-align: left; } }
+      .tier .tier-diff {
+        font-size: 0.88rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-weight: 500;
+        color: var(--brass);
+        margin: 0 0 0.9rem;
+      }
+      .pricing-note {
+        margin: 1.6rem 0 0;
+        color: var(--ink-faint);
+        font-size: 0.95rem;
+        max-width: 52em;
+      }
+
+      /* ---------- Mobile list alignment ----------
+         One shared alignment for every list on small screens, so the
+         bullet points line up the same way in all four list sections
+         (standards strip, process steps, vault points, pricing tiers):
+         markers sit in a fixed left-hand column, text starts at one
+         common indent, and wrapped lines hang under the text, never
+         under the marker. */
+      @media (max-width: 760px) {
+        .standards ul {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 0.7rem;
+          justify-content: stretch;
+        }
+        .standards li {
+          display: grid;
+          grid-template-columns: 0.9rem 1fr;
+          align-items: center;
+          gap: 0.55rem;
+          width: 100%;
+          text-align: left;
+        }
+        .standards li::before { justify-self: center; }
+        .steps li {
+          grid-template-columns: 3.4rem 1fr;
+          gap: 1rem;
+        }
+        .vault-points li { padding-left: 0; padding-right: 0; }
+        .tier { padding-left: 1.5rem; padding-right: 1.5rem; }
+        .tier li { padding-left: 1.45rem; }
+        .tier li::before { left: 0.1rem; }
+        .collection-tags { justify-content: flex-start; }
+      }
+
+      /* ---------- Contact ---------- */
+      .contact { position: relative; overflow: hidden; }
+      .contact .bg-photo {
+        position: absolute; inset: 0;
+        width: 100%; height: 100%;
+        object-fit: cover;
+        opacity: 0.16;
+      }
+      @media (prefers-color-scheme: dark) { .contact .bg-photo { opacity: 0.12; } }
+      .contact-inner { position: relative; z-index: 1; }
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 3.5rem;
+        align-items: start;
+      }
+      @media (max-width: 880px) { .contact-grid { grid-template-columns: 1fr; } }
+      .contact-copy p { color: var(--ink-soft); margin: 0 0 1.1rem; font-size: 1.09rem; }
+      .contact-copy .areas {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.5rem;
+        font-style: italic;
+        color: var(--ink);
+        margin-top: 1.6rem;
+      }
+      form {
+        background: var(--bg-raised);
+        border: 1px solid var(--line);
+        box-shadow: var(--card-shadow);
+        padding: 2.1rem 2rem;
+      }
+      .field { margin-bottom: 1.15rem; }
+      .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+      @media (max-width: 560px) { .field-row { grid-template-columns: 1fr; } }
+      label {
+        display: block;
+        font-size: 0.8rem;
+        font-weight: 500;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin-bottom: 0.45rem;
+      }
+      input, select, textarea {
+        width: 100%;
+        font-family: "Jost", sans-serif;
+        font-size: 1rem;
+        font-weight: 300;
+        color: var(--ink);
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 0;
+        padding: 0.72rem 0.85rem;
+        min-height: 3rem;
+      }
+      textarea { min-height: 6.5rem; resize: vertical; }
+      input:focus, select:focus, textarea:focus {
+        outline: 2px solid var(--brass);
+        outline-offset: 1px;
+        border-color: var(--brass);
+      }
+      form .btn { width: 100%; }
+      form .btn[disabled] { opacity: 0.65; cursor: wait; }
+      .form-note { font-size: 0.9rem; color: var(--ink-faint); margin: 1rem 0 0; }
+      .form-status {
+        display: none;
+        margin-top: 1rem;
+        border: 1px solid var(--brass);
+        padding: 0.9rem 1.1rem;
+        font-size: 0.98rem;
+        color: var(--ink);
+      }
+      .form-status.show { display: block; }
+      .form-status.error { border-color: #a33b2e; }
+
+      /* ---------- FAQ ---------- */
+      .faq-list { list-style: none; margin: 0; padding: 0; max-width: 56rem; }
+      .faq-list li { padding: 1.5rem 0; border-top: 1px solid var(--line); }
+      .faq-list li:first-child { border-top: none; padding-top: 0; }
+      .faq-list h3 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 600;
+        font-size: 1.5rem;
+        margin: 0 0 0.4rem;
+      }
+      .faq-list p { margin: 0 0 0.8rem; color: var(--ink-soft); font-size: 1.05rem; max-width: 44em; }
+      .faq-list p:last-child { margin-bottom: 0; }
+
+      /* ---------- Sources (discreet, bottom of page) ---------- */
+      .sources { border-top: 1px solid var(--line); padding: 1.4rem 0 1.6rem; }
+      .sources-details { max-width: 56rem; }
+      .sources-details summary {
+        cursor: pointer;
+        list-style: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        font-size: 0.78rem;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--ink-faint);
+        padding: 0.4rem 0;
+        min-height: 2.25rem;
+      }
+      .sources-details summary::-webkit-details-marker { display: none; }
+      .sources-details summary::after {
+        content: "";
+        width: 6px; height: 6px;
+        border-right: 1px solid currentColor;
+        border-bottom: 1px solid currentColor;
+        transform: rotate(45deg) translateY(-2px);
+        transition: transform 0.2s ease;
+      }
+      .sources-details[open ] summary::after { transform: rotate(225deg) translateY(-1px); }
+      .sources-details summary:hover { color: var(--brass); }
+      .sources-details summary:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+      .sources-note { color: var(--ink-faint); margin: 0.2rem 0 0.9rem; font-size: 0.82rem; line-height: 1.55; }
+      .source-list { list-style: none; margin: 0; padding: 0; }
+      .source-list li {
+        padding: 0.45rem 0;
+        color: var(--ink-faint);
+        font-size: 0.82rem;
+        line-height: 1.55;
+      }
+      .source-list a { color: var(--ink-soft); font-weight: 400; text-decoration: none; }
+      .source-list a:hover { color: var(--brass); text-decoration: underline; }
+
+      /* ---------- Footer ---------- */
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 2.6rem 0 3rem;
+      }
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem 2.5rem;
+        justify-content: space-between;
+        align-items: baseline;
+      }
+      .footer-brand {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        font-size: 1.05rem;
+      }
+      footer p { margin: 0; color: var(--ink-faint); font-size: 0.92rem; max-width: 56em; }
+      .footer-fine { margin-top: 1.2rem; }
+
+      /* ---------- Reveal ----------
+         Content is visible by default. The script adds a brief fade as
+         sections enter the viewport, but nothing is ever gated on it. */
+      .reveal { opacity: 1; }
+      .reveal.pre { opacity: 0; transform: translateY(16px); transition: opacity 0.7s ease, transform 0.7s ease; }
+      .reveal.pre.in { opacity: 1; transform: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .reveal.pre { opacity: 1; transform: none; transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header id="site-header">
+      <div class="header-inner">
+        <a class="wordmark" href="#top">POTOMAC <span>ARCHIVES</span></a>
+        <nav aria-label="Primary">
+          <a href="#why">Why It Matters</a>
+          <a href="#process">The Process</a>
+          <a href="#vault">Kept Private</a>
+          <a href="#services">Services</a>
+          <a href="#faq">FAQ</a>
+          <a class="nav-cta" href="#contact">Consultation</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <div class="hero">
+        <img class="bg" src="images/bg.jpg" alt="A formal living room in a fine Potomac-area home, filled with art, antiques, and upholstered furniture" />
+        <div class="hero-content">
+          <h1>Everything you own, <em>on the record.</em></h1>
+          <p class="lede">
+            A private photographic record and itemized inventory of your home.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#contact">Request a Private Consultation</a>
+            <a class="btn btn-ghost" href="#services">View the Services</a>
+          </div>
+          <p class="locale">Potomac &middot; Bethesda &middot; Chevy Chase &middot; Washington, DC</p>
+        </div>
+      </div>
+
+      <!-- Why it matters -->
+      <section id="why">
+        <div class="wrap">
+          <div class="why-grid">
+            <div class="reveal">
+              <div class="rule"></div>
+              <div class="section-head" style="margin-bottom:1.4rem;">
+                <h2>Insurance pays for what you can prove.</h2>
+              </div>
+              <div class="why-copy">
+                <p>
+                  After a fire, a flood, or a theft, a complete record is what supports your
+                  claim, piece by piece. <strong>Only a minority of homeowners
+                  have an inventory.</strong> We build yours.
+                </p>
+              </div>
+            </div>
+            <div class="reveal">
+              <p class="big-figure">50–<em>70%</em></p>
+              <p class="figure-note">
+                Contents coverage (Coverage C) on a $1,000,000 home. Your record is the documentation that supports the claim.
+              </p>
+              <div class="limits" style="margin-top:1.8rem;">
+                <h3>The caps worth knowing</h3>
+                <p>On a standard policy, specific categories are capped, whatever the total coverage. High-value policies for luxury residences set their own, often higher, category limits, so the amounts below are standard-policy examples, not the limits on a luxury policy:</p>
+                <table>
+                  <tr><td>Jewelry, theft</td><td>$1,000 – $2,500</td></tr>
+                  <tr><td>Firearms</td><td>$2,000 – $2,500</td></tr>
+                  <tr><td>Silverware</td><td>$2,500</td></tr>
+                  <tr><td>Cash</td><td>$200</td></tr>
+                </table>
+                <p class="fineprint">
+                  Your record flags the pieces above the caps in your own policy, whatever they are, so your agent can schedule them properly.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Process -->
+      <section id="process" style="padding-top:1rem;">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div class="rule"></div>
+            <h2>Photographed around your schedule.</h2>
+            <p>Every engagement is photographed around your schedule, room by room in a fixed order.</p>
+          </div>
+          <div class="process-grid">
+            <div class="process-photo reveal">
+              <img src="images/process-photo-reveal.jpg" alt="A sweeping marble staircase with wrought-iron railings and a crystal chandelier in a grand foyer" loading="lazy" />
+            </div>
+            <ol class="steps reveal">
+              <li>
+                <span class="num">01</span>
+                <div>
+                  <h3>The private consultation</h3>
+                  <p>We walk your home together, agree on scope and privacy, and confirm your price in writing.</p>
+                </div>
+              </li>
+              <li>
+                <span class="num">02</span>
+                <div>
+                  <h3>Documentation day</h3>
+                  <p>Every wall, then furniture and fixtures, then individual pieces, room by room in a fixed order. The Complete Record is scheduled over two days.</p>
+                </div>
+              </li>
+              <li>
+                <span class="num">03</span>
+                <div>
+                  <h3>Itemization &amp; review</h3>
+                  <p>The written inventory, built from the photographs and checked a second time, room by room.</p>
+                </div>
+              </li>
+              <li>
+                <span class="num">04</span>
+                <div>
+                  <h3>Delivery, by email</h3>
+                  <p>Your completed record is sent to you by email, ready to forward to your insurance agent or keep with your own files.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- Vault -->
+      <section class="vault" id="vault">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div class="rule"></div>
+            <h2>Kept private, in encrypted storage.</h2>
+            <p>Your record is held in encrypted storage, then sent to you for safekeeping.</p>
+          </div>
+          <div class="vault-grid">
+            <ul class="vault-points reveal">
+              <li>
+                <h3>Held in encrypted storage</h3>
+                <p>While we build it, your photographs and written inventory are held in encrypted storage, private to your household.</p>
+              </li>
+              <li>
+                <h3>Sent to you for safekeeping</h3>
+                <p>When it is complete, we send you the record by email, for you to keep for safekeeping with your own files.</p>
+              </li>
+              <li>
+                <h3>Yours to share, as you choose</h3>
+                <p>From your own copy, you can forward the record to your insurance agent, executor, or estate attorney whenever you need to.</p>
+              </li>
+              <li>
+                <h3>Discretion, as a matter of routine</h3>
+              </li>
+            </ul>
+            <div class="vault-photo reveal">
+              <img src="images/vault-photo-reveal.jpg" alt="A private home library with floor-to-ceiling dark wood shelves, leather chair, and warm lamplight" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Collections -->
+      <section id="collections">
+        <div class="wrap">
+          <div class="collections-grid">
+            <div class="collections-photo reveal">
+              <img src="images/collections-photo-reveal.jpg" alt="A private wine cellar with floor-to-ceiling wooden racks of bottles behind glass doors" loading="lazy" />
+            </div>
+            <div class="collections-copy reveal">
+              <div class="rule"></div>
+              <div class="section-head" style="margin-bottom:1.2rem;">
+                <h2>Collections, documented piece by piece.</h2>
+              </div>
+              <p>
+                The pieces that matter most are rarely the furniture: the cellar, the safe,
+                the gallery wall, the watch box. At the Complete Record level, each is documented
+                <strong>individually</strong>.
+              </p>
+              <ul class="collection-tags">
+                <li>Wine</li>
+                <li>Fine Art</li>
+                <li>Jewelry</li>
+                <li>Watches</li>
+                <li>Firearms</li>
+                <li>Silver</li>
+                <li>Instruments</li>
+                <li>Antiques</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing -->
+      <section class="pricing" id="services">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div class="rule"></div>
+            <h2>The services</h2>
+            <p>Two records, at two depths, and one add-on for the stories behind your pieces. Final pricing is confirmed at your consultation.</p>
+          </div>
+          <div class="tiers">
+            <article class="tier reveal">
+              <p class="tier-diff">Photographs only</p>
+              <h3>House Record</h3>
+              <p class="price"><small>Beginning at</small>$2,500</p>
+              <p class="tier-sub">Your home and its contents, photographed room by room, exactly as they stand.</p>
+              <ul>
+                <li>Every room photographed wall by wall</li>
+                <li>Furniture, fixtures, and visible contents captured in place</li>
+                <li>Rooms and contents photographed in place, exactly as they stand</li>
+                <li>A flag list of items that may exceed policy sub-limits</li>
+                <li>Delivered by email</li>
+              </ul>
+              <button class="btn btn-outline" type="button" data-service="House Record">Request This Service</button>
+            </article>
+            <article class="tier featured reveal">
+              <span class="tier-flag">Full Itemized Inventory</span>
+              <p class="tier-diff">Photographs + written inventory</p>
+              <h3>Complete Record</h3>
+              <p class="price"><small>Beginning at</small>$4,500</p>
+              <p class="tier-sub">Everything in the House Record, plus the written inventory insurers and estate attorneys work from. Scheduled over two days.</p>
+              <ul>
+                <li>Scheduled over two days, please plan for two separate documentation days</li>
+                <li>Everything in the House Record</li>
+                <li>Item-by-item written inventory: description, brand, model, and serial number for significant pieces</li>
+                <li>Cabinets, closets, and drawers opened and recorded, as agreed</li>
+                <li>Collections documented piece by piece</li>
+                <li>Receipts, certificates, and appraisals photographed and attached to each item's entry</li>
+                <li>Delivered by email</li>
+              </ul>
+              <button class="btn btn-gold" type="button" data-service="Complete Record">Request This Service</button>
+            </article>
+            <article class="tier reveal">
+              <p class="tier-diff">Add-on, history &amp; story</p>
+              <h3>Provenance</h3>
+              <p class="price"><small>Add-on, beginning at</small>$1,200</p>
+              <p class="tier-sub">The history behind the pieces that carry meaning, added to either record above.</p>
+              <ul>
+                <li>A recorded conversation with the family member who knows each piece best</li>
+                <li>Where each piece came from, who owned it before, and how it came to your family</li>
+                <li>Stories and intended heirs attached to each piece in your record</li>
+                <li>Deepens the record you already have, paired with the photography in either record</li>
+                <li>Added to either the House Record or the Complete Record</li>
+              </ul>
+              <button class="btn btn-outline" type="button" data-service="Provenance">Request This Add-On</button>
+            </article>
+          </div>
+          <div class="update-band reveal">
+            <div>
+              <h3>The Annual Update</h3>
+              <p>Once a year we return to photograph new purchases, note changes, and bring your archive current. Your updated record is sent to you by email for safekeeping.</p>
+            </div>
+            <div class="update-price">
+              <span class="amount">$495</span>
+              <span class="per">Per year</span>
+            </div>
+            <button class="btn btn-outline" type="button" data-service="Annual Update">Ask About the Plan</button>
+          </div>
+          <p class="pricing-note">
+            Large garages, workshops, outbuildings, and extensive collections are quoted as
+            additions at consultation.
+          </p>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="contact" id="contact">
+        <img class="bg-photo" src="images/bg-photo.jpg" alt="" aria-hidden="true" loading="lazy" />
+        <div class="wrap contact-inner">
+          <div class="contact-grid">
+            <div class="contact-copy reveal">
+              <div class="rule"></div>
+              <div class="section-head" style="margin-bottom:1.2rem;">
+                <h2>Request a private consultation</h2>
+              </div>
+              <p>
+                Held in your home, by appointment.
+                Tell us a little about the property and we will reply personally.
+              </p>
+              <p>
+                Email us directly at <a href="mailto:potomacarchives@gmail.com">potomacarchives@gmail.com</a> with your name, community, service of interest, and a little about your home, or use the form and it will prepare that email for you.
+              </p>
+              <p class="areas">Serving Potomac, Bethesda, Chevy Chase &amp; Washington, DC</p>
+            </div>
+            <form id="consult-form" class="reveal" action="mailto:potomacarchives@gmail.com" method="post" enctype="text/plain" novalidate>
+              <div class="field-row">
+                <div class="field">
+                  <label for="f-name">Full name</label>
+                  <input id="f-name" name="Name" type="text" autocomplete="name" required />
+                </div>
+                <div class="field">
+                  <label for="f-phone">Phone <span style="text-transform:none; letter-spacing:0;">(optional)</span></label>
+                  <input id="f-phone" name="Phone" type="tel" autocomplete="tel" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="f-email">Email</label>
+                <input id="f-email" name="Email" type="email" autocomplete="email" required />
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="f-area">Community</label>
+                  <select id="f-area" name="Community">
+                    <option>Potomac</option>
+                    <option>Bethesda</option>
+                    <option>Chevy Chase</option>
+                    <option>Washington, DC</option>
+                    <option>Elsewhere in the Washington area</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="f-service">Service of interest</label>
+                  <select id="f-service" name="Service">
+                    <option>House Record</option>
+                    <option>Complete Record</option>
+                    <option>Provenance</option>
+                    <option>Annual Update</option>
+                    <option>Not sure yet</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="f-message">About your home</label>
+                <textarea id="f-message" name="Message" placeholder="Approximate size, collections of note, timing, whatever is useful."></textarea>
+              </div>
+              <button class="btn btn-gold" id="consult-submit" type="submit">Email Consultation Request</button>
+              <p class="form-note">Submitting opens your email program with your details addressed to potomacarchives@gmail.com, ready for you to press send there. We reply personally to every inquiry.</p>
+              <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+      <!-- FAQ -->
+      <section id="faq" style="padding-bottom:1rem;">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div class="rule"></div>
+            <h2>Frequently asked questions</h2>
+          </div>
+          <ul class="faq-list reveal">
+            <li>
+              <h3>What exactly do I receive?</h3>
+              <p>
+                A photographic record of your home, room by room, delivered to you by email. At the Complete Record
+                level you also receive a written, item-by-item inventory with description, brand,
+                model, and serial number for significant pieces, with receipts, certificates, and
+                appraisals you already hold photographed and attached to each entry. The record also flags pieces that exceed
+                standard policy sub-limits, so your agent can schedule them on an endorsement,
+                which itself requires documentation. And it is the same record your executor and
+                estate attorney will work from, so estate questions settle cleanly.
+              </p>
+            </li>
+            <li>
+              <h3>Is this an appraisal?</h3>
+              <p>
+                No. Potomac Archives is a documentation service: we photograph and itemize
+                property, and we do not assign values. If you need a valuation, for an insurance
+                schedule, an estate, or a sale, your record gives an independent appraiser a
+                complete, organized starting point, and Maryland probate practice relies on
+                independent appraisals for household contents.
+              </p>
+            </li>
+            <li>
+              <h3>Who can see my record?</h3>
+              <p>
+                While we build it, your record is held in encrypted storage. When it is
+                complete, we send it to you by email for safekeeping. You keep your copy and
+                share it only as you choose, with your insurance agent, executor, or estate
+                attorney.
+              </p>
+            </li>
+            <li>
+              <h3>Will you open cabinets, closets, and drawers?</h3>
+              <p>
+                At the Complete Record level, and always as agreed with you in advance. The
+                House Record photographs each room exactly as it stands. At either level,
+                valuable pieces are handled only with your permission, and any room or piece
+                you set aside remains exactly as you leave it.
+              </p>
+            </li>
+            <li>
+              <h3>How long does the whole process take?</h3>
+              <p>
+                It is photographed around your schedule. After the in-home consultation,
+                documentation is completed room by room in a fixed order, at times that work
+                for your household, the written inventory is built from the photographs and
+                checked a second time, and your record is then delivered to you by email. The Complete Record ($4,500) is a two-day
+                engagement, please expect documentation to be scheduled over two separate
+                days.
+              </p>
+            </li>
+            <li>
+              <h3>How is the final price set?</h3>
+              <p>
+                The House Record begins at $2,500 and the Complete Record at $4,500, scheduled over two days. Your final
+                price is confirmed in writing at the consultation, before any photography is
+                scheduled, based on the size of the home, the number of rooms, and the depth of
+                your collections. Provenance can be added to either record from $1,200, and large
+                garages, workshops, outbuildings, and extensive collections are quoted as
+                additions at the consultation.
+              </p>
+            </li>
+            <li>
+              <h3>How do I keep the record current?</h3>
+              <p>
+                Through the Annual Update, at $495 per year. Once a year we return in person to
+                photograph new purchases, note removals and changes, update the written inventory
+                for Complete Record clients, and bring the archive current. Your updated record
+                is sent to you by email for safekeeping.
+              </p>
+            </li>
+            <li>
+              <h3>Which areas do you serve?</h3>
+              <p>
+                Potomac, Bethesda, and Chevy Chase in Maryland, and Washington, DC. If your home
+                sits elsewhere in the Washington area, note it on the consultation form and we
+                will reply personally.
+              </p>
+            </li>
+            <li>
+              <h3>How do we begin?</h3>
+              <p>
+                With a private consultation in your home, by appointment.
+                We walk the property together and agree on scope and privacy expectations. Every
+                engagement then begins with a written privacy agreement, signed before a single
+                photograph is taken.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <!-- Sources: discreet fine print at the foot of the page -->
+      <section class="sources" id="sources" aria-label="Sources">
+        <div class="wrap">
+          <details class="sources-details">
+            <summary>Sources &amp; source materials</summary>
+            <p class="sources-note">Statements on this page rest on the published guidance below.</p>
+            <ol class="source-list">
+              <li><a href="https://www.iii.org/article/how-much-homeowners-insurance-do-i-need" target="_blank" rel="noopener">Insurance Information Institute, “How much homeowners insurance do I need?”</a>. Coverage C: personal property coverage typically 50–70% of dwelling coverage.</li>
+              <li><a href="https://www.iii.org/article/how-to-create-a-home-inventory" target="_blank" rel="noopener">Insurance Information Institute, “How to create a home inventory”</a>. Room-by-room record with photographs, descriptions, make and model, serial numbers, and receipts or appraisals.</li>
+              <li><a href="https://legalclarity.org/what-is-a-sublimit-in-insurance-and-how-does-it-affect-coverage/" target="_blank" rel="noopener">LegalClarity, “What Is a Sublimit in Insurance and How It Affects Claims”</a>. Standard HO-3 special limits of liability.</li>
+              <li><a href="http://www.rmiia.org/Homeowners/Walking_Through_Your_Policy/Home_Inventory.asp" target="_blank" rel="noopener">Rocky Mountain Insurance Information Association, “How to Create a Home Inventory”</a>. NAIC survey on how many Americans keep a home inventory.</li>
+            </ol>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="footer-inner">
+          <span class="footer-brand">POTOMAC ARCHIVES</span>
+          <p>&copy; 2026 Potomac Archives &middot; Potomac, Maryland</p>
+        </div>
+        <p class="footer-fine">
+          Potomac Archives is a documentation service. Nothing on this page is insurance advice;
+          coverage figures reflect standard policy structures and published guidance. Your own
+          policy governs your coverage.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        // Header state on scroll
+        var header = document.getElementById('site-header');
+        function onScroll() {
+          if (window.scrollY > window.innerHeight * 0.72) {
+            header.classList.add('scrolled');
+          } else {
+            header.classList.remove('scrolled');
+          }
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        // Reveal on scroll: content is visible by default; the hidden
+        // pre-state is applied only here, one frame before observing, and
+        // a failsafe reveals everything shortly after regardless.
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+        function revealAll() {
+          revealEls.forEach(function (el) { el.classList.add('in'); });
+        }
+        if (reduced || !('IntersectionObserver' in window)) {
+          // No pre-state applied; everything simply stays visible.
+        } else {
+          revealEls.forEach(function (el) { el.classList.add('pre'); });
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in');
+                io.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.1, rootMargin: '0px 0px 12% 0px' });
+          revealEls.forEach(function (el) { io.observe(el); });
+          setTimeout(revealAll, 2500);
+        }
+
+        // Tier buttons preselect the service in the form
+        var serviceSelect = document.getElementById('f-service');
+        document.querySelectorAll('[data-service]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            serviceSelect.value = btn.getAttribute('data-service');
+            document.getElementById('contact').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+            setTimeout(function () { document.getElementById('f-name').focus({ preventScroll: true }); }, reduced ? 0 : 650);
+          });
+        });
+
+        // Consultation form -> prepares an email to
+        // potomacarchives@gmail.com with the visitor's details filled in.
+        // The visitor presses send in their own email program to deliver it.
+        var form = document.getElementById('consult-form');
+        var status = document.getElementById('form-status');
+        var submitBtn = document.getElementById('consult-submit');
+        function showStatus(text, isError) {
+          status.textContent = text;
+          status.classList.add('show');
+          status.classList.toggle('error', !!isError);
+        }
+        form.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var name = document.getElementById('f-name').value.trim();
+          var email = document.getElementById('f-email').value.trim();
+          var phone = document.getElementById('f-phone').value.trim();
+          var area = document.getElementById('f-area').value;
+          var service = document.getElementById('f-service').value;
+          var message = document.getElementById('f-message').value.trim();
+
+          if (!name || !email || email.indexOf('@') === -1 || email.indexOf('.') === -1) {
+            showStatus('Please add your name and a valid email address so we can reply.', true);
+            return;
+          }
+          var subject = 'Consultation Request: ' + name + ' (' + service + ')';
+          var lines = [
+            'Name: ' + name,
+            'Email: ' + email,
+            'Phone: ' + (phone || 'Not provided'),
+            'Community: ' + area,
+            'Service of interest: ' + service,
+            '',
+            'About your home:',
+            message || 'Not provided'
+          ];
+          var href = 'mailto:potomacarchives@gmail.com'
+            + '?subject=' + encodeURIComponent(subject)
+            + '&body=' + encodeURIComponent(lines.join('\n'));
+          window.location.href = href;
+          showStatus('Thank you, ' + name.split(' ')[0] + '. Your email program should now open with your request addressed to potomacarchives@gmail.com, ready for you to press send there. If it does not open, email us directly at potomacarchives@gmail.com.', false);
+        });
+      })();
+    </script>
+  </body>
+</html>
