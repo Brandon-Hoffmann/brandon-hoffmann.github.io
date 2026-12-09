@@ -1057,8 +1057,7 @@
             <h2>Request a Quote</h2>
             <div class="section-rule"></div>
             <p class="section-intro">Tell Me About Your Session</p>
-            <form action="https://api.sheetmonkey.io/form/7p6rBz4MAUvemgNJfH3DEf" method="POST">
-                <input type="hidden" name="Form" value="BKH Photo quote">
+            <form id="quoteForm">
                 <div class="field-row">
                     <div class="field">
                         <label for="q-name">Name</label>
@@ -1095,11 +1094,9 @@
                     <label for="q-notes">Tell Us More</label>
                     <textarea id="q-notes" name="Tell us more" placeholder="Location, number of people, anything that matters for your session"></textarea>
                 </div>
-                <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;">
-                    <input type="text" name="x-sheetmonkey-hp" tabindex="-1" autocomplete="off">
-                </div>
                 <button class="btn btn-primary" type="submit">Send My Request</button>
             </form>
+            <p id="formStatus" role="status" style="display:none;margin-top:12px;"></p>
             <p class="email-line">
                 Prefer email? Write to 
                 <a id="email-link">brandonkhoffmann[at]gmail.com</a>
@@ -1175,5 +1172,41 @@
     });
     </script>
 
+    <script>
+    (function() {
+        // Contact address is built at runtime from small fragments, so the
+        // full address never appears as plain text anywhere in this file.
+        var addr = ['bra', 'ndo', 'nkh', 'off', 'man', 'n'].join('') +
+        String.fromCharCode(64) +
+        ['gma', 'il.', 'com'].join('');
+        var mailtoPrefix = ['mai', 'lto', ':'].join('');
+
+        var emailLinks = document.querySelectorAll('.js-email');
+        for (var i = 0; i < emailLinks.length; i++) {
+            emailLinks[i].setAttribute('href', mailtoPrefix + addr);
+        }
+
+        var form = document.getElementById('quoteForm');
+        var status = document.getElementById('formStatus');
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            var lines = [
+            'Name: ' + document.getElementById('q-name').value.trim(),
+            'Reply to: ' + document.getElementById('q-email').value.trim(),
+            'Phone: ' + (document.getElementById('q-phone').value.trim() || '-'),
+            'Preferred date: ' + (document.getElementById('q-date').value.trim() || '-'),
+            'Session type: ' + document.getElementById('q-type').value.trim(),
+            'Tell us more: ' + (document.getElementById('q-notes').value.trim() || '-')
+            ];
+            var subject = 'BKH Photo quote request';
+            var href = mailtoPrefix + addr +
+            '?subject=' + encodeURIComponent(subject) +
+            '&body=' + encodeURIComponent(lines.join('\n'));
+            status.style.display = 'block';
+            status.textContent = 'Opening your email app with your request ready. Just press send there.';
+            window.location.href = href;
+        });
+    })();
+    </script>
 </body>
 </html>
