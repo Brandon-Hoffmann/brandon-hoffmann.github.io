@@ -149,12 +149,12 @@
     <h1>Riot<br>Gum</h1>
     <p class="tagline">For the doers.</p>
     <p class="sub">Coming soon.</p>
-    <form action="https://api.sheetmonkey.io/form/7p6rBz4MAUvemgNJfH3DEf" method="POST">
-      <input type="hidden" name="Form" value="Riot Gum signup">
-      <input type="email" name="Email" placeholder="Your email" required aria-label="Email address">
-      <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;"><input type="text" name="x-sheetmonkey-hp" tabindex="-1" autocomplete="off"></div>
+    <form id="notifyForm">
+      <input type="email" id="notify-email" name="Email" placeholder="Your email" required aria-label="Email address">
       <button class="btn" type="submit">Notify me</button>
     </form>
+    <p id="formStatus" role="status" style="display:none;margin-top:12px;"></p>
+    <p style="margin-top:16px;">Prefer email? <a class="js-email" href="#top">Email us directly</a></p>
     <p class="form-note">Be first to know when it launches.</p>
   </div>
 </main>
@@ -165,5 +165,38 @@
   </div>
 </footer>
 
+<script>
+  (function () {
+    // Contact address is built at runtime from small fragments, so the
+    // full address never appears as plain text anywhere in this file.
+    var addr = ['kar', 'lcr', 'eat', 'ive', 'stu', 'dio', 's'].join('') +
+      String.fromCharCode(64) +
+      ['gma', 'il.', 'com'].join('');
+    var mailtoPrefix = ['mai', 'lto', ':'].join('');
+
+    var emailLinks = document.querySelectorAll('.js-email');
+    for (var i = 0; i < emailLinks.length; i++) {
+      emailLinks[i].setAttribute('href', mailtoPrefix + addr);
+    }
+
+    var form = document.getElementById('notifyForm');
+    var status = document.getElementById('formStatus');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var lines = [
+        'Please let me know when Riot Gum launches.',
+        '',
+        'My email: ' + document.getElementById('notify-email').value.trim()
+      ];
+      var subject = 'Riot Gum launch signup';
+      var href = mailtoPrefix + addr +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(lines.join('\n'));
+      status.style.display = 'block';
+      status.textContent = 'Opening your email app with your request ready. Just press send there.';
+      window.location.href = href;
+    });
+  })();
+</script>
 </body>
 </html>
