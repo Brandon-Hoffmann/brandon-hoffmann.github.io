@@ -250,57 +250,52 @@
       <div class="card">
         <h3>Poetry</h3>
         <p>I write and publish poetry, and read live on Whatnot.</p>
-        <a href="https://brandonkarlhoffmann.com/">Visit Poetry &rarr;</a>
+        <a href="https://brandonkarlhoffmann.com/" target="_blank" rel="noopener">Visit Poetry &rarr;</a>
       </div>
       <div class="card">
         <h3>Photography</h3>
         <p>BKH Photo, portraits, weddings, family, corporate.</p>
-        <a href="/photo">Visit BKH Photo &rarr;</a>
+        <a href="/photo" target="_blank" rel="noopener">Visit BKH Photo &rarr;</a>
       </div>
       <div class="card">
         <h3>Karl Cleaning</h3>
         <p>Residential cleaning in Washington, DC, Prince George&rsquo;s County, and Montgomery County. Flat-rate pricing by home size. No hourly clock.</p>
-        <a href="/karlcleaning">Visit Karl Cleaning &rarr;</a>
+        <a href="/karlcleaning" target="_blank" rel="noopener">Visit Karl Cleaning &rarr;</a>
       </div>
       <div class="card">
         <h3>HandySon</h3>
         <p>Handyman help for older people in DC and Maryland. Tech help, small fixes, and jobs around the house, like having a grandson around the house.</p>
-        <a href="/handyson">Visit HandySon &rarr;</a>
+        <a href="/handyson" target="_blank" rel="noopener">Visit HandySon &rarr;</a>
       </div>
       <div class="card">
         <h3>Riot Gum</h3>
         <p>Caffeinated gum, for the doers. Join the waitlist.</p>
-        <a href="/riotgum">Visit Riot Gum &rarr;</a>
+        <a href="/riotgum" target="_blank" rel="noopener">Visit Riot Gum &rarr;</a>
       </div>
       <div class="card">
         <h3>Canopy Home Services</h3>
         <p>Regular home maintenance for larger estates, without full-time house staff.</p>
-        <a href="/canopyhome">Visit Canopy Home Services &rarr;</a>
-      </div>
-      <div class="card">
-        <h3>Organizing by Karl</h3>
-        <p>Home organizing, from a single room to the whole home.</p>
-        <a href="/organization">Visit Organizing by Karl &rarr;</a>
+        <a href="/canopyhome" target="_blank" rel="noopener">Visit Canopy Home Services &rarr;</a>
       </div>
       <div class="card">
         <h3>Nature Prints</h3>
         <p>Nature photography prints on canvas, paper, and metal.</p>
-        <a href="/nature-prints">Visit Nature Prints &rarr;</a>
+        <a href="/nature-prints" target="_blank" rel="noopener">Visit Nature Prints &rarr;</a>
       </div>
       <div class="card">
         <h3>Voiceover</h3>
         <p>Voiceover for commercial, corporate, and narration.</p>
-        <a href="/voiceover">Visit Voiceover &rarr;</a>
+        <a href="/voiceover" target="_blank" rel="noopener">Visit Voiceover &rarr;</a>
       </div>
       <div class="card">
         <h3>Potomac Archives</h3>
         <p>Home inventory documentation for high-value homes. A photographic record of what you own.</p>
-        <a href="/potomacarchives">Visit Potomac Archives &rarr;</a>
+        <a href="/potomacarchives" target="_blank" rel="noopener">Visit Potomac Archives &rarr;</a>
       </div>
       <div class="card">
         <h3>Websites by Karl</h3>
         <p>Flat-rate websites for local businesses. One payment, no monthly hosting fees.</p>
-        <a href="/websites">Visit Websites by Karl &rarr;</a>
+        <a href="/websites" target="_blank" rel="noopener">Visit Websites by Karl &rarr;</a>
       </div>
     </div>
   </div>
@@ -313,17 +308,17 @@
       <div class="card">
         <h3>Dirty Dough Franchise</h3>
         <p>A franchise cookie shop I built from an empty storefront in Laurel, MD (2023&ndash;2025).</p>
-        <a href="/dirtydough">Visit the archive &rarr;</a>
+        <a href="/dirtydough" target="_blank" rel="noopener">Visit the archive &rarr;</a>
       </div>
       <div class="card">
         <h3>K&auml;ru Stroller System</h3>
         <p>A self-stabilizing stroller bassinet I co-founded (2020&ndash;2024). Designed, engineered, and prototyped, closed before reaching market.</p>
-        <a href="/karu">Visit the archive &rarr;</a>
+        <a href="/karu" target="_blank" rel="noopener">Visit the archive &rarr;</a>
       </div>
       <div class="card">
         <h3>Devin Super Tramp Productions</h3>
         <p>From 2014&ndash;2019, I worked on Team Super Tramp.</p>
-        <a href="/devinsupertramp">Visit the archive &rarr;</a>
+        <a href="/devinsupertramp" target="_blank" rel="noopener">Visit the archive &rarr;</a>
       </div>
     </div>
   </div>
@@ -333,14 +328,13 @@
   <div class="wrap">
     <h2>Stay in the loop</h2>
     <p>Get an email when something new launches. New poems, books, and ventures. No spam.</p>
-    <form action="https://api.sheetmonkey.io/form/7p6rBz4MAUvemgNJfH3DEf" method="post">
+    <form id="newsletterForm">
       <div class="signup-row">
-        <input type="email" name="email" placeholder="Your email address" required aria-label="Email address">
-        <input type="hidden" name="Form" value="Hub email signup">
-        <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;"><input type="text" name="x-sheetmonkey-hp" tabindex="-1" autocomplete="off"></div>
+        <input type="email" id="nl-email" name="email" placeholder="Your email address" required aria-label="Email address">
         <button class="btn btn-primary" type="submit">Sign up</button>
       </div>
     </form>
+    <p id="nlStatus" role="status" style="display:none;margin-top:12px;"></p>
   </div>
 </section>
 
@@ -348,7 +342,7 @@
   <div class="wrap">
     <h2>Get in touch</h2>
     <p>Send me a message and I'll get back to you.</p>
-    <form action="https://api.sheetmonkey.io/form/7p6rBz4MAUvemgNJfH3DEf" method="POST">
+    <form id="contactForm">
       <div class="field">
         <label for="name">Name</label>
         <input type="text" id="name" name="name" required>
@@ -363,7 +357,6 @@
           <option>Karl Cleaning</option>
           <option>HandySon</option>
           <option>Canopy Home Services</option>
-          <option>Organizing by Karl</option>
           <option>Riot Gum</option>
           <option>Poetry</option>
           <option>Photography</option>
@@ -379,9 +372,10 @@
         <label for="message">Message</label>
         <textarea id="message" name="message" required></textarea>
       </div>
-      <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;"><input type="text" name="x-sheetmonkey-hp" tabindex="-1" autocomplete="off"></div>
       <button class="btn btn-primary" type="submit">Send Message</button>
     </form>
+    <p id="formStatus" role="status" style="display:none;margin-top:12px;"></p>
+    <p style="margin-top:16px;">Prefer email? <a class="js-email" href="#contact">Email me directly</a></p>
   </div>
 </section>
 
@@ -405,6 +399,58 @@ document.querySelectorAll('.nav-links a, .nav-social a').forEach(function (a) {
     toggle.setAttribute('aria-expanded', 'false');
   });
 });
+</script>
+<script>
+  (function () {
+    // Contact address is built at runtime from small fragments, so the
+    // full address never appears as plain text anywhere in this file.
+    var addr = ['kar', 'lcr', 'eat', 'ive', 'stu', 'dio', 's'].join('') +
+      String.fromCharCode(64) +
+      ['gma', 'il.', 'com'].join('');
+    var mailtoPrefix = ['mai', 'lto', ':'].join('');
+
+    var emailLinks = document.querySelectorAll('.js-email');
+    for (var i = 0; i < emailLinks.length; i++) {
+      emailLinks[i].setAttribute('href', mailtoPrefix + addr);
+    }
+
+    var form = document.getElementById('newsletterForm');
+    var status = document.getElementById('nlStatus');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var lines = [
+        'Please add me to the email list.',
+        '',
+        'My email: ' + document.getElementById('nl-email').value.trim()
+      ];
+      var subject = 'Hub newsletter signup';
+      var href = mailtoPrefix + addr +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(lines.join('\n'));
+      status.style.display = 'block';
+      status.textContent = 'Opening your email app with your request ready. Just press send there.';
+      window.location.href = href;
+    });
+
+    var form = document.getElementById('contactForm');
+    var status = document.getElementById('formStatus');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var lines = [
+        'Name: ' + document.getElementById('name').value.trim(),
+        'Reply to: ' + document.getElementById('email').value.trim(),
+        'Topic: ' + document.getElementById('topic').value.trim(),
+        'Message: ' + document.getElementById('message').value.trim()
+      ];
+      var subject = 'Website message - ' + document.getElementById('topic').value;
+      var href = mailtoPrefix + addr +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(lines.join('\n'));
+      status.style.display = 'block';
+      status.textContent = 'Opening your email app with your request ready. Just press send there.';
+      window.location.href = href;
+    });
+  })();
 </script>
 </body>
 </html>
