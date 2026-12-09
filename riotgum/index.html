@@ -149,8 +149,9 @@
     <h1>Riot<br>Gum</h1>
     <p class="tagline">For the doers.</p>
     <p class="sub">Coming soon.</p>
-    <form id="notifyForm">
-      <input type="email" id="notify-email" name="Email" placeholder="Your email" required aria-label="Email address">
+    <form id="notifyForm" action="https://script.google.com/macros/s/AKfycbyVel-USnPUB5GHlyJFm5tDV60S8IvN8u2hm5adZAJPtCpDSoqaoEo0rnligcaLxMlUJg/exec" method="post">
+      <input type="email" id="notify-email" name="email" placeholder="Your email" required aria-label="Email address">
+      <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn" type="submit">Notify me</button>
     </form>
     <p id="formStatus" role="status" style="display:none;margin-top:12px;"></p>
@@ -179,23 +180,6 @@
       emailLinks[i].setAttribute('href', mailtoPrefix + addr);
     }
 
-    var form = document.getElementById('notifyForm');
-    var status = document.getElementById('formStatus');
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var lines = [
-        'Please let me know when Riot Gum launches.',
-        '',
-        'My email: ' + document.getElementById('notify-email').value.trim()
-      ];
-      var subject = 'Riot Gum launch signup';
-      var href = mailtoPrefix + addr +
-        '?subject=' + encodeURIComponent(subject) +
-        '&body=' + encodeURIComponent(lines.join('\n'));
-      status.style.display = 'block';
-      status.textContent = 'Opening your email app with your request ready. Just press send there.';
-      window.location.href = href;
-    });
   })();
 </script>
 </body>
