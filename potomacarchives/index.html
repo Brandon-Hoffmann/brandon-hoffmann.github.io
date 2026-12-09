@@ -1019,11 +1019,11 @@
                 Tell us a little about the property and we will reply personally.
               </p>
               <p>
-                Email us directly at <a href="mailto:potomacarchives@gmail.com">potomacarchives@gmail.com</a> with your name, community, service of interest, and a little about your home, or use the form and it will prepare that email for you.
+                Email us directly at <a href="mailto:karlcreativestudios@gmail.com">karlcreativestudios@gmail.com</a> with your name, community, service of interest, and a little about your home, or use the form and it will prepare that email for you.
               </p>
               <p class="areas">Serving Potomac, Bethesda, Chevy Chase &amp; Washington, DC</p>
             </div>
-            <form id="consult-form" class="reveal" action="mailto:potomacarchives@gmail.com" method="post" enctype="text/plain" novalidate>
+            <form id="consult-form" class="reveal" action="mailto:karlcreativestudios@gmail.com" method="post" enctype="text/plain" novalidate>
               <div class="field-row">
                 <div class="field">
                   <label for="f-name">Full name</label>
@@ -1065,7 +1065,7 @@
                 <textarea id="f-message" name="Message" placeholder="Approximate size, collections of note, timing, whatever is useful."></textarea>
               </div>
               <button class="btn btn-gold" id="consult-submit" type="submit">Email Consultation Request</button>
-              <p class="form-note">Submitting opens your email program with your details addressed to potomacarchives@gmail.com, ready for you to press send there. We reply personally to every inquiry.</p>
+              <p class="form-note">Submitting opens your email program with your details addressed to karlcreativestudios@gmail.com, ready for you to press send there. We reply personally to every inquiry.</p>
               <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
             </form>
           </div>
@@ -1250,7 +1250,7 @@
         });
 
         // Consultation form -> prepares an email to
-        // potomacarchives@gmail.com with the visitor's details filled in.
+        // karlcreativestudios@gmail.com with the visitor's details filled in.
         // The visitor presses send in their own email program to deliver it.
         var form = document.getElementById('consult-form');
         var status = document.getElementById('form-status');
@@ -1284,11 +1284,11 @@
             'About your home:',
             message || 'Not provided'
           ];
-          var href = 'mailto:potomacarchives@gmail.com'
+          var href = 'mailto:karlcreativestudios@gmail.com'
             + '?subject=' + encodeURIComponent(subject)
             + '&body=' + encodeURIComponent(lines.join('\n'));
           window.location.href = href;
-          showStatus('Thank you, ' + name.split(' ')[0] + '. Your email program should now open with your request addressed to potomacarchives@gmail.com, ready for you to press send there. If it does not open, email us directly at potomacarchives@gmail.com.', false);
+          showStatus('Thank you, ' + name.split(' ')[0] + '. Your email program should now open with your request addressed to karlcreativestudios@gmail.com, ready for you to press send there. If it does not open, email us directly at karlcreativestudios@gmail.com.', false);
         });
       })();
     </script>
