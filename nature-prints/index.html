@@ -144,9 +144,7 @@
     <div class="wrap">
       <h2>Order a Print</h2>
       <p class="section-intro">Tell us which print, size, and finish you want, and we will send a quote with delivery timing.</p>
-      <form action="https://api.sheetmonkey.io/form/7p6rBz4MAUvemgNJfH3DEf" method="post">
-        <input type="hidden" name="Form" value="Nature print inquiry">
-        <input type="text" name="x-sheetmonkey-hp" style="display:none" tabindex="-1" autocomplete="off">
+      <form id="orderForm">
         <label for="name">Name</label>
         <input type="text" id="name" name="Name" required>
         <label for="email">Email</label>
@@ -182,6 +180,8 @@
         <textarea id="message" name="Message"></textarea>
         <button type="submit">Request a quote</button>
       </form>
+      <p id="formStatus" role="status" style="display:none;margin-top:12px;"></p>
+      <p style="margin-top:16px;">Prefer email? <a class="js-email" href="#order">Email us directly</a></p>
     </div>
   </section>
 </main>
@@ -190,5 +190,41 @@
   <p><a href="https://brandonhoffmann.com/photo/">BKH Photo</a> &middot; <a href="https://brandonhoffmann.com/">brandonhoffmann.com</a></p>
   <p>&copy; 2026 BKH Photo</p>
 </footer>
+<script>
+  (function () {
+    // Contact address is built at runtime from small fragments, so the
+    // full address never appears as plain text anywhere in this file.
+    var addr = ['bra', 'ndo', 'nkh', 'off', 'man', 'n'].join('') +
+      String.fromCharCode(64) +
+      ['gma', 'il.', 'com'].join('');
+    var mailtoPrefix = ['mai', 'lto', ':'].join('');
+
+    var emailLinks = document.querySelectorAll('.js-email');
+    for (var i = 0; i < emailLinks.length; i++) {
+      emailLinks[i].setAttribute('href', mailtoPrefix + addr);
+    }
+
+    var form = document.getElementById('orderForm');
+    var status = document.getElementById('formStatus');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var lines = [
+        'Name: ' + document.getElementById('name').value.trim(),
+        'Reply to: ' + document.getElementById('email').value.trim(),
+        'Print: ' + document.getElementById('print').value.trim(),
+        'Size: ' + document.getElementById('size').value.trim(),
+        'Finish: ' + document.getElementById('format').value.trim(),
+        'Message: ' + (document.getElementById('message').value.trim() || '-')
+      ];
+      var subject = 'Nature print inquiry';
+      var href = mailtoPrefix + addr +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(lines.join('\n'));
+      status.style.display = 'block';
+      status.textContent = 'Opening your email app with your request ready. Just press send there.';
+      window.location.href = href;
+    });
+  })();
+</script>
 </body>
 </html>
