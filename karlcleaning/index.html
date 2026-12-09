@@ -348,7 +348,7 @@
   <div class="wrap">
     <h2>Book your clean</h2>
     <p>Fill this out and I will text you back with your confirmed flat-rate price and available times.</p>
-    <form id="bookForm">
+    <form id="bookForm" action="https://script.google.com/macros/s/AKfycbxUzle6Zr3yOHnLayLJPP5PlKY4ToYa18QNkvVhACQzyRKMumZLpreEeEVt9yDx4zGb/exec" method="post">
       <div class="field-row">
         <div class="field">
           <label for="bk-name">Name</label>
@@ -361,7 +361,7 @@
       </div>
       <div class="field">
         <label for="bk-email">Email</label>
-        <input type="email" id="bk-email" name="Email">
+        <input type="email" id="bk-email" name="Email" required>
       </div>
       <div class="field">
         <label for="bk-address">Home address</label>
@@ -399,7 +399,7 @@
         </div>
         <div class="field">
           <label for="bk-date">Preferred date</label>
-          <input type="text" id="bk-date" name="Preferred date">
+          <input type="date" id="bk-date" name="Preferred date">
         </div>
       </div>
       <div class="field-row">
@@ -429,6 +429,8 @@
         <label for="bk-notes">Anything I should know?</label>
         <textarea id="bk-notes" name="Notes" placeholder="Pets, access, priority rooms, etc."></textarea>
       </div>
+      <input type="hidden" name="business" value="Karl Cleaning">
+      <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn btn-primary" type="submit">Send My Request</button>
     </form>
     <p id="formStatus" role="status" style="display:none;margin-top:12px;"></p>
@@ -482,32 +484,12 @@
       emailLinks[i].setAttribute('href', mailtoPrefix + addr);
     }
 
-    var form = document.getElementById('bookForm');
-    var status = document.getElementById('formStatus');
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var lines = [
-        'Name: ' + document.getElementById('bk-name').value.trim(),
-        'Phone: ' + document.getElementById('bk-phone').value.trim(),
-        'Reply to: ' + (document.getElementById('bk-email').value.trim() || '-'),
-        'Home address: ' + document.getElementById('bk-address').value.trim(),
-        'Bedrooms: ' + document.getElementById('bk-bedrooms').value.trim(),
-        'Bathrooms: ' + document.getElementById('bk-bathrooms').value.trim(),
-        'Square footage: ' + (document.getElementById('bk-sqft').value.trim() || '-'),
-        'Preferred date: ' + (document.getElementById('bk-date').value.trim() || '-'),
-        'Type of clean: ' + document.getElementById('bk-type').value.trim(),
-        'How often: ' + document.getElementById('bk-often').value.trim(),
-        'Add-ons: ' + (document.getElementById('bk-addons').value.trim() || '-'),
-        'Notes: ' + (document.getElementById('bk-notes').value.trim() || '-')
-      ];
-      var subject = 'Karl Cleaning booking request';
-      var href = mailtoPrefix + addr +
-        '?subject=' + encodeURIComponent(subject) +
-        '&body=' + encodeURIComponent(lines.join('\n'));
-      status.style.display = 'block';
-      status.textContent = 'Opening your email app with your request ready. Just press send there.';
-      window.location.href = href;
-    });
+    var today = new Date();
+    var yyyy = today.getFullYear();
+    var mm = String(today.getMonth() + 1).padStart(2, '0');
+    var dd = String(today.getDate()).padStart(2, '0');
+    document.getElementById('bk-date').min = yyyy + '-' + mm + '-' + dd;
+
   })();
 </script>
 </body>
