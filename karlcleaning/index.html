@@ -348,8 +348,7 @@
   <div class="wrap">
     <h2>Book your clean</h2>
     <p>Fill this out and I will text you back with your confirmed flat-rate price and available times.</p>
-    <form action="https://api.sheetmonkey.io/form/7p6rBz4MAUvemgNJfH3DEf" method="POST">
-      <input type="hidden" name="Form" value="Karl Cleaning booking">
+    <form id="bookForm">
       <div class="field-row">
         <div class="field">
           <label for="bk-name">Name</label>
@@ -430,9 +429,10 @@
         <label for="bk-notes">Anything I should know?</label>
         <textarea id="bk-notes" name="Notes" placeholder="Pets, access, priority rooms, etc."></textarea>
       </div>
-      <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;"><input type="text" name="x-sheetmonkey-hp" tabindex="-1" autocomplete="off"></div>
       <button class="btn btn-primary" type="submit">Send My Request</button>
     </form>
+    <p id="formStatus" role="status" style="display:none;margin-top:12px;"></p>
+    <p style="margin-top:16px;">Prefer email? <a class="js-email" href="#book">Email us directly</a></p>
   </div>
 </section>
 
@@ -468,5 +468,47 @@
   </div>
 </footer>
 
+<script>
+  (function () {
+    // Contact address is built at runtime from small fragments, so the
+    // full address never appears as plain text anywhere in this file.
+    var addr = ['kar', 'lcr', 'eat', 'ive', 'stu', 'dio', 's'].join('') +
+      String.fromCharCode(64) +
+      ['gma', 'il.', 'com'].join('');
+    var mailtoPrefix = ['mai', 'lto', ':'].join('');
+
+    var emailLinks = document.querySelectorAll('.js-email');
+    for (var i = 0; i < emailLinks.length; i++) {
+      emailLinks[i].setAttribute('href', mailtoPrefix + addr);
+    }
+
+    var form = document.getElementById('bookForm');
+    var status = document.getElementById('formStatus');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var lines = [
+        'Name: ' + document.getElementById('bk-name').value.trim(),
+        'Phone: ' + document.getElementById('bk-phone').value.trim(),
+        'Reply to: ' + (document.getElementById('bk-email').value.trim() || '-'),
+        'Home address: ' + document.getElementById('bk-address').value.trim(),
+        'Bedrooms: ' + document.getElementById('bk-bedrooms').value.trim(),
+        'Bathrooms: ' + document.getElementById('bk-bathrooms').value.trim(),
+        'Square footage: ' + (document.getElementById('bk-sqft').value.trim() || '-'),
+        'Preferred date: ' + (document.getElementById('bk-date').value.trim() || '-'),
+        'Type of clean: ' + document.getElementById('bk-type').value.trim(),
+        'How often: ' + document.getElementById('bk-often').value.trim(),
+        'Add-ons: ' + (document.getElementById('bk-addons').value.trim() || '-'),
+        'Notes: ' + (document.getElementById('bk-notes').value.trim() || '-')
+      ];
+      var subject = 'Karl Cleaning booking request';
+      var href = mailtoPrefix + addr +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(lines.join('\n'));
+      status.style.display = 'block';
+      status.textContent = 'Opening your email app with your request ready. Just press send there.';
+      window.location.href = href;
+    });
+  })();
+</script>
 </body>
 </html>
