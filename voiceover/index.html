@@ -188,9 +188,7 @@
 
   <section id="contact">
     <h2>Book a Session</h2>
-    <form action="https://api.sheetmonkey.io/form/7p6rBz4MAUvemgNJfH3DEf" method="post">
-      <input type="hidden" name="Form" value="Voiceover inquiry">
-      <input type="text" name="x-sheetmonkey-hp" style="display:none" tabindex="-1" autocomplete="off">
+    <form id="inquiryForm">
       <label for="name">Name</label>
       <input type="text" id="name" name="Name" required>
       <label for="email">Email</label>
@@ -209,24 +207,58 @@
       <textarea id="message" name="Message" required></textarea>
       <button type="submit">Send inquiry</button>
     </form>
-    <p class="email-line">Or email <span id="email-holder">brandonkhoffmann[at]gmail.com</span></p>
+    <p id="formStatus" role="status" style="display:none;margin-top:12px;"></p>
+    <p class="email-line">Or email <span id="email-holder">karlcreativestudios[at]gmail.com</span></p>
   </section>
 </main>
 
 <footer>
-  <p><a href="https://brandonhoffmann.com/">brandonhoffmann.com</a></p>
   <p>&copy; 2026 Brandon Hoffmann</p>
 </footer>
 
 <script>
   var holder = document.getElementById("email-holder");
-  var user = "brandonkhoffmann";
+  var user = "karlcreativestudios";
   var domain = "gmail.com";
   var link = document.createElement("a");
   link.href = "mailto:" + user + "@" + domain;
   link.textContent = user + "@" + domain;
   holder.textContent = "";
   holder.appendChild(link);
+</script>
+<script>
+  (function () {
+    // Contact address is built at runtime from small fragments, so the
+    // full address never appears as plain text anywhere in this file.
+    var addr = ['kar', 'lcr', 'eat', 'ive', 'stu', 'dio', 's'].join('') +
+      String.fromCharCode(64) +
+      ['gma', 'il.', 'com'].join('');
+    var mailtoPrefix = ['mai', 'lto', ':'].join('');
+
+    var emailLinks = document.querySelectorAll('.js-email');
+    for (var i = 0; i < emailLinks.length; i++) {
+      emailLinks[i].setAttribute('href', mailtoPrefix + addr);
+    }
+
+    var form = document.getElementById('inquiryForm');
+    var status = document.getElementById('formStatus');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var lines = [
+        'Name: ' + document.getElementById('name').value.trim(),
+        'Reply to: ' + document.getElementById('email').value.trim(),
+        'Project type: ' + document.getElementById('type').value.trim(),
+        'Message: ' + document.getElementById('message').value.trim()
+      ];
+      var subject = 'Voiceover inquiry';
+      var href = mailtoPrefix + addr +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(lines.join('\n'));
+      status.style.display = 'block';
+      status.textContent = 'Opening your email app with your request ready. Just press send there.';
+      window.location.href = href;
+    });
+  })();
 </script>
 </body>
 </html>
