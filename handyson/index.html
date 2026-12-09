@@ -392,8 +392,7 @@
   <div class="wrap">
     <h2>Book a visit</h2>
     <p class="lede">Fill this in and we will call you back to talk it through and agree a price.</p>
-    <form action="https://api.sheetmonkey.io/form/7p6rBz4MAUvemgNJfH3DEf" method="post">
-      <input type="hidden" name="Form" value="HandySon booking">
+    <form id="bookForm">
       <div class="form-row">
         <div class="field">
           <label for="name">Your name *</label>
@@ -434,9 +433,10 @@
         <label for="notes">Tell us more</label>
         <textarea id="notes" name="Notes" placeholder="What is broken, or what do you need help with?"></textarea>
       </div>
-      <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;"><input type="text" name="x-sheetmonkey-hp" tabindex="-1" autocomplete="off"></div>
       <button class="btn btn-primary" type="submit">Send My Request</button>
     </form>
+    <p id="formStatus" role="status" style="display:none;margin-top:12px;"></p>
+    <p style="margin-top:16px;">Prefer email? <a class="js-email" href="#book">Email us directly</a></p>
   </div>
 </section>
 
@@ -472,5 +472,42 @@
   </div>
 </footer>
 
+<script>
+  (function () {
+    // Contact address is built at runtime from small fragments, so the
+    // full address never appears as plain text anywhere in this file.
+    var addr = ['kar', 'lcr', 'eat', 'ive', 'stu', 'dio', 's'].join('') +
+      String.fromCharCode(64) +
+      ['gma', 'il.', 'com'].join('');
+    var mailtoPrefix = ['mai', 'lto', ':'].join('');
+
+    var emailLinks = document.querySelectorAll('.js-email');
+    for (var i = 0; i < emailLinks.length; i++) {
+      emailLinks[i].setAttribute('href', mailtoPrefix + addr);
+    }
+
+    var form = document.getElementById('bookForm');
+    var status = document.getElementById('formStatus');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var lines = [
+        'Name: ' + document.getElementById('name').value.trim(),
+        'Phone: ' + document.getElementById('phone').value.trim(),
+        'Reply to: ' + (document.getElementById('email').value.trim() || '-'),
+        'Home address: ' + document.getElementById('address').value.trim(),
+        'Help needed: ' + document.getElementById('help').value.trim(),
+        'Preferred date: ' + (document.getElementById('date').value.trim() || '-'),
+        'Notes: ' + (document.getElementById('notes').value.trim() || '-')
+      ];
+      var subject = 'HandySon booking request';
+      var href = mailtoPrefix + addr +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(lines.join('\n'));
+      status.style.display = 'block';
+      status.textContent = 'Opening your email app with your request ready. Just press send there.';
+      window.location.href = href;
+    });
+  })();
+</script>
 </body>
 </html>
