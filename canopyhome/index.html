@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Canopy Home Services | Estate Home Maintenance in Washington, DC & Maryland</title>
 <meta name="description" content="Canopy Home Services keeps larger estates maintained without the cost of full-time house staff. Monthly plans with scheduled walkthroughs, minor repairs, seasonal care, and vendor coordination in Washington, DC, Prince George's County, and Montgomery County.">
-<link rel="canonical" href="https://brandonhoffmann.com/canopy/">
+<link rel="canonical" href="https://brandonhoffmann.com/canopyhome/">
 <meta property="og:title" content="Canopy Home Services | Estate Home Maintenance">
 <meta property="og:description" content="Estate care, without the full-time staff. Monthly maintenance plans for larger homes in DC, Prince George's County, and Montgomery County.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://brandonhoffmann.com/canopy/">
+<meta property="og:url" content="https://brandonhoffmann.com/canopyhome/">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">
 {
@@ -18,7 +18,7 @@
   "@type": "HomeAndConstructionBusiness",
   "name": "Canopy Home Services",
   "description": "Monthly home maintenance plans for larger estates in Washington, DC, Prince George's County, and Montgomery County.",
-  "url": "https://brandonhoffmann.com/canopy/",
+  "url": "https://brandonhoffmann.com/canopyhome/",
   "areaServed": ["Washington, DC", "Prince George's County, MD", "Montgomery County, MD"],
   "priceRange": "$$"
 }
@@ -86,7 +86,7 @@
 </head>
 <body>
 <nav>
-  <a class="brand" href="https://brandonhoffmann.com/canopy/">Canopy Home Services</a>
+  <a class="brand" href="https://brandonhoffmann.com/canopyhome/">Canopy Home Services</a>
   <a class="book" href="#contact">Book</a>
 </nav>
 
@@ -208,9 +208,7 @@
     <div class="wrap">
       <h2>Book a Walkthrough</h2>
       <p class="section-intro">Tell us about your home and we will set up a free first visit.</p>
-      <form action="https://api.sheetmonkey.io/form/7p6rBz4MAUvemgNJfH3DEf" method="post">
-        <input type="hidden" name="Form" value="Canopy Home Services booking">
-        <input type="text" name="x-sheetmonkey-hp" style="display:none" tabindex="-1" autocomplete="off">
+      <form id="walkForm">
         <label for="name">Name</label>
         <input type="text" id="name" name="Name" required>
         <label for="email">Email</label>
@@ -233,6 +231,8 @@
         <textarea id="message" name="Message" required></textarea>
         <button type="submit">Request a walkthrough</button>
       </form>
+      <p id="formStatus" role="status" style="display:none;margin-top:12px;"></p>
+      <p style="margin-top:16px;">Prefer email? <a class="js-email" href="#contact">Email us directly</a></p>
     </div>
   </section>
 </main>
@@ -241,5 +241,40 @@
   <p><a href="https://brandonhoffmann.com/">brandonhoffmann.com</a></p>
   <p>&copy; 2026 Canopy Home Services</p>
 </footer>
+<script>
+  (function () {
+    // Contact address is built at runtime from small fragments, so the
+    // full address never appears as plain text anywhere in this file.
+    var addr = ['kar', 'lcr', 'eat', 'ive', 'stu', 'dio', 's'].join('') +
+      String.fromCharCode(64) +
+      ['gma', 'il.', 'com'].join('');
+    var mailtoPrefix = ['mai', 'lto', ':'].join('');
+
+    var emailLinks = document.querySelectorAll('.js-email');
+    for (var i = 0; i < emailLinks.length; i++) {
+      emailLinks[i].setAttribute('href', mailtoPrefix + addr);
+    }
+
+    var form = document.getElementById('walkForm');
+    var status = document.getElementById('formStatus');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var lines = [
+        'Name: ' + document.getElementById('name').value.trim(),
+        'Reply to: ' + document.getElementById('email').value.trim(),
+        'Home size: ' + document.getElementById('size').value.trim(),
+        'Plan interest: ' + document.getElementById('plan').value.trim(),
+        'Message: ' + document.getElementById('message').value.trim()
+      ];
+      var subject = 'Canopy Home Services walkthrough request';
+      var href = mailtoPrefix + addr +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(lines.join('\n'));
+      status.style.display = 'block';
+      status.textContent = 'Opening your email app with your request ready. Just press send there.';
+      window.location.href = href;
+    });
+  })();
+</script>
 </body>
 </html>
