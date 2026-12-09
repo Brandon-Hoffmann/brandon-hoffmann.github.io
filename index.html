@@ -328,9 +328,10 @@
   <div class="wrap">
     <h2>Stay in the loop</h2>
     <p>Get an email when something new launches. New poems, books, and ventures. No spam.</p>
-    <form id="newsletterForm">
+    <form id="newsletterForm" action="https://script.google.com/macros/s/AKfycbwjTl-1NinGg2aNZiVVzWi4fJuJnLwJZorOCcMS7ecEte0K52Kjw5orLM8QvowgtP9BYg/exec" method="post">
       <div class="signup-row">
         <input type="email" id="nl-email" name="email" placeholder="Your email address" required aria-label="Email address">
+        <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn btn-primary" type="submit">Sign up</button>
       </div>
     </form>
@@ -413,24 +414,6 @@ document.querySelectorAll('.nav-links a, .nav-social a').forEach(function (a) {
     for (var i = 0; i < emailLinks.length; i++) {
       emailLinks[i].setAttribute('href', mailtoPrefix + addr);
     }
-
-    var form = document.getElementById('newsletterForm');
-    var status = document.getElementById('nlStatus');
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var lines = [
-        'Please add me to the email list.',
-        '',
-        'My email: ' + document.getElementById('nl-email').value.trim()
-      ];
-      var subject = 'Hub newsletter signup';
-      var href = mailtoPrefix + addr +
-        '?subject=' + encodeURIComponent(subject) +
-        '&body=' + encodeURIComponent(lines.join('\n'));
-      status.style.display = 'block';
-      status.textContent = 'Opening your email app with your request ready. Just press send there.';
-      window.location.href = href;
-    });
 
     var form = document.getElementById('contactForm');
     var status = document.getElementById('formStatus');
