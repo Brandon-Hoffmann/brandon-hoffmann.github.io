@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KarlCo - Build your writing</title>
+    <meta name="description" content="KarlCo is a site where authors keep the list. Signed copies, commissions, and buyer email owned by the author.">
+    <style>
+    :root {
+        --ink: #111827;
+        --muted: #6b7280;
+        --line: #e5e7eb;
+        --accent: #1d4ed8;
+        --soft: #f8fafc
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0
+    }
+
+    html {
+        scroll-behavior: smooth
+    }
+
+    body {
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+        background: #fff;
+        color: var(--ink);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased
+    }
+
+    a {
+        color: var(--accent);
+        text-decoration: none
+    }
+
+    .wrap {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 0 24px
+    }
+
+    .narrow {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 0 24px
+    }
+
+    header {
+        border-bottom: 1px solid var(--line);
+        padding: 20px 0
+    }
+
+    header .wrap {
+        display: flex;
+        justify-content: space-between;
+        align-items: center
+    }
+
+    .logo {
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: -.03em;
+        color: var(--ink)
+    }
+
+    .logo span {
+        color: var(--accent)
+    }
+
+    nav a {
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 600;
+        margin-left: 24px
+    }
+
+    nav a:hover {
+        color: var(--ink)
+    }
+
+    .hero {
+        padding: 88px 0 72px;
+        text-align: center
+    }
+
+    .tag {
+        font-family: Georgia, serif;
+        font-style: italic;
+        color: var(--muted);
+        font-size: 17px
+    }
+
+    h1 {
+        font-size: clamp(40px, 7vw, 68px);
+        line-height: 1.02;
+        letter-spacing: -.045em;
+        font-weight: 800;
+        margin: 18px auto 20px;
+        max-width: 760px
+    }
+
+    .hero p {
+        font-size: 19px;
+        color: var(--muted);
+        max-width: 620px;
+        margin: 0 auto 32px
+    }
+
+    .btn {
+        display: inline-block;
+        background: var(--ink);
+        color: #fff;
+        padding: 14px 28px;
+        border-radius: 999px;
+        font-size: 15px;
+        font-weight: 700;
+        border: 1px solid var(--ink);
+        cursor: pointer
+    }
+
+    .btn:hover {
+        background: #000
+    }
+
+    .btn.ghost {
+        background: #fff;
+        color: var(--ink);
+        border-color: var(--line);
+        margin-left: 10px
+    }
+
+    section {
+        padding: 64px 0;
+        border-top: 1px solid var(--line)
+    }
+
+    h2 {
+        font-size: clamp(28px, 4vw, 40px);
+        letter-spacing: -.035em;
+        line-height: 1.1;
+        margin-bottom: 14px
+    }
+
+    .lead {
+        color: var(--muted);
+        font-size: 17px;
+        max-width: 640px;
+        margin-bottom: 36px
+    }
+
+    .list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 48px
+    }
+
+    .item {
+        padding: 24px 0;
+        border-top: 1px solid var(--line)
+    }
+
+    .item h3 {
+        font-size: 17px;
+        letter-spacing: -.01em;
+        margin-bottom: 6px
+    }
+
+    .item p {
+        color: var(--muted);
+        font-size: 15px
+    }
+
+    .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px
+    }
+
+    .step b {
+        display: block;
+        font-size: 13px;
+        color: var(--accent);
+        margin-bottom: 10px
+    }
+
+    .step h3 {
+        font-size: 17px;
+        margin-bottom: 6px
+    }
+
+    .step p {
+        color: var(--muted);
+        font-size: 15px
+    }
+
+    .preview {
+        background: var(--soft);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 36px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 32px
+    }
+
+    .preview h3 {
+        font-size: 28px;
+        letter-spacing: -.03em
+    }
+
+    .preview p {
+        color: var(--muted);
+        margin-top: 6px;
+        max-width: 520px
+    }
+
+    form {
+        margin-top: 8px
+    }
+
+    label {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 22px 0 8px
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 14px 16px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        font: inherit;
+        font-size: 16px;
+        background: #fff
+    }
+
+    input:focus, select:focus, textarea:focus {
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+        border-color: transparent
+    }
+
+    textarea {
+        min-height: 88px;
+        resize: vertical
+    }
+
+    .choices {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap
+    }
+
+    .choices label {
+        margin: 0;
+        font-weight: 600
+    }
+
+    .choices input {
+        width: auto;
+        margin-right: 6px
+    }
+
+    .choices span {
+        display: inline-block;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 10px 16px;
+        cursor: pointer
+    }
+
+    .note {
+        font-size: 13px;
+        color: var(--muted);
+        margin-top: 14px
+    }
+
+    .submit {
+        width: 100%;
+        margin-top: 28px;
+        padding: 16px;
+        font-size: 16px
+    }
+
+    footer {
+        border-top: 1px solid var(--line);
+        padding: 36px 0;
+        color: var(--muted);
+        font-size: 14px
+    }
+
+    @media (max-width: 680px) {
+        nav {
+            display:none
+        }
+
+        .hero {
+            padding:64px 0 52px
+        }
+
+        .list, .steps {
+            grid-template-columns:1fr
+        }
+
+        .preview {
+            flex-direction: column;
+            align-items: flex-start;
+            padding:28px
+        }
+
+        .btn.ghost {
+            margin:10px 0 0
+        }
+
+        .hero .btn {
+            display: block;
+            width: 100%;
+            text-align:center
+        }
+
+        section {
+            padding: 48px 0
+        }
+    }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="wrap">
+            <a class="logo" href="./">
+                Karl
+                <span>Co</span>
+            </a>
+            <nav>
+                <a href="#how">How it works</a>
+                <a href="brandon/">Storefront</a>
+                <a href="#join">Feedback</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero wrap">
+        <div class="tag">Build your writing</div>
+        <h1>Authors keep the list.</h1>
+        <p>A simple storefront for signed copies and commissions. Buyer email goes to you, with permission. Not to a marketplace.</p>
+        <a class="btn" href="#join">Tell us if you want this</a>
+        <a class="btn ghost" href="brandon/">See a storefront</a>
+    </div>
+
+    <section>
+        <div class="wrap">
+            <h2>Built for signed work.</h2>
+            <p class="lead">Marketplaces were built for boxes. KarlCo is built for work with your name written in it.</p>
+            <div class="list">
+                <div class="item">
+                    <h3>Set up for you</h3>
+                    <p>Your page, your books, your prices. We set it up by hand. You approve it before it goes live.</p>
+                </div>
+                <div class="item">
+                    <h3>Buyer email is yours</h3>
+                    <p>Name, email, and purchase history in every order, with permission. Export it any time.</p>
+                </div>
+                <div class="item">
+                    <h3>Inscription fields</h3>
+                    <p>Sign-to name, inscription, and gift note collected in the order. No chasing messages after the sale.</p>
+                </div>
+                <div class="item">
+                    <h3>Commission intake</h3>
+                    <p>Occasion, recipient, deadline, and budget in one message.</p>
+                </div>
+                <div class="item">
+                    <h3>Occasion memory</h3>
+                    <p>With permission, we remind a gift buyer before the birthday or anniversary next year.</p>
+                </div>
+                <div class="item">
+                    <h3>Proof photo</h3>
+                    <p>The buyer sees the signed page before it ships. Spelling checked while it can still be fixed.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="how">
+        <div class="wrap">
+            <h2>How it works</h2>
+            <div class="steps">
+                <div class="step">
+                    <b>01</b>
+                    <h3>Sign up</h3>
+                    <p>Tell us what you sell and where you sell it now.</p>
+                </div>
+                <div class="step">
+                    <b>02</b>
+                    <h3>Get your page</h3>
+                    <p>Signed copies, commissions, and a buyer list signup. You set the prices.</p>
+                </div>
+                <div class="step">
+                    <b>03</b>
+                    <h3>Keep the list</h3>
+                    <p>Buyers order direct. You ship within 2 business days. Their email stays with you.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="wrap">
+            <div class="preview">
+                <div>
+                    <div class="tag">First storefront</div>
+                    <h3>Brandon Hoffmann</h3>
+                    <p>Signed poetry books and commissioned poems, direct from the author.</p>
+                </div>
+                <a class="btn" href="brandon/">View storefront</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="join">
+        <div class="narrow">
+            <h2>Would you want this?</h2>
+            <p class="lead">No pricing yet. Feedback first. Tell us what is missing and what would stop you.</p>
+            <form id="joinForm">
+                <label for="name">Your name</label>
+                <input id="name" required autocomplete="name">
+                <label for="email">Your email</label>
+                <input id="email" type="email" required autocomplete="email">
+                <label for="sell">What do you sell?</label>
+                <input id="sell" placeholder="Signed books, commissions, prints">
+                <label for="platform">Where do you sell now?</label>
+                <input id="platform" placeholder="Amazon, Etsy, my own site, DMs">
+                <label>Would you want this?</label>
+                <div class="choices">
+                    <label>
+                        <span>
+                            <input type="radio" name="join" value="Yes">
+                            Yes
+                        </span>
+                    </label>
+                    <label>
+                        <span>
+                            <input type="radio" name="join" value="Maybe">
+                            Maybe
+                        </span>
+                    </label>
+                    <label>
+                        <span>
+                            <input type="radio" name="join" value="No">
+                            No
+                        </span>
+                    </label>
+                </div>
+                <label for="missing">What is missing?</label>
+                <textarea id="missing"></textarea>
+                <label for="stop">What would stop you?</label>
+                <textarea id="stop"></textarea>
+                <button class="btn submit" type="submit">Send feedback</button>
+                <p class="note">Opens your email app with the form filled in. Nothing is sent until you hit send.</p>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="wrap">
+            KarlCo. 
+            <span class="tag">Build your writing.</span>
+        </div>
+    </footer>
+    <script>
+    document.getElementById('joinForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        var join = document.querySelector('input[name=join]:checked');
+        var v = function(id) {
+            return document.getElementById(id).value;
+        };
+        var lines = ['Name: ' + v('name'), 'Email: ' + v('email'), 'What I sell: ' + v('sell'), 'Where I sell now: ' + v('platform'), 'Would I want this: ' + (join ? join.value : ''), 'What is missing: ' + v('missing'), 'What would stop me: ' + v('stop')];
+        window.location.href = 'mailto:karlcreativestudios@gmail.com?subject=' + encodeURIComponent('KarlCo feedback') + '&body=' + encodeURIComponent(lines.join('\n'));
+    });
+    </script>
+</body>
+</html>
