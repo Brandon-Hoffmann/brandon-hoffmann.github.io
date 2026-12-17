@@ -1,0 +1,1036 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>BidCo - Agentic RFQ Exchange | Prototype</title>
+<style>
+  :root{
+    --bg:#f7f8fa; --card:#ffffff; --ink:#101828; --muted:#475467; --faint:#667085;
+    --line:#e4e7ec; --line-strong:#d0d5dd;
+    --green:#0e7a4f; --green-dark:#095c3b; --green-soft:#e6f4ee;
+    --red:#b42318; --red-soft:#fef3f2; --amber:#b54708; --amber-soft:#fffaeb;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:16px; line-height:1.5;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem;}
+  .wrap{max-width:1180px;margin:0 auto;padding:20px 16px 48px;}
+  h1,h2,h3{margin:0;line-height:1.2;}
+  p{margin:0;}
+  a{color:var(--green-dark);}
+
+  /* Header */
+  .site-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:6px;}
+  .brand-name{font-size:28px;font-weight:800;letter-spacing:-0.02em;}
+  .brand-name span{color:var(--green);}
+  .tagline{font-size:17px;color:var(--muted);margin-top:2px;}
+  .proto-badge{
+    display:inline-flex;align-items:center;gap:8px;background:var(--amber-soft);
+    border:1px solid #fedf89;color:var(--amber);font-size:13px;font-weight:600;
+    padding:8px 12px;border-radius:999px;
+  }
+  .proto-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--amber);flex:none;}
+  .intro{color:var(--muted);max-width:760px;margin:10px 0 20px;font-size:15px;}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;}
+  .stat .num{font-size:26px;font-weight:800;letter-spacing:-0.01em;}
+  .stat .lbl{font-size:13px;color:var(--faint);margin-top:2px;}
+
+  /* Layout */
+  .grid{display:grid;grid-template-columns:400px 1fr;gap:16px;align-items:start;}
+  .col-stack{display:grid;gap:16px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;}
+  .card h2{font-size:19px;font-weight:700;margin-bottom:4px;}
+  .card h3{font-size:16px;font-weight:700;margin-bottom:4px;}
+  .card .sub{font-size:14px;color:var(--muted);margin-bottom:14px;}
+  .card-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px;}
+  .card-head h2{margin-bottom:0;}
+
+  /* Form */
+  fieldset{border:1px solid var(--line);border-radius:10px;padding:14px;margin:0 0 14px;}
+  legend{font-size:13px;font-weight:700;color:var(--green-dark);padding:0 6px;}
+  .field{margin-bottom:12px;}
+  .field:last-child{margin-bottom:0;}
+  label{display:block;font-size:13.5px;font-weight:600;margin-bottom:5px;}
+  label .opt{font-weight:400;color:var(--faint);}
+  input[type="text"],input[type="email"],input[type="number"],input[type="date"],select,textarea{
+    width:100%;padding:9px 11px;border:1px solid var(--line-strong);border-radius:8px;
+    font:inherit;font-size:15px;background:#fff;color:var(--ink);
+  }
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green);}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .check-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0 2px;}
+  .check-row input[type="checkbox"]{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--green);}
+  .check-row label{margin:0;font-weight:500;font-size:14px;}
+  .hint{font-size:12.5px;color:var(--faint);margin-top:4px;}
+
+  /* Buttons */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border:1px solid var(--line-strong);background:#fff;color:var(--ink);
+    font:inherit;font-size:14.5px;font-weight:600;padding:9px 16px;border-radius:9px;cursor:pointer;
+    min-height:2.5rem;text-decoration:none;
+  }
+  .btn:hover{border-color:var(--green);color:var(--green-dark);}
+  .btn.primary{background:var(--green);border-color:var(--green);color:#fff;}
+  .btn.primary:hover{background:var(--green-dark);color:#fff;}
+  .btn.danger:hover{border-color:var(--red);color:var(--red);}
+  .btn.small{padding:6px 12px;min-height:2.25rem;font-size:13.5px;}
+  .btn[disabled]{opacity:.45;cursor:not-allowed;pointer-events:none;}
+  .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;}
+
+  /* Badges */
+  .badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;}
+  .badge.sim{background:#eef2f6;color:#344054;border:1px solid var(--line-strong);}
+  .badge.in{background:var(--green-soft);color:var(--green-dark);}
+  .badge.out{background:var(--red-soft);color:var(--red);}
+  .badge.warn{background:var(--amber-soft);color:var(--amber);}
+  .badge.best{background:var(--green);color:#fff;}
+
+  /* Tables */
+  .tbl-wrap{overflow:visible;}
+  table{width:100%;border-collapse:collapse;font-size:14px;}
+  th{text-align:left;font-size:12.5px;color:var(--faint);font-weight:700;padding:8px 8px;border-bottom:2px solid var(--line);white-space:nowrap;}
+  td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top;}
+  tr.best-row td{background:var(--green-soft);}
+  .seller-name{font-weight:700;}
+  .num-cell{white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .total-cell{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .score{font-weight:700;}
+  .empty-note{color:var(--muted);font-size:14.5px;padding:14px;border:1px dashed var(--line-strong);border-radius:10px;background:#fcfcfd;}
+
+  /* Log */
+  .log-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-height:420px;overflow:auto;}
+  .log-item{border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-size:14px;}
+  .log-item .when{font-size:12px;color:var(--faint);display:block;margin-bottom:2px;}
+  .log-item .who{font-weight:700;}
+
+  /* Approval */
+  #approvalCard{border-color:var(--green);box-shadow:0 0 0 1px var(--green);}
+  .check-table td:first-child{font-weight:600;}
+  .pass{color:var(--green-dark);font-weight:700;}
+  .fail{color:var(--red);font-weight:700;}
+  .summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;}
+  .summary-box{background:#fcfcfd;border:1px solid var(--line);border-radius:10px;padding:12px;}
+  .summary-box .v{font-size:20px;font-weight:800;}
+  .summary-box .k{font-size:12.5px;color:var(--faint);}
+
+  /* Modal */
+  .modal-back{
+    position:fixed;inset:0;background:rgba(16,24,40,.55);display:none;
+    align-items:center;justify-content:center;padding:16px;z-index:50;
+  }
+  .modal-back.open{display:flex;}
+  .modal{background:#fff;border-radius:var(--radius);max-width:440px;width:100%;padding:22px;}
+  .modal h3{font-size:17px;margin-bottom:8px;}
+  .modal p{font-size:14.5px;color:var(--muted);margin-bottom:16px;}
+
+  footer{margin-top:28px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13.5px;display:grid;gap:8px;}
+  footer strong{color:var(--ink);}
+  .proves{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:6px;}
+  .proves h3{font-size:14px;color:var(--ink);margin-bottom:5px;}
+  .proves ul{margin:0;padding-left:18px;display:grid;gap:3px;}
+
+  @media (max-width:900px){
+    .grid{grid-template-columns:1fr;}
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .proves{grid-template-columns:1fr;}
+  }
+  @media (max-width:720px){
+    /* Stack tables into labeled rows instead of sideways scrolling */
+    table.stack thead{display:none;}
+    table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%;}
+    table.stack tr{border:1px solid var(--line);border-radius:10px;margin-bottom:10px;padding:6px 4px;}
+    table.stack td{border-bottom:none;padding:5px 10px;display:flex;justify-content:space-between;gap:14px;text-align:right;}
+    table.stack td::before{content:attr(data-label);font-size:12.5px;font-weight:700;color:var(--faint);text-align:left;padding-top:2px;}
+    table.stack td.cell-main{display:block;text-align:left;}
+    table.stack td.cell-main::before{display:block;margin-bottom:2px;}
+    .two{grid-template-columns:1fr;}
+    .summary-grid{grid-template-columns:1fr;}
+    .brand-name{font-size:24px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site-head">
+    <div>
+      <h1 class="brand-name">Bid<span>Co</span></h1>
+      <p class="tagline">Agentic RFQ Exchange</p>
+    </div>
+    <p class="proto-badge"><span class="dot" aria-hidden="true"></span> Prototype: simulated sellers, no real payments</p>
+  </header>
+  <p class="intro">A working test of agent to agent procurement. A buyer posts a request for quote (RFQ) with mandate limits. Simulated seller agents bid, negotiate for up to three rounds inside those limits, and a human approves the final deal. Nothing here moves real money.</p>
+
+  <section class="stats" aria-label="Prototype totals">
+    <div class="stat"><div class="num" id="statRfqs">0</div><div class="lbl">RFQs saved</div></div>
+    <div class="stat"><div class="num" id="statDeals">0</div><div class="lbl">Deals approved</div></div>
+    <div class="stat"><div class="num" id="statValue">$0</div><div class="lbl">Approved value</div></div>
+    <div class="stat"><div class="num" id="statSavings">$0</div><div class="lbl">Savings vs budget cap</div></div>
+  </section>
+
+  <div class="grid">
+    <!-- RFQ FORM -->
+    <section class="card" aria-labelledby="rfqHeading">
+      <h2 id="rfqHeading">Buyer RFQ</h2>
+      <p class="sub">Post a buying need and the mandate your agent may negotiate inside. Demo values are prefilled so you can run the full flow in one click.</p>
+      <form id="rfqForm" novalidate>
+        <fieldset>
+          <legend>Buyer</legend>
+          <div class="field">
+            <label for="fCompany">Company</label>
+            <input type="text" id="fCompany" required autocomplete="organization" />
+          </div>
+          <div class="field">
+            <label for="fApprover">Human approver</label>
+            <input type="text" id="fApprover" required autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="fEmail">Approver email</label>
+            <input type="email" id="fEmail" required autocomplete="email" />
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>What to buy</legend>
+          <div class="two">
+            <div class="field">
+              <label for="fCategory">Category</label>
+              <select id="fCategory">
+                <option>Packaging</option>
+                <option>Office supplies</option>
+                <option>Printing</option>
+                <option>Software renewal</option>
+                <option>Freight</option>
+                <option>Facilities</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fQty">Quantity</label>
+              <input type="number" id="fQty" min="1" step="1" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="fItem">Item and spec</label>
+            <input type="text" id="fItem" required />
+          </div>
+          <div class="two">
+            <div class="field">
+              <label for="fZip">Delivery ZIP</label>
+              <input type="text" id="fZip" inputmode="numeric" required />
+            </div>
+            <div class="field">
+              <label for="fNeedBy">Need by</label>
+              <input type="date" id="fNeedBy" required />
+            </div>
+          </div>
+          <div class="two">
+            <div class="field">
+              <label for="fFrequency">Frequency</label>
+              <select id="fFrequency">
+                <option value="monthly">Monthly</option>
+                <option value="one-time">One time</option>
+                <option value="quarterly">Quarterly</option>
+                <option value="weekly">Weekly</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fTerms">Terms requested</label>
+              <select id="fTerms">
+                <option>Net 30</option>
+                <option>Net 15</option>
+                <option>Net 45</option>
+                <option>Prepaid</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Budget and current cost</legend>
+          <div class="two">
+            <div class="field">
+              <label for="fCap">Budget cap, total ($)</label>
+              <input type="number" id="fCap" min="1" step="0.01" required />
+            </div>
+            <div class="field">
+              <label for="fCurrent">Current supplier total ($)</label>
+              <input type="number" id="fCurrent" min="0" step="0.01" required />
+              <p class="hint">What the buyer pays today for the same order.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Mandate limits</legend>
+          <div class="two">
+            <div class="field">
+              <label for="fPerOrder">Per order cap ($)</label>
+              <input type="number" id="fPerOrder" min="1" step="0.01" required />
+            </div>
+            <div class="field">
+              <label for="fMonthly">Monthly cap ($)</label>
+              <input type="number" id="fMonthly" min="1" step="0.01" required />
+            </div>
+          </div>
+          <div class="two">
+            <div class="field">
+              <label for="fThreshold">Human approval above ($)</label>
+              <input type="number" id="fThreshold" min="0" step="0.01" required />
+            </div>
+            <div class="field">
+              <label for="fExpiry">Mandate expiry</label>
+              <input type="date" id="fExpiry" required />
+            </div>
+          </div>
+          <div class="check-row">
+            <input type="checkbox" id="fSubs" />
+            <label for="fSubs">Seller agents may offer substitutes that meet the spec</label>
+          </div>
+          <p class="hint">A bid that breaks any mandate limit cannot be approved. The mandate is the contract the agents negotiate inside.</p>
+        </fieldset>
+
+        <p id="formError" class="fail" role="alert" style="display:none;font-size:14px;margin-bottom:10px;"></p>
+        <div class="btn-row">
+          <button type="submit" class="btn primary">Post RFQ and collect bids</button>
+          <button type="button" class="btn" id="resetDemoBtn">Reset demo</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- RIGHT COLUMN -->
+    <div class="col-stack">
+      <section class="card" aria-labelledby="bidsHeading">
+        <div class="card-head">
+          <h2 id="bidsHeading">Seller bids</h2>
+          <span id="rfqStatus"></span>
+        </div>
+        <p class="sub" id="bidsSub">Post an RFQ to receive bids from simulated seller agents. Bids are sorted by total cost. The best value in mandate bid is highlighted.</p>
+        <div id="bidsArea">
+          <p class="empty-note">No bids yet. The demo RFQ on the left is ready to post.</p>
+        </div>
+        <div class="btn-row" id="negotiateRow" style="display:none;">
+          <button type="button" class="btn primary" id="negotiateBtn">Run negotiation round</button>
+          <span class="hint" id="roundLabel" style="align-self:center;"></span>
+        </div>
+      </section>
+
+      <section class="card" id="approvalCard" aria-labelledby="approvalHeading" style="display:none;">
+        <h2 id="approvalHeading">Human approval</h2>
+        <p class="sub">Agents negotiated. Only a human can approve. Review the mandate checks, then confirm.</p>
+        <div id="approvalBody"></div>
+        <div class="check-row">
+          <input type="checkbox" id="confirmCheck" />
+          <label for="confirmCheck">I am the named approver. I reviewed this bid against the mandate and I approve this deal for the pilot. I understand no payment is taken by this prototype.</label>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn primary" id="confirmBtn" disabled>Confirm approval</button>
+          <button type="button" class="btn" id="cancelApprovalBtn">Cancel</button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="logHeading">
+        <h2 id="logHeading">Negotiation log</h2>
+        <p class="sub">Every agent message on the current RFQ, newest first.</p>
+        <div id="logArea"><p class="empty-note">No activity yet.</p></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="col-stack" style="margin-top:16px;">
+    <section class="card" aria-labelledby="dealsHeading">
+      <h2 id="dealsHeading">Deal records</h2>
+      <p class="sub">Approved deals are saved in this browser and restored on reload. Status on every deal: Approved - pilot, no payment taken.</p>
+      <div id="dealsArea"><p class="empty-note">No deals approved yet.</p></div>
+    </section>
+
+    <section class="card" aria-labelledby="savedHeading">
+      <h2 id="savedHeading">Saved RFQs</h2>
+      <p class="sub">Every RFQ you post is saved in this browser. Open one to see its bids and log again.</p>
+      <div id="savedArea"><p class="empty-note">No RFQs saved yet.</p></div>
+    </section>
+
+    <section class="card" aria-labelledby="dataHeading">
+      <h2 id="dataHeading">Data tools</h2>
+      <p class="sub">Export the test data as CSV for review, or wipe the prototype clean.</p>
+      <div class="btn-row">
+        <button type="button" class="btn" id="exportDealsBtn">Export deals CSV</button>
+        <button type="button" class="btn" id="exportRfqsBtn">Export RFQs CSV</button>
+        <button type="button" class="btn" id="exportBidsBtn">Export current bids CSV</button>
+        <button type="button" class="btn danger" id="clearBtn">Clear saved data</button>
+      </div>
+      <p class="hint" id="dataNote" role="status"></p>
+    </section>
+  </div>
+
+  <footer>
+    <div class="proves">
+      <div>
+        <h3>What this prototype proves</h3>
+        <ul>
+          <li>A buyer can state a need and hard mandate limits in one form.</li>
+          <li>Seller agents can bid and concede inside those limits over set rounds.</li>
+          <li>Mandate checks can block an out of limit deal before a human ever sees an approve button.</li>
+          <li>A human approval step can create a clean, exportable deal record.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>What it does not prove</h3>
+        <ul>
+          <li>Real sellers will connect agents or honor simulated prices.</li>
+          <li>Buyers will delegate real spend without a concierge first.</li>
+          <li>Payments, escrow, delivery proof, and disputes work. None are built here.</li>
+          <li>That liquidity exists. That takes the 3 buyer, 3 seller concierge test.</li>
+        </ul>
+      </div>
+    </div>
+    <p><strong>Trust notes:</strong> All four sellers are simulated and labeled as such. This prototype holds no money, takes no custody of funds, and makes no autonomous payment. Every approved deal still requires a named human approver and an explicit confirmation. Data lives only in this browser (localStorage) and can be exported or cleared above.</p>
+    <p>BidCo - Agentic RFQ Exchange prototype, built December 16, 2026. For validation testing only.</p>
+  </footer>
+</div>
+
+<div class="modal-back" id="clearModal" role="dialog" aria-modal="true" aria-labelledby="clearModalTitle">
+  <div class="modal">
+    <h3 id="clearModalTitle">Clear all saved data?</h3>
+    <p>This deletes every saved RFQ, bid, negotiation log, and deal record stored in this browser. Exported CSV files are not affected. This cannot be undone.</p>
+    <div class="btn-row">
+      <button type="button" class="btn danger" id="clearConfirmBtn">Yes, clear everything</button>
+      <button type="button" class="btn" id="clearCancelBtn">Keep my data</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var LS_RFQS = "bidco_rfqs_v1";
+  var LS_DEALS = "bidco_deals_v1";
+  var LS_CURRENT = "bidco_current_v1";
+  var TAX_RATE = 0.06;
+  var MAX_ROUNDS = 3;
+
+  var SELLERS = [
+    { key:"northline", name:"Northline Supply",  factor:1.22, floorFactor:1.05, shipping:45, days:9,  terms:"Net 30",  rep:4.8, settled:214, match:"Exact" },
+    { key:"harbor",    name:"Harbor Packaging",  factor:0.98, floorFactor:0.92, shipping:28, days:6,  terms:"Net 30",  rep:4.6, settled:156, match:"Exact" },
+    { key:"value",     name:"ValueSource",       factor:0.90, floorFactor:0.86, shipping:55, days:12, terms:"Prepaid", rep:4.2, settled:89,  match:"Substitute" },
+    { key:"metro",     name:"Metro Industrial",  factor:1.08, floorFactor:0.97, shipping:0,  days:4,  terms:"Net 15",  rep:4.9, settled:342, match:"Exact" }
+  ];
+
+  var state = { rfqs:[], deals:[], currentId:null };
+  var pendingApprovalBidId = null;
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s == null ? "" : s)
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+      .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+  }
+  function money(n){
+    var v = Number(n) || 0;
+    return "$" + v.toLocaleString("en-US",{minimumFractionDigits:2, maximumFractionDigits:2});
+  }
+  function moneyShort(n){
+    var v = Number(n) || 0;
+    if (Math.abs(v) >= 1000 && v % 1 === 0) return "$" + v.toLocaleString("en-US");
+    return money(v);
+  }
+  function round2(n){ return Math.round(n * 100) / 100; }
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  function toISODate(d){ return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()); }
+  function addDays(base, days){ var d = new Date(base.getTime()); d.setDate(d.getDate() + days); return d; }
+  function fmtDate(iso){
+    if (!iso) return "";
+    var p = String(iso).slice(0,10).split("-");
+    if (p.length !== 3) return esc(iso);
+    var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    return months[Number(p[1])-1] + " " + Number(p[2]) + ", " + p[0];
+  }
+  function fmtTime(ts){
+    var d = new Date(ts);
+    return fmtDate(toISODate(d)) + ", " + d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});
+  }
+  function uid(prefix){ return prefix + "_" + Date.now().toString(36) + Math.floor(Math.random()*9999).toString(36); }
+
+  function save(){
+    try {
+      localStorage.setItem(LS_RFQS, JSON.stringify(state.rfqs));
+      localStorage.setItem(LS_DEALS, JSON.stringify(state.deals));
+      localStorage.setItem(LS_CURRENT, JSON.stringify(state.currentId));
+    } catch(e){ /* storage unavailable, prototype still runs in memory */ }
+  }
+  function load(){
+    try {
+      var r = JSON.parse(localStorage.getItem(LS_RFQS) || "[]");
+      var d = JSON.parse(localStorage.getItem(LS_DEALS) || "[]");
+      var c = JSON.parse(localStorage.getItem(LS_CURRENT) || "null");
+      if (Array.isArray(r)) state.rfqs = r;
+      if (Array.isArray(d)) state.deals = d;
+      if (typeof c === "string") state.currentId = c;
+    } catch(e){ /* start clean */ }
+  }
+  function currentRfq(){
+    for (var i = 0; i < state.rfqs.length; i++){
+      if (state.rfqs[i].id === state.currentId) return state.rfqs[i];
+    }
+    return state.rfqs.length ? state.rfqs[state.rfqs.length - 1] : null;
+  }
+
+  /* ---------- Demo values ---------- */
+  function setDemoValues(){
+    $("fCompany").value = "Sample Buyer Co (demo)";
+    $("fApprover").value = "Demo Approver";
+    $("fEmail").value = "buyer@example.com";
+    $("fCategory").value = "Packaging";
+    $("fQty").value = 500;
+    $("fItem").value = "500 mailer boxes 10x8x4 kraft";
+    $("fZip").value = "20740";
+    $("fCap").value = 650;
+    $("fCurrent").value = 720;
+    $("fFrequency").value = "monthly";
+    $("fTerms").value = "Net 30";
+    $("fPerOrder").value = 650;
+    $("fMonthly").value = 2000;
+    $("fThreshold").value = 500;
+    $("fSubs").checked = true;
+    var now = new Date();
+    $("fNeedBy").value = toISODate(addDays(now, 14));
+    $("fExpiry").value = toISODate(addDays(now, 90));
+    $("formError").style.display = "none";
+  }
+
+  /* ---------- Bid math ---------- */
+  function totals(bid, rfq){
+    var subtotal = round2(bid.unit * rfq.quantity);
+    var tax = round2(subtotal * TAX_RATE);
+    var total = round2(subtotal + bid.shipping + tax);
+    return { subtotal:subtotal, tax:tax, total:total };
+  }
+  function deliveryISO(bid){
+    return toISODate(addDays(new Date(), bid.days));
+  }
+  function monthApprovedSpend(){
+    var now = new Date();
+    var sum = 0;
+    state.deals.forEach(function(dl){
+      var d = new Date(dl.approvedAt);
+      if (d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth()) sum += Number(dl.total) || 0;
+    });
+    return sum;
+  }
+  function mandateChecks(bid, rfq){
+    var t = totals(bid, rfq);
+    var todayISO = toISODate(new Date());
+    var delISO = deliveryISO(bid);
+    var spent = monthApprovedSpend();
+    var checks = [
+      { label:"Total within budget cap", pass: t.total <= rfq.budgetCap,
+        detail: money(t.total) + " vs cap " + money(rfq.budgetCap) },
+      { label:"Total within per order cap", pass: t.total <= rfq.perOrderCap,
+        detail: money(t.total) + " vs cap " + money(rfq.perOrderCap) },
+      { label:"Within monthly cap incl. approved deals this month", pass: (t.total + spent) <= rfq.monthlyCap,
+        detail: money(t.total + spent) + " vs cap " + money(rfq.monthlyCap) },
+      { label:"Delivery by need by date", pass: delISO <= rfq.needBy,
+        detail: "Arrives " + fmtDate(delISO) + ", needed by " + fmtDate(rfq.needBy) },
+      { label:"Mandate not expired", pass: rfq.mandateExpiry >= todayISO,
+        detail: "Mandate expires " + fmtDate(rfq.mandateExpiry) },
+      { label:"Match type allowed", pass: bid.match === "Exact" || rfq.substitutes,
+        detail: bid.match === "Exact" ? "Exact match to spec" : (rfq.substitutes ? "Substitute allowed by mandate" : "Substitute offered, mandate allows exact only") }
+    ];
+    return checks;
+  }
+  function inMandate(bid, rfq){
+    return mandateChecks(bid, rfq).every(function(c){ return c.pass; });
+  }
+  function valueScores(rfq){
+    var bids = rfq.bids || [];
+    var scores = {};
+    if (!bids.length) return scores;
+    var totalsArr = bids.map(function(b){ return totals(b, rfq).total; });
+    var maxT = Math.max.apply(null, totalsArr), minT = Math.min.apply(null, totalsArr);
+    var maxD = Math.max.apply(null, bids.map(function(b){ return b.days; }));
+    var minD = Math.min.apply(null, bids.map(function(b){ return b.days; }));
+    bids.forEach(function(b){
+      var t = totals(b, rfq).total;
+      var price = (maxT === minT) ? 25 : ((maxT - t) / (maxT - minT)) * 50;
+      var speed = (maxD === minD) ? 12.5 : ((maxD - b.days) / (maxD - minD)) * 25;
+      var rep = (b.rep / 5) * 25;
+      scores[b.id] = Math.round(price + speed + rep);
+    });
+    return scores;
+  }
+  function bestValueBid(rfq){
+    var scores = valueScores(rfq);
+    var best = null, bestScore = -1;
+    (rfq.bids || []).forEach(function(b){
+      if (inMandate(b, rfq) && scores[b.id] > bestScore){ best = b; bestScore = scores[b.id]; }
+    });
+    return best;
+  }
+
+  function generateBids(rfq){
+    // Factors target the all in total (goods + shipping + 6% tax) as a share of
+    // the budget cap, so opening bids straddle the cap: two in, two out.
+    return SELLERS.map(function(s){
+      var subtotal = (rfq.budgetCap * s.factor - s.shipping) / (1 + TAX_RATE);
+      var floorSubtotal = (rfq.budgetCap * s.floorFactor - s.shipping) / (1 + TAX_RATE);
+      var unit = round2(Math.max(subtotal, rfq.quantity * 0.01) / rfq.quantity);
+      var floorUnit = round2(Math.max(floorSubtotal, rfq.quantity * 0.01) / rfq.quantity);
+      if (floorUnit > unit) floorUnit = unit;
+      return {
+        id: uid("bid"), sellerKey: s.key, seller: s.name, simulated: true,
+        unit: unit, floorUnit: floorUnit, shipping: s.shipping, days: s.days,
+        terms: s.terms, rep: s.rep, settled: s.settled, match: s.match
+      };
+    });
+  }
+
+  function logEntry(rfq, who, text){
+    rfq.log = rfq.log || [];
+    rfq.log.unshift({ at: Date.now(), who: who, text: text });
+  }
+
+  /* ---------- Rendering ---------- */
+  function renderStats(){
+    var approvedValue = state.deals.reduce(function(s,d){ return s + (Number(d.total)||0); }, 0);
+    var savings = state.deals.reduce(function(s,d){ return s + (Number(d.savingsVsCap)||0); }, 0);
+    $("statRfqs").textContent = state.rfqs.length;
+    $("statDeals").textContent = state.deals.length;
+    $("statValue").textContent = moneyShort(approvedValue);
+    $("statSavings").textContent = moneyShort(savings);
+  }
+
+  function renderBids(){
+    var rfq = currentRfq();
+    var area = $("bidsArea");
+    var negRow = $("negotiateRow");
+    if (!rfq || !rfq.bids || !rfq.bids.length){
+      area.innerHTML = '<p class="empty-note">No bids yet. The demo RFQ on the left is ready to post.</p>';
+      negRow.style.display = "none";
+      $("rfqStatus").innerHTML = "";
+      $("bidsSub").textContent = "Post an RFQ to receive bids from simulated seller agents. Bids are sorted by total cost. The best value in mandate bid is highlighted.";
+      renderLog();
+      return;
+    }
+    $("bidsSub").textContent = "RFQ for " + rfq.company + ": " + rfq.item + ", deliver to ZIP " + rfq.zip + " by " + fmtDate(rfq.needBy) + ". Budget cap " + money(rfq.budgetCap) + ". Tax shown is a 6% estimate on goods.";
+    $("rfqStatus").innerHTML = rfq.status === "Approved"
+      ? '<span class="badge in">Deal approved</span>'
+      : '<span class="badge warn">Open, awaiting approval</span>';
+
+    var scores = valueScores(rfq);
+    var best = bestValueBid(rfq);
+    var sorted = rfq.bids.slice().sort(function(a,b){ return totals(a,rfq).total - totals(b,rfq).total; });
+
+    var html = '<div class="tbl-wrap"><table class="stack"><thead><tr>' +
+      '<th>Seller agent</th><th>Unit</th><th>Shipping</th><th>Tax est.</th><th>Total</th>' +
+      '<th>Delivery</th><th>Terms</th><th>Reputation</th><th>Value score</th><th>Mandate</th><th>Action</th>' +
+      '</tr></thead><tbody>';
+    sorted.forEach(function(b){
+      var t = totals(b, rfq);
+      var ok = inMandate(b, rfq);
+      var isBest = best && best.id === b.id;
+      var approved = rfq.status === "Approved";
+      html += '<tr' + (isBest ? ' class="best-row"' : '') + '>' +
+        '<td class="cell-main" data-label="Seller agent"><span class="seller-name">' + esc(b.seller) + '</span> ' +
+          '<span class="badge sim">Simulated</span>' + (isBest ? ' <span class="badge best">Best value</span>' : '') +
+          '<br><span style="font-size:12.5px;color:var(--faint);">' + esc(b.match) + ' match</span></td>' +
+        '<td data-label="Unit" class="num-cell">' + money(b.unit) + '</td>' +
+        '<td data-label="Shipping" class="num-cell">' + (b.shipping === 0 ? "Free" : money(b.shipping)) + '</td>' +
+        '<td data-label="Tax est." class="num-cell">' + money(t.tax) + '</td>' +
+        '<td data-label="Total" class="total-cell">' + money(t.total) + '</td>' +
+        '<td data-label="Delivery">' + b.days + ' days<br><span style="font-size:12.5px;color:var(--faint);">' + fmtDate(deliveryISO(b)) + '</span></td>' +
+        '<td data-label="Terms">' + esc(b.terms) + '</td>' +
+        '<td data-label="Reputation">' + b.rep.toFixed(1) + ' / 5<br><span style="font-size:12.5px;color:var(--faint);">' + b.settled + ' settled deals</span></td>' +
+        '<td data-label="Value score" class="score">' + scores[b.id] + ' / 100</td>' +
+        '<td data-label="Mandate">' + (ok ? '<span class="badge in">In mandate</span>' : '<span class="badge out">Out of mandate</span>') + '</td>' +
+        '<td data-label="Action">' +
+          (approved
+            ? '<span style="font-size:13px;color:var(--faint);">Closed</span>'
+            : '<button type="button" class="btn small' + (ok ? ' primary' : '') + '" data-approve="' + esc(b.id) + '"' + (ok ? '' : ' disabled title="Out of mandate bids cannot be approved"') + '>Approve</button>') +
+        '</td></tr>';
+    });
+    html += '</tbody></table></div>';
+    area.innerHTML = html;
+
+    var approveBtns = area.querySelectorAll("[data-approve]");
+    for (var i = 0; i < approveBtns.length; i++){
+      approveBtns[i].addEventListener("click", function(){
+        openApproval(this.getAttribute("data-approve"));
+      });
+    }
+
+    if (rfq.status === "Approved"){
+      negRow.style.display = "none";
+    } else {
+      negRow.style.display = "flex";
+      var btn = $("negotiateBtn");
+      $("roundLabel").textContent = "Round " + (rfq.round || 0) + " of " + MAX_ROUNDS + " used" + ((rfq.round || 0) >= MAX_ROUNDS ? ". Negotiation closed." : "");
+      if ((rfq.round || 0) >= MAX_ROUNDS){ btn.disabled = true; btn.textContent = "Negotiation complete"; }
+      else { btn.disabled = false; btn.textContent = "Run negotiation round " + ((rfq.round || 0) + 1); }
+    }
+    renderLog();
+  }
+
+  function renderLog(){
+    var rfq = currentRfq();
+    var area = $("logArea");
+    if (!rfq || !rfq.log || !rfq.log.length){
+      area.innerHTML = '<p class="empty-note">No activity yet.</p>';
+      return;
+    }
+    var html = '<ul class="log-list">';
+    rfq.log.forEach(function(e){
+      html += '<li class="log-item"><span class="when">' + esc(fmtTime(e.at)) + '</span>' +
+        '<span class="who">' + esc(e.who) + ':</span> ' + esc(e.text) + '</li>';
+    });
+    html += '</ul>';
+    area.innerHTML = html;
+  }
+
+  function renderDeals(){
+    var area = $("dealsArea");
+    if (!state.deals.length){
+      area.innerHTML = '<p class="empty-note">No deals approved yet.</p>';
+      return;
+    }
+    var sorted = state.deals.slice().sort(function(a,b){ return b.approvedAt - a.approvedAt; });
+    var html = '<div class="tbl-wrap"><table class="stack"><thead><tr>' +
+      '<th>Approved</th><th>Seller</th><th>Item</th><th>Total</th><th>Savings vs cap</th><th>Savings vs current</th><th>Approver</th><th>Status</th>' +
+      '</tr></thead><tbody>';
+    sorted.forEach(function(d){
+      html += '<tr>' +
+        '<td data-label="Approved">' + esc(fmtTime(d.approvedAt)) + '</td>' +
+        '<td data-label="Seller"><span class="seller-name">' + esc(d.seller) + '</span> <span class="badge sim">Simulated</span></td>' +
+        '<td data-label="Item">' + esc(d.item) + '</td>' +
+        '<td data-label="Total" class="total-cell">' + money(d.total) + '</td>' +
+        '<td data-label="Savings vs cap" class="num-cell">' + money(d.savingsVsCap) + '</td>' +
+        '<td data-label="Savings vs current" class="num-cell">' + money(d.savingsVsCurrent) + '</td>' +
+        '<td data-label="Approver">' + esc(d.approver) + '</td>' +
+        '<td data-label="Status"><span class="badge in">' + esc(d.status) + '</span></td></tr>';
+    });
+    html += '</tbody></table></div>';
+    area.innerHTML = html;
+  }
+
+  function renderSaved(){
+    var area = $("savedArea");
+    if (!state.rfqs.length){
+      area.innerHTML = '<p class="empty-note">No RFQs saved yet.</p>';
+      return;
+    }
+    var sorted = state.rfqs.slice().sort(function(a,b){ return b.createdAt - a.createdAt; });
+    var html = '<div class="tbl-wrap"><table class="stack"><thead><tr>' +
+      '<th>Posted</th><th>Company</th><th>Item</th><th>Budget cap</th><th>Bids</th><th>Rounds</th><th>Status</th><th>View</th>' +
+      '</tr></thead><tbody>';
+    sorted.forEach(function(r){
+      var isCurrent = currentRfq() && currentRfq().id === r.id;
+      html += '<tr>' +
+        '<td data-label="Posted">' + esc(fmtTime(r.createdAt)) + '</td>' +
+        '<td data-label="Company">' + esc(r.company) + (isCurrent ? ' <span class="badge in">Showing</span>' : '') + '</td>' +
+        '<td data-label="Item">' + esc(r.item) + '</td>' +
+        '<td data-label="Budget cap" class="num-cell">' + money(r.budgetCap) + '</td>' +
+        '<td data-label="Bids">' + (r.bids ? r.bids.length : 0) + '</td>' +
+        '<td data-label="Rounds">' + (r.round || 0) + ' / ' + MAX_ROUNDS + '</td>' +
+        '<td data-label="Status">' + (r.status === "Approved" ? '<span class="badge in">Approved</span>' : '<span class="badge warn">Open</span>') + '</td>' +
+        '<td data-label="View"><button type="button" class="btn small" data-view="' + esc(r.id) + '">View bids</button></td></tr>';
+    });
+    html += '</tbody></table></div>';
+    area.innerHTML = html;
+    var btns = area.querySelectorAll("[data-view]");
+    for (var i = 0; i < btns.length; i++){
+      btns[i].addEventListener("click", function(){
+        state.currentId = this.getAttribute("data-view");
+        pendingApprovalBidId = null;
+        $("approvalCard").style.display = "none";
+        save(); renderAll();
+        document.getElementById("bidsHeading").scrollIntoView({behavior:"smooth", block:"start"});
+      });
+    }
+  }
+
+  function renderAll(){
+    renderStats(); renderBids(); renderDeals(); renderSaved();
+  }
+
+  /* ---------- Negotiation ---------- */
+  function improveTerms(terms){
+    if (terms === "Prepaid") return "Net 15";
+    if (terms === "Net 15") return "Net 30";
+    if (terms === "Net 30") return "Net 30, 2% early pay discount";
+    return terms;
+  }
+  function negotiate(){
+    var rfq = currentRfq();
+    if (!rfq || rfq.status === "Approved") return;
+    if ((rfq.round || 0) >= MAX_ROUNDS) return;
+    rfq.round = (rfq.round || 0) + 1;
+    var round = rfq.round;
+    var targetTotal = round2(rfq.budgetCap * 0.92);
+    var entries = [];
+    entries.push({ who:"Buyer agent", text:"Round " + round + " counter. Target total " + money(targetTotal) + " (8% under the " + money(rfq.budgetCap) + " cap). Asking all sellers to move toward target on unit price" + (round >= 2 ? ", shipping, and delivery" : "") + (round >= 3 ? ", and to improve payment terms" : "") + "." });
+
+    rfq.bids.forEach(function(b){
+      var before = totals(b, rfq).total;
+      var notes = [];
+      var gap = b.unit - b.floorUnit;
+      if (gap > 0.001){
+        var step = round === 3 ? gap : gap * 0.5;
+        b.unit = round2(b.unit - step);
+        notes.push("unit price now " + money(b.unit));
+        if (b.unit <= b.floorUnit + 0.001) notes.push("floor price reached");
+      } else {
+        notes.push("unit price held at floor " + money(b.unit));
+      }
+      if (round >= 2 && b.shipping > 0){
+        b.shipping = round2(b.shipping * 0.5);
+        notes.push(b.shipping === 0 ? "shipping waived" : "shipping cut to " + money(b.shipping));
+      }
+      if (round >= 2 && b.days > 2){
+        b.days -= 1;
+        notes.push("delivery improved to " + b.days + " days");
+      }
+      if (round >= 3){
+        var nt = improveTerms(b.terms);
+        if (nt !== b.terms){ b.terms = nt; notes.push("terms improved to " + nt); }
+        if (b.shipping > 0){ b.shipping = 0; notes.push("remaining shipping waived"); }
+      }
+      var after = totals(b, rfq).total;
+      entries.push({ who:b.seller + " agent (simulated)", text:"Round " + round + " response: " + notes.join("; ") + ". New total " + money(after) + " (was " + money(before) + "). " + (inMandate(b, rfq) ? "Now in mandate." : "Still out of mandate.") });
+    });
+
+    // Log newest first: push seller entries then buyer entry so buyer ends on top within the round block order
+    for (var i = entries.length - 1; i >= 0; i--){
+      rfq.log.unshift({ at: Date.now(), who: entries[i].who, text: entries[i].text });
+    }
+    save(); renderAll();
+  }
+
+  /* ---------- Approval ---------- */
+  function openApproval(bidId){
+    var rfq = currentRfq();
+    if (!rfq) return;
+    var bid = null;
+    rfq.bids.forEach(function(b){ if (b.id === bidId) bid = b; });
+    if (!bid || !inMandate(bid, rfq) || rfq.status === "Approved") return;
+    pendingApprovalBidId = bidId;
+    var t = totals(bid, rfq);
+    var checks = mandateChecks(bid, rfq);
+    var savingsCap = round2(rfq.budgetCap - t.total);
+    var savingsCurrent = round2(rfq.currentSupplier - t.total);
+    var needsHuman = t.total > rfq.approvalThreshold;
+
+    var html = '<p style="font-size:15px;"><strong>' + esc(bid.seller) + '</strong> <span class="badge sim">Simulated seller</span></p>' +
+      '<p style="font-size:14px;color:var(--muted);margin-top:4px;">' + esc(rfq.item) + ' for ' + esc(rfq.company) + '. Unit ' + money(bid.unit) + ' x ' + rfq.quantity + ', shipping ' + (bid.shipping === 0 ? "free" : money(bid.shipping)) + ', tax est. ' + money(t.tax) + '. Delivery in ' + bid.days + ' days (' + fmtDate(deliveryISO(bid)) + '), terms ' + esc(bid.terms) + ', ' + esc(bid.match) + ' match, reputation ' + bid.rep.toFixed(1) + ' of 5 across ' + bid.settled + ' settled deals.</p>' +
+      '<div class="summary-grid">' +
+        '<div class="summary-box"><div class="v">' + money(t.total) + '</div><div class="k">Bid total</div></div>' +
+        '<div class="summary-box"><div class="v">' + money(savingsCap) + '</div><div class="k">Savings vs budget cap ' + money(rfq.budgetCap) + '</div></div>' +
+        '<div class="summary-box"><div class="v">' + money(savingsCurrent) + '</div><div class="k">Savings vs current supplier ' + money(rfq.currentSupplier) + '</div></div>' +
+        '<div class="summary-box"><div class="v">' + (needsHuman ? "Required" : "Recorded") + '</div><div class="k">Human approval: ' + (needsHuman ? "total is above the " + money(rfq.approvalThreshold) + " threshold" : "total is at or under the " + money(rfq.approvalThreshold) + " threshold, approval still recorded in this prototype") + '</div></div>' +
+      '</div>' +
+      '<table class="check-table"><thead><tr><th>Mandate check</th><th>Detail</th><th>Result</th></tr></thead><tbody>';
+    checks.forEach(function(c){
+      html += '<tr><td>' + esc(c.label) + '</td><td>' + esc(c.detail) + '</td><td class="' + (c.pass ? "pass" : "fail") + '">' + (c.pass ? "Pass" : "Fail") + '</td></tr>';
+    });
+    html += '</tbody></table>';
+    $("approvalBody").innerHTML = html;
+    $("confirmCheck").checked = false;
+    $("confirmBtn").disabled = true;
+    $("approvalCard").style.display = "block";
+    $("approvalCard").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+
+  function confirmApproval(){
+    var rfq = currentRfq();
+    if (!rfq || !pendingApprovalBidId || !$("confirmCheck").checked) return;
+    var bid = null;
+    rfq.bids.forEach(function(b){ if (b.id === pendingApprovalBidId) bid = b; });
+    if (!bid || !inMandate(bid, rfq)) return;
+    var t = totals(bid, rfq);
+    var deal = {
+      id: uid("deal"), rfqId: rfq.id, seller: bid.seller, item: rfq.item,
+      quantity: rfq.quantity, unit: bid.unit, total: t.total,
+      savingsVsCap: round2(rfq.budgetCap - t.total),
+      savingsVsCurrent: round2(rfq.currentSupplier - t.total),
+      approver: rfq.approver, approvedAt: Date.now(),
+      status: "Approved - pilot, no payment taken"
+    };
+    state.deals.push(deal);
+    rfq.status = "Approved";
+    rfq.dealId = deal.id;
+    logEntry(rfq, "Human approver (" + rfq.approver + ")", "Approved " + bid.seller + " at " + money(t.total) + " after " + (rfq.round || 0) + " negotiation round(s). Deal recorded as: Approved - pilot, no payment taken.");
+    pendingApprovalBidId = null;
+    $("approvalCard").style.display = "none";
+    save(); renderAll();
+    $("dataNote").textContent = "Deal approved and saved. No payment was taken.";
+    document.getElementById("dealsHeading").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+
+  /* ---------- CSV export ---------- */
+  function csvCell(v){
+    var s = String(v == null ? "" : v);
+    if (/[",\n]/.test(s)) return '"' + s.replace(/"/g,'""') + '"';
+    return s;
+  }
+  function downloadCSV(filename, header, rows){
+    var lines = [header.map(csvCell).join(",")];
+    rows.forEach(function(r){ lines.push(r.map(csvCell).join(",")); });
+    var blob = new Blob([lines.join("\n")], { type:"text/csv" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 500);
+  }
+  function exportDeals(){
+    if (!state.deals.length){ $("dataNote").textContent = "No deals to export yet."; return; }
+    downloadCSV("bidco-deals.csv",
+      ["Deal ID","RFQ ID","Approved at","Seller","Item","Quantity","Unit price","Total","Savings vs budget cap","Savings vs current supplier","Approver","Status"],
+      state.deals.map(function(d){ return [d.id, d.rfqId, new Date(d.approvedAt).toISOString(), d.seller, d.item, d.quantity, d.unit, d.total, d.savingsVsCap, d.savingsVsCurrent, d.approver, d.status]; }));
+    $("dataNote").textContent = "Deals CSV downloaded.";
+  }
+  function exportRfqs(){
+    if (!state.rfqs.length){ $("dataNote").textContent = "No RFQs to export yet."; return; }
+    downloadCSV("bidco-rfqs.csv",
+      ["RFQ ID","Posted at","Company","Approver","Email","Category","Item","Quantity","ZIP","Budget cap","Current supplier","Frequency","Terms requested","Per order cap","Monthly cap","Approval threshold","Need by","Mandate expiry","Substitutes allowed","Negotiation rounds","Status"],
+      state.rfqs.map(function(r){ return [r.id, new Date(r.createdAt).toISOString(), r.company, r.approver, r.email, r.category, r.item, r.quantity, r.zip, r.budgetCap, r.currentSupplier, r.frequency, r.termsRequested, r.perOrderCap, r.monthlyCap, r.approvalThreshold, r.needBy, r.mandateExpiry, r.substitutes ? "Yes" : "No", r.round || 0, r.status]; }));
+    $("dataNote").textContent = "RFQs CSV downloaded.";
+  }
+  function exportBids(){
+    var rfq = currentRfq();
+    if (!rfq || !rfq.bids || !rfq.bids.length){ $("dataNote").textContent = "No current bids to export. Post an RFQ first."; return; }
+    var scores = valueScores(rfq);
+    downloadCSV("bidco-bids.csv",
+      ["RFQ ID","Seller","Simulated","Unit price","Quantity","Subtotal","Shipping","Tax estimate 6%","Total","Delivery days","Delivery date","Terms","Reputation","Settled deals","Match","Value score","In mandate"],
+      rfq.bids.map(function(b){
+        var t = totals(b, rfq);
+        return [rfq.id, b.seller, "Yes", b.unit, rfq.quantity, t.subtotal, b.shipping, t.tax, t.total, b.days, deliveryISO(b), b.terms, b.rep, b.settled, b.match, scores[b.id], inMandate(b, rfq) ? "Yes" : "No"];
+      }));
+    $("dataNote").textContent = "Current bids CSV downloaded.";
+  }
+
+  /* ---------- Form submit ---------- */
+  function numVal(id){
+    var v = parseFloat($(id).value);
+    return isNaN(v) ? NaN : v;
+  }
+  function onSubmit(ev){
+    ev.preventDefault();
+    var err = $("formError");
+    var company = $("fCompany").value.trim();
+    var approver = $("fApprover").value.trim();
+    var email = $("fEmail").value.trim();
+    var item = $("fItem").value.trim();
+    var zip = $("fZip").value.trim();
+    var qty = parseInt($("fQty").value, 10);
+    var cap = numVal("fCap"), current = numVal("fCurrent");
+    var perOrder = numVal("fPerOrder"), monthly = numVal("fMonthly"), threshold = numVal("fThreshold");
+    var needBy = $("fNeedBy").value, expiry = $("fExpiry").value;
+
+    var problems = [];
+    if (!company) problems.push("company");
+    if (!approver) problems.push("human approver");
+    if (!email || email.indexOf("@") < 1) problems.push("a valid approver email");
+    if (!item) problems.push("item and spec");
+    if (!zip) problems.push("delivery ZIP");
+    if (!(qty > 0)) problems.push("quantity above 0");
+    if (!(cap > 0)) problems.push("budget cap above 0");
+    if (isNaN(current) || current < 0) problems.push("current supplier total");
+    if (!(perOrder > 0)) problems.push("per order cap above 0");
+    if (!(monthly > 0)) problems.push("monthly cap above 0");
+    if (isNaN(threshold) || threshold < 0) problems.push("approval threshold");
+    if (!needBy) problems.push("need by date");
+    if (!expiry) problems.push("mandate expiry date");
+    if (problems.length){
+      err.textContent = "Please add: " + problems.join(", ") + ".";
+      err.style.display = "block";
+      err.scrollIntoView({behavior:"smooth", block:"center"});
+      return;
+    }
+    err.style.display = "none";
+
+    var rfq = {
+      id: uid("rfq"), createdAt: Date.now(),
+      company: company, approver: approver, email: email,
+      category: $("fCategory").value, item: item, quantity: qty, zip: zip,
+      budgetCap: cap, currentSupplier: current,
+      frequency: $("fFrequency").value, termsRequested: $("fTerms").value,
+      perOrderCap: perOrder, monthlyCap: monthly, approvalThreshold: threshold,
+      needBy: needBy, mandateExpiry: expiry, substitutes: $("fSubs").checked,
+      round: 0, status: "Open", bids: [], log: []
+    };
+    rfq.bids = generateBids(rfq);
+    logEntry(rfq, "System", "RFQ posted by " + company + ". Mandate: budget cap " + money(cap) + ", per order cap " + money(perOrder) + ", monthly cap " + money(monthly) + ", human approval above " + money(threshold) + ", mandate expires " + fmtDate(expiry) + ".");
+    rfq.bids.slice().reverse().forEach(function(b){
+      var t = totals(b, rfq);
+      logEntry(rfq, b.seller + " agent (simulated)", "Opening bid: unit " + money(b.unit) + ", shipping " + (b.shipping === 0 ? "free" : money(b.shipping)) + ", total " + money(t.total) + ", delivery " + b.days + " days, terms " + b.terms + ", " + b.match.toLowerCase() + " match. " + (inMandate(b, rfq) ? "In mandate." : "Out of mandate."));
+    });
+    logEntry(rfq, "System", "4 simulated seller agents received the RFQ and submitted opening bids. No real sellers are connected to this prototype.");
+
+    state.rfqs.push(rfq);
+    state.currentId = rfq.id;
+    pendingApprovalBidId = null;
+    $("approvalCard").style.display = "none";
+    save(); renderAll();
+    document.getElementById("bidsHeading").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+
+  /* ---------- Wiring ---------- */
+  function init(){
+    load();
+    setDemoValues();
+    // If a saved RFQ exists, keep its own dates in the form defaults logic only; form stays demo.
+    $("rfqForm").addEventListener("submit", onSubmit);
+    $("resetDemoBtn").addEventListener("click", function(){
+      setDemoValues();
+      $("dataNote").textContent = "Demo values restored. Saved RFQs and deals were not changed.";
+    });
+    $("negotiateBtn").addEventListener("click", negotiate);
+    $("confirmCheck").addEventListener("change", function(){
+      $("confirmBtn").disabled = !this.checked;
+    });
+    $("confirmBtn").addEventListener("click", confirmApproval);
+    $("cancelApprovalBtn").addEventListener("click", function(){
+      pendingApprovalBidId = null;
+      $("approvalCard").style.display = "none";
+    });
+    $("exportDealsBtn").addEventListener("click", exportDeals);
+    $("exportRfqsBtn").addEventListener("click", exportRfqs);
+    $("exportBidsBtn").addEventListener("click", exportBids);
+    $("clearBtn").addEventListener("click", function(){ $("clearModal").classList.add("open"); });
+    $("clearCancelBtn").addEventListener("click", function(){ $("clearModal").classList.remove("open"); });
+    $("clearConfirmBtn").addEventListener("click", function(){
+      state = { rfqs:[], deals:[], currentId:null };
+      pendingApprovalBidId = null;
+      try {
+        localStorage.removeItem(LS_RFQS);
+        localStorage.removeItem(LS_DEALS);
+        localStorage.removeItem(LS_CURRENT);
+      } catch(e){}
+      $("approvalCard").style.display = "none";
+      $("clearModal").classList.remove("open");
+      renderAll();
+      $("dataNote").textContent = "All saved prototype data cleared.";
+    });
+    renderAll();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</body>
+</html>
