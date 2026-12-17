@@ -1,421 +1,468 @@
 <!DOCTYPE html>
-<!-- Updated Nov 25, 2026: Current Projects adds Organizing by Karl (/organizingbykarl), Nature Prints (/nature-prints), Voiceover (/voiceover, demos live); contact topics updated. Nov 23: Photography card links to /photo (page is live); Dark Editorial background (Look 1, #16130f); GitHub and LinkedIn nav links are logo icons -->
+<!-- Hub Dec 16, 2026: medium spacing, Photography tab, LinkedIn and GitHub logo links. -->
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Brandon Hoffmann</title>
-<meta name="description" content="Brandon Hoffmann, based in Berwyn Heights, Maryland, in the Washington, DC area.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --text: #f2ede4;
-    --muted: #b5ab9c;
-    --accent: #0284c7;
-    --accent-text: #0284c7;
-    --accent-dark: #fbf7ee;
-    --line: #3a332a;
-    --card: #221e18;
-    --bg: #16130f;
-    --input: #221e18;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: 'EB Garamond', Georgia, serif;
-    font-size: 18px;
-    color: var(--text);
-    line-height: 1.6;
-    background: var(--bg);
-  }
-  h1, h2, h3, .btn, nav a {
-    font-family: 'Libre Caslon Text', Georgia, serif;
-  }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
-  nav {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background: var(--bg);
-    border-bottom: 1px solid var(--line);
-  }
-  .nav-inner {
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 14px 20px;
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    flex-wrap: wrap;
-  }
-  .nav-brand {
-    font-size: 1.05rem;
-    font-weight: 700;
-    letter-spacing: 1px;
-    color: var(--text);
-    text-decoration: none;
-    margin-right: auto;
-    border: 1.5px solid var(--text);
-    border-radius: 4px;
-    padding: 2px 8px;
-  }
-  .nav-links { display: flex; gap: 20px; flex-wrap: wrap; }
-  .nav-links a {
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 1rem;
-    font-weight: 400;
-  }
-  .nav-links a:hover { color: var(--accent-text); }
-  .nav-social { display: flex; gap: 16px; align-items: center; }
-  .nav-social a {
-    color: var(--accent-text);
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-  }
-  .nav-social svg {
-    width: 20px;
-    height: 20px;
-    fill: currentColor;
-    display: block;
-  }
-  .nav-toggle {
-    display: none;
-    background: none;
-    border: none;
-    cursor: pointer;
-    flex-direction: column;
-    gap: 5px;
-    padding: 6px 4px;
-  }
-  .nav-toggle span {
-    display: block;
-    width: 22px;
-    height: 2px;
-    background: var(--text);
-    border-radius: 2px;
-  }
-  header.hero { padding: 72px 0 48px; border-bottom: 1px solid var(--line); }
-  header.hero h1 { font-size: clamp(2.4rem, 7vw, 3.2rem); line-height: 1.15; margin-bottom: 8px; font-weight: 700; }
-  .buttons { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
-  .btn {
-    display: inline-block;
-    padding: 11px 22px;
-    border-radius: 6px;
-    text-decoration: none;
-    font-weight: 700;
-    font-size: 1.05rem;
-    cursor: pointer;
-    border: none;
-  }
-  .btn-primary { background: var(--accent); color: var(--accent-dark); }
-  .btn-outline { border: 2px solid var(--accent-text); color: var(--accent-text); background: transparent; }
-  section { padding: 48px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 70px; }
-  section h2 { font-size: 1.6rem; margin-bottom: 16px; font-weight: 700; }
-  section p { color: var(--muted); margin-bottom: 12px; }
-  section a { color: var(--accent-text); }
-  .cards { display: grid; gap: 16px; margin-top: 20px; }
-  @media (min-width: 720px) { .cards { grid-template-columns: 1fr 1fr 1fr; } }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 20px;
-  }
-  .card h3 { font-size: 1.25rem; margin-bottom: 8px; font-weight: 700; }
-  .card p { font-size: 0.95rem; margin-bottom: 14px; }
-  .card a { color: var(--accent-text); font-weight: 600; text-decoration: none; white-space: nowrap; font-size: 0.9rem; }
-  .archive { padding: 36px 0; }
-  .archive h2 { font-size: 1.3rem; }
-  .archive .card { padding: 16px; }
-  .archive .card h3 { font-size: 1.05rem; }
-  .archive .card p { font-size: 0.9rem; }
-  form { margin-top: 20px; }
-  .field { margin-bottom: 16px; }
-  .field label {
-    display: block;
-    margin-bottom: 6px;
-    font-weight: 600;
-    font-size: 0.95rem;
-  }
-  .field input,
-  .field select,
-  .field textarea {
-    width: 100%;
-    padding: 11px 12px;
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    background: var(--input);
-    color: var(--text);
-    font-size: 1rem;
-    font-family: inherit;
-  }
-  .field textarea { min-height: 120px; resize: vertical; }
-  .field input:focus,
-  .field select:focus,
-  .field textarea:focus {
-    outline: none;
-    border-color: var(--accent-text);
-  }
-  .signup-row { display: flex; gap: 12px; flex-wrap: wrap; }
-  .signup-row input[type="email"] {
-    flex: 1;
-    min-width: 220px;
-    padding: 11px 12px;
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    background: var(--input);
-    color: var(--text);
-    font-size: 1rem;
-    font-family: inherit;
-  }
-  .signup-row input[type="email"]:focus { outline: none; border-color: var(--accent-text); }
-  footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; }
-  @media (max-width: 640px) {
-    .nav-inner { padding: 10px 16px; gap: 12px; }
-    .nav-toggle { display: flex; }
-    .nav-links, .nav-social { display: none; }
-    nav.open .nav-inner { padding-bottom: 14px; }
-    nav.open .nav-links, nav.open .nav-social {
-      display: flex;
-      flex-basis: 100%;
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Brandon Hoffmann</title>
+    <meta name="description" content="Brandon Hoffmann builds products, writes poetry, and makes photographs in the Washington, DC area.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+    * {
+        box-sizing: border-box;
+        margin:0
     }
-    nav.open .nav-links {
-      flex-direction: column;
-      gap: 4px;
-      border-top: 1px solid var(--line);
-      padding-top: 10px;
+
+    body {
+        font-family: Inter, system-ui, sans-serif;
+        background: #faf7f1;
+        color: #1c1917;
+        font-size: 16px;
+        line-height: 1.5
     }
-    nav.open .nav-social {
-      flex-direction: row;
-      gap: 20px;
-      padding-top: 10px;
+
+    .wrap {
+        max-width: 1120px;
+        margin: auto;
+        padding: 28px 22px 36px
     }
-    .nav-links a { font-size: 1rem; padding: 4px 0; }
-    header.hero { padding: 40px 0 32px; }
-    .buttons { margin-top: 20px; }
-    section { padding: 32px 0; }
-    .cards { gap: 12px; }
-    .card { padding: 16px; }
-    .archive { padding: 28px 0; }
-    .archive .card { padding: 14px; }
-  }
-  footer a { color: var(--accent-text); text-decoration: none; }
-</style>
+
+    .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 20px;
+        flex-wrap: wrap;
+        padding-bottom: 8px
+    }
+
+    h1 {
+        font-family: Fraunces, Georgia, serif;
+        font-size: clamp(2rem, 5vw, 3rem);
+        line-height: 1
+    }
+
+    .sub {
+        color: #6b6259;
+        font-size: 1rem;
+        margin-top:8px
+    }
+
+    .nav {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        flex-wrap: wrap;
+        padding-top:10px
+    }
+
+    .nav a {
+        color: #14532d;
+        text-decoration: none;
+        font-weight: 600;
+        font-size:.95rem
+    }
+
+    .social {
+        display: inline-flex;
+        gap: 12px;
+        align-items:center
+    }
+
+    .social a {
+        display: inline-flex;
+        width: 34px;
+        height: 34px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #d8cbb8;
+        border-radius: 50%;
+        background:#fff
+    }
+
+    .social svg {
+        width: 18px;
+        height: 18px;
+        fill: #14532d
+    }
+
+    h2 {
+        font-size: .82rem;
+        letter-spacing: .13em;
+        text-transform: uppercase;
+        color: #6b6259;
+        margin: 34px 0 14px
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px
+    }
+
+    @media (min-width: 760px) {
+        .grid {
+            grid-template-columns:repeat(4, 1fr)
+        }
+
+        .grid3 {
+            grid-template-columns: repeat(3, 1fr)
+        }
+    }
+
+    .card {
+        display: block;
+        background: #fff;
+        border: 1px solid #e3d9cb;
+        border-radius: 16px;
+        padding: 20px;
+        text-decoration: none;
+        color: inherit;
+        min-height: 128px
+    }
+
+    .card:hover {
+        border-color:#14532d
+    }
+
+    .card b {
+        font-family: Fraunces, Georgia, serif;
+        font-size: 1.25rem;
+        display: block
+    }
+
+    .tag {
+        color: #14532d;
+        font-weight: 600;
+        font-size: .86rem;
+        display: block;
+        margin: 5px 0 8px
+    }
+
+    .card span {
+        color: #6b6259;
+        font-size: .92rem;
+        display: block
+    }
+
+    .archive .card {
+        min-height: 96px;
+        padding:16px 18px
+    }
+
+    .archive b {
+        font-size: 1.05rem
+    }
+
+    .bottom {
+        display: grid;
+        gap: 14px;
+        margin-top:34px
+    }
+
+    @media (min-width: 760px) {
+        .bottom {
+            grid-template-columns: 1fr 1.4fr
+        }
+    }
+
+    .panel {
+        background: #fff;
+        border: 1px solid #e3d9cb;
+        border-radius: 16px;
+        padding: 20px
+    }
+
+    .panel b {
+        font-family:Fraunces, Georgia, serif
+    }
+
+    .panel p {
+        color: #6b6259;
+        font-size: .86rem;
+        margin: 4px 0 10px
+    }
+
+    .row {
+        display: flex;
+        gap:8px
+    }
+
+    .row input {
+        flex: 1;
+        min-width: 0
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 9px;
+        border: 1px solid #e3d9cb;
+        border-radius: 8px;
+        font: inherit;
+        font-size: .92rem;
+        background: #fff
+    }
+
+    button {
+        background: #14532d;
+        color: #fff;
+        border: 0;
+        border-radius: 999px;
+        padding: 9px 16px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap
+    }
+
+    form.gridform {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap:8px
+    }
+
+    form.gridform textarea, form.gridform button {
+        grid-column:1/-1
+    }
+
+    textarea {
+        min-height: 64px
+    }
+
+    footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #6b6259;
+        font-size: .9rem;
+        margin-top: 30px;
+        flex-wrap: wrap;
+        gap:14px
+    }
+
+    footer a {
+        color: #14532d;
+        text-decoration: none
+    }
+
+    @media (max-width: 560px) {
+        .wrap {
+            padding:22px 16px 30px
+        }
+
+        .grid {
+            grid-template-columns: 1fr 1fr;
+            gap:10px
+        }
+
+        .card {
+            min-height: 118px;
+            padding:15px
+        }
+
+        .card b {
+            font-size:1.08rem
+        }
+
+        .card span {
+            font-size:.85rem
+        }
+
+        .nav {
+            gap: 12px
+        }
+    }
+    </style>
 </head>
 <body>
+    <div class="wrap">
+        <div class="topbar">
+            <div>
+                <h1>Brandon Hoffmann</h1>
+                <p class="sub">
+                    <i>Improving each day's experience one moment at a time.</i>
+                </p>
+            </div>
+            <nav class="nav" aria-label="Main">
+                <a href="#building">Building</a>
+                <a href="/photo">Photography</a>
+                <a href="#work">Work</a>
+                <a href="#creative">Creative</a>
+                <a href="#contact">Contact</a>
+                <span class="social">
+                    <a href="https://www.linkedin.com/in/brandonkarlhoffmann/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                        </svg>
+                    </a>
+                    <a href="https://github.com/brandon-hoffmann" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                        </svg>
+                    </a>
+                </span>
+            </nav>
+        </div>
 
-<nav>
-  <div class="nav-inner">
-    <a class="nav-brand" href="#top">BKH</a>
-    <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
-    <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#archive">Archive</a>
-      <a href="/photo">Photography</a>
-      <a href="#contact">Contact</a>
+        <h2 id="building">Building now</h2>
+        <div class="grid">
+            <a class="card" href="/loomy">
+                <b>Loomy</b>
+                <i class="tag">Memories to keepsakes</i>
+                <span>Photo or story into pillow, tote, blanket.</span>
+            </a>
+            <a class="card" href="/bidco">
+                <b>BidCo</b>
+                <i class="tag">Agentic RFQ Exchange</i>
+                <span>Agents negotiate. Humans set limits.</span>
+            </a>
+            <a class="card" href="/karlco">
+                <b>KarlCo</b>
+                <i class="tag">Build your writing</i>
+                <span>Signed copies, commissions, owned buyer list.</span>
+            </a>
+            <a class="card" href="/riotgum">
+                <b>Riot Gum</b>
+                <i class="tag">For the doers</i>
+                <span>Caffeinated gum launch list.</span>
+            </a>
+        </div>
+
+        <h2 id="work">Work and services</h2>
+        <div class="grid grid3">
+            <a class="card" href="/potomacarchives">
+                <b>Potomac Archives</b>
+                <i class="tag">Home inventory</i>
+                <span>Photo record for insurance and estates.</span>
+            </a>
+            <a class="card" href="/photo">
+                <b>Photography</b>
+                <i class="tag">Simplified Elegance</i>
+                <span>DC portraits, family, corporate, weddings.</span>
+            </a>
+            <a class="card" href="/handyson">
+                <b>HandySon</b>
+                <i class="tag">Help around the house</i>
+                <span>Quick Visit $75. Half-Day $250.</span>
+            </a>
+        </div>
+
+        <h2 id="creative">Creative</h2>
+        <div class="grid grid3">
+            <a class="card" href="https://brandonkarlhoffmann.com/">
+                <b>Poetry</b>
+                <i class="tag">Books and commissions</i>
+                <span>Five books, daily readings.</span>
+            </a>
+            <a class="card" href="/nature-prints">
+                <b>Nature Prints</b>
+                <i class="tag">For your walls</i>
+                <span>Nature and DC photographs.</span>
+            </a>
+            <a class="card" href="/voiceover">
+                <b>Voiceover</b>
+                <i class="tag">Commercial, narration</i>
+                <span>Demos on the page.</span>
+            </a>
+        </div>
+
+        <h2>Archive</h2>
+        <div class="grid grid3 archive">
+            <a class="card" href="/dirtydough">
+                <b>Dirty Dough</b>
+                <span>Franchise cookie shop in Laurel, 2023-2025.</span>
+            </a>
+            <a class="card" href="/karu">
+                <b>K&auml;ru</b>
+                <span>Co-founded stroller system, 2020-2024.</span>
+            </a>
+            <a class="card" href="/devinsupertramp">
+                <b>Devin Super Tramp</b>
+                <span>2014-2019, I worked on the team.</span>
+            </a>
+        </div>
+
+        <div class="bottom">
+            <div class="panel">
+                <b>Stay in the loop</b>
+                <p>Email when something launches. No spam.</p>
+                <form id="newsletterForm" action="https://script.google.com/macros/s/AKfycbwjTl-1NinGg2aNZiVVzWi4fJuJnLwJZorOCcMS7ecEte0K52Kjw5orLM8QvowgtP9BYg/exec" method="post">
+                    <div class="row">
+                        <input type="email" name="email" placeholder="Your email" required aria-label="Email address">
+                        <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+                        <button type="submit">Sign up</button>
+                    </div>
+                </form>
+                <p id="nlStatus" role="status" style="display:none"></p>
+            </div>
+
+            <div class="panel" id="contact">
+                <b>Get in touch</b>
+                <p>
+                    Or 
+                    <a class="js-email" href="#contact" style="color:#14532d">email me directly</a>
+                    .
+                </p>
+                <form id="contactForm" class="gridform">
+                    <input id="name" placeholder="Name" required aria-label="Name">
+                    <input id="email" type="email" placeholder="Email" required aria-label="Email">
+                    <select id="topic" aria-label="Topic">
+                        <option>Loomy</option>
+                        <option>BidCo</option>
+                        <option>KarlCo</option>
+                        <option>Potomac Archives</option>
+                        <option>BKH Photo</option>
+                        <option>HandySon</option>
+                        <option>Riot Gum</option>
+                        <option>Poetry</option>
+                        <option>Nature Prints</option>
+                        <option>Voiceover</option>
+                        <option>Operations / work</option>
+                        <option>Something else</option>
+                    </select>
+                    <span></span>
+                    <textarea id="message" placeholder="Message" required aria-label="Message"></textarea>
+                    <button type="submit">Send Message</button>
+                </form>
+                <p id="formStatus" role="status" style="display:none"></p>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Brandon Hoffmann</p>
+            <span class="social">
+                <a href="https://www.linkedin.com/in/brandonkarlhoffmann/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                    </svg>
+                </a>
+                <a href="https://github.com/brandon-hoffmann" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                    </svg>
+                </a>
+            </span>
+        </footer>
     </div>
-    <div class="nav-social">
-      <a href="https://github.com/brandon-hoffmann" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.215 0 1.6-.015 2.885-.015 3.28 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
-      <a href="https://www.linkedin.com/in/brandonkarlhoffmann/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-    </div>
-  </div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="wrap">
-    <h1>Brandon Hoffmann</h1>
-    <div class="buttons">
-      <a class="btn btn-primary" href="#projects">See what I'm building</a>
-      <a class="btn btn-outline" href="#contact">Get in touch</a>
-    </div>
-  </div>
-</header>
-
-<section id="about">
-  <div class="wrap">
-    <h2>About</h2>
-    <p>Across entrepreneurship, venture capital, government affairs, and philanthropy, I've built my career at the intersection of strategy and execution. From scaling digital audiences and launching physical storefronts to supporting C-suite executives and former government leaders, I lead by supporting high-trust relationships that move teams from vision to results.</p>
-  </div>
-</section>
-
-<section id="projects">
-  <div class="wrap">
-    <h2>Current Projects</h2>
-    <div class="cards">
-      <div class="card">
-        <h3>Poetry</h3>
-        <p>I write and publish poetry, and read live on Whatnot.</p>
-        <a href="https://brandonkarlhoffmann.com/" target="_blank" rel="noopener">Visit Poetry &rarr;</a>
-      </div>
-      <div class="card">
-        <h3>Photography</h3>
-        <p>BKH Photo, portraits, weddings, family, corporate.</p>
-        <a href="/photo" target="_blank" rel="noopener">Visit BKH Photo &rarr;</a>
-      </div>
-      <div class="card">
-        <h3>HandySon</h3>
-        <p>Handyman help for older people in DC and Maryland. Tech help, small fixes, and jobs around the house, like having a grandson around the house.</p>
-        <a href="/handyson" target="_blank" rel="noopener">Visit HandySon &rarr;</a>
-      </div>
-      <div class="card">
-        <h3>Riot Gum</h3>
-        <p>Caffeinated gum, for the doers. Join the waitlist.</p>
-        <a href="/riotgum" target="_blank" rel="noopener">Visit Riot Gum &rarr;</a>
-      </div>
-      <div class="card">
-        <h3>Nature Prints</h3>
-        <p>Nature photography prints on canvas, paper, and metal.</p>
-        <a href="/nature-prints" target="_blank" rel="noopener">Visit Nature Prints &rarr;</a>
-      </div>
-      <div class="card">
-        <h3>Voiceover</h3>
-        <p>Voiceover for commercial, corporate, and narration.</p>
-        <a href="/voiceover" target="_blank" rel="noopener">Visit Voiceover &rarr;</a>
-      </div>
-      <div class="card">
-        <h3>Potomac Archives</h3>
-        <p>Home inventory documentation for high-value homes. A photographic record of what you own.</p>
-        <a href="/potomacarchives" target="_blank" rel="noopener">Visit Potomac Archives &rarr;</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="archive" class="archive">
-  <div class="wrap">
-    <h2>Project Archive</h2>
-    <div class="cards">
-      <div class="card">
-        <h3>Dirty Dough Franchise</h3>
-        <p>A franchise cookie shop I built from an empty storefront in Laurel, MD (2023&ndash;2025).</p>
-        <a href="/dirtydough" target="_blank" rel="noopener">Visit the archive &rarr;</a>
-      </div>
-      <div class="card">
-        <h3>K&auml;ru Stroller System</h3>
-        <p>A self-stabilizing stroller bassinet I co-founded (2020&ndash;2024). Designed, engineered, and prototyped, closed before reaching market.</p>
-        <a href="/karu" target="_blank" rel="noopener">Visit the archive &rarr;</a>
-      </div>
-      <div class="card">
-        <h3>Devin Super Tramp Productions</h3>
-        <p>From 2014&ndash;2019, I worked on Team Super Tramp.</p>
-        <a href="/devinsupertramp" target="_blank" rel="noopener">Visit the archive &rarr;</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="newsletter">
-  <div class="wrap">
-    <h2>Stay in the loop</h2>
-    <p>Get an email when something new launches. New poems, books, and ventures. No spam.</p>
-    <form id="newsletterForm" action="https://script.google.com/macros/s/AKfycbwjTl-1NinGg2aNZiVVzWi4fJuJnLwJZorOCcMS7ecEte0K52Kjw5orLM8QvowgtP9BYg/exec" method="post">
-      <div class="signup-row">
-        <input type="email" id="nl-email" name="email" placeholder="Your email address" required aria-label="Email address">
-        <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn btn-primary" type="submit">Sign up</button>
-      </div>
-    </form>
-    <p id="nlStatus" role="status" style="display:none;margin-top:12px;"></p>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="wrap">
-    <h2>Get in touch</h2>
-    <p>Send me a message and I'll get back to you.</p>
-    <form id="contactForm">
-      <div class="field">
-        <label for="name">Name</label>
-        <input type="text" id="name" name="name" required>
-      </div>
-      <div class="field">
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email" required>
-      </div>
-      <div class="field">
-        <label for="topic">What is this about?</label>
-        <select id="topic" name="topic">
-          <option>HandySon</option>
-          <option>Riot Gum</option>
-          <option>Poetry</option>
-          <option>Photography</option>
-          <option>Nature Prints</option>
-          <option>Voiceover</option>
-          <option>Potomac Archives</option>
-          <option>Operations / work</option>
-          <option>Something else</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="message">Message</label>
-        <textarea id="message" name="message" required></textarea>
-      </div>
-      <button class="btn btn-primary" type="submit">Send Message</button>
-    </form>
-    <p id="formStatus" role="status" style="display:none;margin-top:12px;"></p>
-    <p style="margin-top:16px;">Prefer email? <a class="js-email" href="#contact">Email me directly</a></p>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <p>&copy; 2026 Brandon Hoffmann</p>
-    <p><a href="#top">Back to the top</a></p>
-  </div>
-</footer>
-
-<script>
-var nav = document.querySelector('nav');
-var toggle = document.querySelector('.nav-toggle');
-toggle.addEventListener('click', function () {
-  var open = nav.classList.toggle('open');
-  toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-});
-document.querySelectorAll('.nav-links a, .nav-social a').forEach(function (a) {
-  a.addEventListener('click', function () {
-    nav.classList.remove('open');
-    toggle.setAttribute('aria-expanded', 'false');
-  });
-});
-</script>
-<script>
-  (function () {
-    // Contact address is built at runtime from small fragments, so the
-    // full address never appears as plain text anywhere in this file.
-    var addr = ['kar', 'lcr', 'eat', 'ive', 'stu', 'dio', 's'].join('') +
-      String.fromCharCode(64) +
-      ['gma', 'il.', 'com'].join('');
-    var mailtoPrefix = ['mai', 'lto', ':'].join('');
-
-    var emailLinks = document.querySelectorAll('.js-email');
-    for (var i = 0; i < emailLinks.length; i++) {
-      emailLinks[i].setAttribute('href', mailtoPrefix + addr);
-    }
-
-    var form = document.getElementById('contactForm');
-    var status = document.getElementById('formStatus');
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var lines = [
-        'Name: ' + document.getElementById('name').value.trim(),
-        'Reply to: ' + document.getElementById('email').value.trim(),
-        'Topic: ' + document.getElementById('topic').value.trim(),
-        'Message: ' + document.getElementById('message').value.trim()
-      ];
-      var subject = 'Website message - ' + document.getElementById('topic').value;
-      var href = mailtoPrefix + addr +
-        '?subject=' + encodeURIComponent(subject) +
-        '&body=' + encodeURIComponent(lines.join('\n'));
-      status.style.display = 'block';
-      status.textContent = 'Opening your email app with your request ready. Just press send there.';
-      window.location.href = href;
-    });
-  })();
-</script>
+    <script>
+    (function() {
+        var addr = ['kar', 'lcr', 'eat', 'ive', 'stu', 'dio', 's'].join('') + String.fromCharCode(64) + ['gma', 'il.', 'com'].join('');
+        var pre = ['mai', 'lto', ':'].join('');
+        document.querySelectorAll('.js-email').forEach(function(a) {
+            a.href = pre + addr
+        });
+        var f = document.getElementById('contactForm'),
+            s = document.getElementById('formStatus');
+        f.addEventListener('submit', function(e) {
+            e.preventDefault();
+            var t = document.getElementById('topic').value;
+            var body = ['Name: ' + document.getElementById('name').value, 'Reply to: ' + document.getElementById('email').value, 'Topic: ' + t, 'Message: ' + document.getElementById('message').value].join('\n');
+            s.style.display = 'block';
+            s.textContent = 'Opening your email app. Just press send there.';
+            window.location.href = pre + addr + '?subject=' + encodeURIComponent('Website message - ' + t) + '&body=' + encodeURIComponent(body);
+        });
+    })();
+    </script>
 </body>
 </html>
+
