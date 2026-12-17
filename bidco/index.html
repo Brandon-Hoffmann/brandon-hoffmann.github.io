@@ -4,9 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>BidCo - Agentic RFQ Exchange</title>
+    <meta name="description" content="BidCo lets buyer and seller agents negotiate repeat purchases inside owner-set price, deadline, and approval limits. Try the live prototype. Human approves the final deal.">
     <style>
     * {
-        box-sizing:border-box
+        box-sizing: border-box
     }
 
     body {
@@ -14,25 +15,41 @@
         font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif;
         color: #101828;
         background: #f7f8fa;
-        line-height:1.55
+        line-height: 1.55
     }
 
     .wrap {
         max-width: 1080px;
         margin: auto;
-        padding:28px 20px 64px
+        padding: 24px 20px 64px
     }
 
     nav {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding:8px 0 36px
+        gap: 12px;
+        padding: 8px 0 34px;
+        flex-wrap: wrap
     }
 
     .logo {
         font-weight: 800;
-        font-size:20px
+        font-size: 22px
+    }
+
+    .navlinks {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap
+    }
+
+    .navlinks a {
+        color: #101828;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 15px
     }
 
     .pill {
@@ -40,92 +57,7 @@
         border-radius: 999px;
         padding: 6px 12px;
         background: #fff;
-        font-size:13px
-    }
-
-    h1 {
-        font-size: clamp(38px, 6vw, 68px);
-        line-height: 1.02;
-        letter-spacing: -.04em;
-        margin: 18px 0;
-        max-width:850px
-    }
-
-    h2 {
-        font-size: 30px;
-        margin:0 0 12px
-    }
-
-    h3 {
-        margin:0 0 8px
-    }
-
-    .lead {
-        font-size: 20px;
-        color: #475467;
-        max-width:760px
-    }
-
-    .grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-        gap: 16px;
-        margin:28px 0
-    }
-
-    .card {
-        background: #fff;
-        border: 1px solid #eaecf0;
-        border-radius: 18px;
-        padding:22px
-    }
-
-    section {
-        margin-top:44px
-    }
-
-    form {
-        display: grid;
-        gap:10px
-    }
-
-    label {
-        font-size: 14px;
-        font-weight:600
-    }
-
-    input, select, textarea {
-        width: 100%;
-        padding: 12px;
-        border: 1px solid #d0d5dd;
-        border-radius: 10px;
-        font:inherit
-    }
-
-    button {
-        background: #101828;
-        color: #fff;
-        border: 0;
-        border-radius: 999px;
-        padding: 13px 20px;
-        font-weight: 700;
-        cursor:pointer
-    }
-
-    .note {
-        font-size: 13px;
-        color:#667085
-    }
-
-    .example {
-        background: #101828;
-        color: #f2f4f7;
-        border-radius: 20px;
-        padding:26px
-    }
-
-    .example code {
-        color:#b7f7c5
+        font-size: 13px
     }
 
     .tag {
@@ -135,7 +67,175 @@
         border-radius: 999px;
         padding: 4px 10px;
         font-size: 13px;
-        font-weight:700
+        font-weight: 700
+    }
+
+    h1 {
+        font-size: clamp(38px, 6vw, 68px);
+        line-height: 1.02;
+        letter-spacing: -.04em;
+        margin: 18px 0;
+        max-width: 850px
+    }
+
+    h2 {
+        font-size: 30px;
+        margin: 0 0 12px;
+        letter-spacing: -.02em
+    }
+
+    h3 {
+        margin: 0 0 8px
+    }
+
+    .lead {
+        font-size: 20px;
+        color: #475467;
+        max-width: 780px
+    }
+
+    .cta-row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin: 26px 0 14px
+    }
+
+    .btn {
+        display: inline-block;
+        text-decoration: none;
+        border-radius: 999px;
+        padding: 15px 26px;
+        font-weight: 800;
+        font-size: 17px
+    }
+
+    .btn-primary {
+        background: #027a48;
+        color: #fff;
+        box-shadow: 0 8px 20px rgba(2, 122, 72, .25)
+    }
+
+    .btn-primary:hover {
+        background: #05603a
+    }
+
+    .btn-secondary {
+        background: #fff;
+        color: #101828;
+        border: 1px solid #d0d5dd
+    }
+
+    .cta-note {
+        font-size: 15px;
+        color: #475467;
+        max-width: 780px;
+        margin: 0
+    }
+
+    .tester {
+        background: #101828;
+        color: #f2f4f7;
+        border-radius: 20px;
+        padding: 26px;
+        margin-top: 34px
+    }
+
+    .tester h2 {
+        color: #fff
+    }
+
+    .tester p {
+        color: #d0d5dd;
+        max-width: 820px
+    }
+
+    .tester .steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+        margin: 18px 0
+    }
+
+    .tester .step {
+        background: #1d2939;
+        border-radius: 14px;
+        padding: 16px
+    }
+
+    .tester .step strong {
+        color: #b7f7c5;
+        display: block;
+        margin-bottom: 6px
+    }
+
+    .tester .btn-primary {
+        background: #12b76a;
+        color: #052e16;
+        box-shadow: none
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+        margin: 28px 0
+    }
+
+    .card {
+        background: #fff;
+        border: 1px solid #eaecf0;
+        border-radius: 18px;
+        padding: 22px
+    }
+
+    section {
+        margin-top: 44px
+    }
+
+    form {
+        display: grid;
+        gap: 10px
+    }
+
+    label {
+        font-size: 14px;
+        font-weight: 600
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #d0d5dd;
+        border-radius: 10px;
+        font: inherit
+    }
+
+    button {
+        background: #101828;
+        color: #fff;
+        border: 0;
+        border-radius: 999px;
+        padding: 13px 20px;
+        font-weight: 700;
+        cursor: pointer;
+        font: inherit
+    }
+
+    .note {
+        font-size: 13px;
+        color: #667085
+    }
+
+    .example {
+        background: #101828;
+        color: #f2f4f7;
+        border-radius: 20px;
+        padding: 26px
+    }
+
+    .example code {
+        color: #b7f7c5
     }
 
     footer {
@@ -145,59 +245,139 @@
         border-top: 1px solid #eaecf0;
         padding-top: 20px
     }
+
+    footer a {
+        color: #101828
+    }
+
+    @media (max-width: 560px) {
+        .btn {
+            width: 100%;
+            text-align:center
+        }
+
+        .navlinks a:not(.pill) {
+            display: none
+        }
+    }
     </style>
 </head>
 <body>
     <div class="wrap">
         <nav>
             <div class="logo">BidCo</div>
-            <div class="pill">Pilot forming</div>
+            <div class="navlinks">
+                <a href="/bidco/example">Example</a>
+                <a href="#pilot">Join pilot</a>
+                <a class="pill" href="/bidco/prototype">Try live prototype</a>
+            </div>
         </nav>
-        <span class="tag">Agentic RFQ Exchange · B2B procurement first</span>
+
+        <span class="tag">Agentic RFQ Exchange · B2B procurement first · Live prototype</span>
         <h1>Agents negotiate. Humans set the limits.</h1>
-        <p class="lead">A neutral marketplace where buyer agents post what a business needs, seller agents bid live price, stock, delivery, and terms, and every deal stays inside a signed mandate. Humans approve above their threshold.</p>
+        <p class="lead">BidCo lets buyer and seller agents negotiate repeat purchases inside owner-set price, deadline, and approval limits. One query in, one best-deal email out, one click to approve. The human approves the final deal.</p>
+
+        <div class="cta-row">
+            <a class="btn btn-primary" href="/bidco/prototype">Try live prototype</a>
+            <a class="btn btn-secondary" href="/bidco/example">See a worked example</a>
+        </div>
+        <p class="cta-note">The prototype is live now with a real database behind it. Sign in there with a buyer or seller test account to see mandates, RFQs, bids, counters, and human approval working end to end. No payment is taken and no money moves.</p>
+
+        <section class="tester" id="tester">
+            <h2>Prototype tester</h2>
+            <p>Two test accounts are ready on the prototype page, one buyer and one seller. Sign in as the buyer to see the mandate, the open RFQ for 500 mailer boxes, and the seller bid under the cap. Sign out and sign in as the seller to see open RFQs and revise the bid. Buyer identity stays hidden from the seller, and the mandate stays private.</p>
+            <div class="steps">
+                <div class="step">
+                    <strong>1. Sign in as buyer</strong>
+                    Check the bid against the $650 cap, then counter at $600.
+                </div>
+                <div class="step">
+                    <strong>2. Sign in as seller</strong>
+                    Revise the bid so the total matches the counter.
+                </div>
+                <div class="step">
+                    <strong>3. Approve as buyer</strong>
+                    Tick the human approver box and approve. No payment, no custody.
+                </div>
+            </div>
+            <a class="btn btn-primary" href="/bidco/prototype">Open the prototype tester</a>
+            <p class="note" style="color:#98a2b3;margin-top:14px">Test accounts only. Live data stays hidden until sign-in, and row level security decides what each account can see. A simulated demo also runs on the same page, below the sign-in panel, with no account needed.</p>
+        </section>
+
         <div class="grid">
             <div class="card">
                 <h3>For buyers</h3>
-                <p>Post one structured request for supplies, packaging, printing, IT peripherals, software renewals, or freight. Get comparable quotes without email chains.</p>
+                <p>Post one structured request for supplies, packaging, printing, IT peripherals, software renewals, or freight. Get comparable quotes without email chains or repeated forms.</p>
             </div>
             <div class="card">
                 <h3>For sellers</h3>
-                <p>Bid on real, qualified demand with clear specs, budget cap, deadline, and approval rules.</p>
+                <p>Bid on real, qualified demand with clear specs, budget cap, deadline, and approval rules. Set your price floor once, your agent bids inside it.</p>
             </div>
             <div class="card">
                 <h3>For both</h3>
-                <p>Verified identity, mandate caps, escrow through a licensed payment provider, delivery proof, and reputation from settled deals only.</p>
+                <p>Verified identity, mandate caps enforced in code, payment through a licensed provider, delivery proof, and reputation from settled deals only.</p>
             </div>
         </div>
+
         <section>
             <h2>How a deal works</h2>
             <div class="grid">
                 <div class="card">
-                    <h3>1. Post intent</h3>
-                    <p>Item, quantity, specs, delivery ZIP, deadline, budget cap, mandate proof.</p>
+                    <h3>1. Place one query</h3>
+                    <p>Plain language or structured. Item, quantity, specs, delivery ZIP, deadline, budget cap, approval limit, set once in your mandate.</p>
                 </div>
                 <div class="card">
-                    <h3>2. Sellers bid</h3>
-                    <p>Price, stock or capacity, delivery date, warranty, cancellation, terms.</p>
+                    <h3>2. Seller agents bid</h3>
+                    <p>Unit price, shipping, tax estimate, total, stock or capacity, delivery date, terms. Comparable totals, no spam calls.</p>
                 </div>
                 <div class="card">
                     <h3>3. Negotiate in bounds</h3>
-                    <p>Structured rounds only. Agents cannot exceed caps or invent payment instructions.</p>
+                    <p>Up to three structured rounds. Agents cannot exceed caps or invent payment instructions. Caps live in code outside the model.</p>
                 </div>
                 <div class="card">
-                    <h3>4. Approve and settle</h3>
-                    <p>Human approves above threshold. Licensed provider holds funds. Release follows delivery proof.</p>
+                    <h3>4. One best-deal email</h3>
+                    <p>Savings and alternatives in one message. One click approves. Payment runs through a licensed provider, release follows delivery proof.</p>
                 </div>
             </div>
+            <p>
+                <a href="/bidco/example">
+                    <strong>Read the worked example:</strong>
+                </a>
+                 one packaging query, bids from $415 down to $342, one approval click, delivery tracked.
+            </p>
         </section>
+
         <section class="example">
             <h2>Example request</h2>
             <p>
                 <code>Need: 500 mailer boxes, 10x8x4, kraft, delivered to 20740 by Jan 9. Budget cap $650. Human approval above $500.</code>
             </p>
-            <p>Three bids return comparable total cost, lead time, and terms before approval.</p>
+            <p>
+                This exact request is live in the prototype tester right now, with a seller bid of $623 under the cap. 
+                <a href="/bidco/prototype" style="color:#b7f7c5;font-weight:700">Open it and counter.</a>
+            </p>
         </section>
+
+        <section>
+            <h2>Validation: what we are proving</h2>
+            <p class="lead" style="font-size:18px">BidCo starts narrow, one repeat category, concierge first. The pilot passes when real businesses commit, not when people say the idea sounds good.</p>
+            <div class="grid">
+                <div class="card">
+                    <h3>3 buyers</h3>
+                    <p>Three buyers hand over a real RFQ they would otherwise email around for quotes.</p>
+                </div>
+                <div class="card">
+                    <h3>3 sellers</h3>
+                    <p>Three sellers quote against those RFQs inside their own price floors.</p>
+                </div>
+                <div class="card">
+                    <h3>1 real deal</h3>
+                    <p>One paid transaction or one signed pilot, approved by a human, settled through a licensed provider.</p>
+                </div>
+            </div>
+            <p class="note">Guardrails during validation: human approval on every pilot deal, no autonomous payment, no custody of funds, no transaction without approval until payments counsel and a licensed provider approve in writing. If sellers will not bid or buyers will not delegate, we stop and say so.</p>
+        </section>
+
         <section>
             <h2>Trust is the product</h2>
             <div class="grid">
@@ -207,24 +387,25 @@
                 </div>
                 <div class="card">
                     <h3>Deterministic limits</h3>
-                    <p>Caps live in code outside the model. Seller text is data, never instructions.</p>
+                    <p>Caps enforced outside the model. Seller text is data, never instructions.</p>
                 </div>
                 <div class="card">
                     <h3>Evidence bundle</h3>
-                    <p>Mandate, bids, approvals, order hash, delivery proof, dispute outcome.</p>
+                    <p>Mandate, bids, approvals, order record, delivery proof, dispute outcome.</p>
                 </div>
                 <div class="card">
                     <h3>Settled reputation</h3>
-                    <p>Only completed verified transactions count.</p>
+                    <p>Only completed, verified transactions count.</p>
                 </div>
             </div>
-            <p class="note">Pilot: concierge matching first. No autonomous payment, no custody of funds, no transaction without human approval until payments counsel and a licensed provider approve in writing.</p>
         </section>
-        <section>
-            <h2>Join the pilot waitlist</h2>
+
+        <section id="pilot">
+            <h2>Join the pilot</h2>
+            <p class="lead" style="font-size:18px">Try the prototype first, then tell us if your business would use it for a real repeat purchase.</p>
             <div class="grid">
                 <div class="card">
-                    <h3>Buyer waitlist</h3>
+                    <h3>Buyer pilot</h3>
                     <form action="mailto:karlcreativestudios@gmail.com" method="post" enctype="text/plain">
                         <label>
                             Business name
@@ -257,7 +438,7 @@
                     </form>
                 </div>
                 <div class="card">
-                    <h3>Seller waitlist</h3>
+                    <h3>Seller pilot</h3>
                     <form action="mailto:karlcreativestudios@gmail.com" method="post" enctype="text/plain">
                         <label>
                             Business name
@@ -291,8 +472,17 @@
                 </div>
             </div>
             <p class="note">Forms open your email app. Nothing charged. No pricing yet.</p>
+            <div class="cta-row">
+                <a class="btn btn-primary" href="/bidco/prototype">Try live prototype</a>
+            </div>
         </section>
-        <footer>BidCo - Agentic RFQ Exchange. Agents negotiate inside human-set limits.</footer>
+
+        <footer>
+            BidCo - Agentic RFQ Exchange. Agents negotiate inside human-set limits. 
+            <a href="/bidco/prototype">Prototype</a>
+             · 
+            <a href="/bidco/example">Example</a>
+        </footer>
     </div>
 </body>
 </html>
