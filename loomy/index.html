@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Loomy - Memories to keepsakes</title>
+    <meta name="description" content="A photo, place, pet, or story becomes a pillow, blanket, or tote. Three concepts, your approval, then made to order.">
+    <style>
+    * {
+        box-sizing:border-box
+    }
+
+    body {
+        margin: 0;
+        font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif;
+        color: #1c1917;
+        background: #faf7f2;
+        line-height: 1.55
+    }
+
+    .wrap {
+        max-width: 1080px;
+        margin: auto;
+        padding:0 22px
+    }
+
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 22px 0
+    }
+
+    .logo {
+        font-family: Georgia, serif;
+        font-size: 28px;
+        font-weight:700
+    }
+
+    .tag {
+        color: #78716c;
+        font-size: 14px
+    }
+
+    .btn {
+        display: inline-block;
+        background: #1c1917;
+        color: #fff;
+        padding: 13px 22px;
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: 600;
+        border: 0;
+        cursor: pointer
+    }
+
+    .btn.light {
+        background: #fff;
+        color: #1c1917;
+        border: 1px solid #d6d3d1
+    }
+
+    .hero {
+        padding: 64px 0 48px;
+        max-width:820px
+    }
+
+    h1 {
+        font-family: Georgia, serif;
+        font-size: clamp(42px, 7vw, 76px);
+        line-height: .98;
+        margin: 0 0 22px;
+        font-weight: 500
+    }
+
+    h2 {
+        font-family: Georgia, serif;
+        font-size: 36px;
+        font-weight: 500;
+        margin:0 0 14px
+    }
+
+    h3 {
+        margin: 0 0 8px
+    }
+
+    .lede {
+        font-size: 20px;
+        color: #44403c;
+        max-width:680px
+    }
+
+    .note {
+        color: #78716c;
+        font-size: 14px
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 18px;
+        margin: 28px 0
+    }
+
+    .card {
+        background: #fff;
+        border: 1px solid #e7e5e4;
+        border-radius: 20px;
+        padding:26px
+    }
+
+    .price {
+        font-family: Georgia, serif;
+        font-size: 34px
+    }
+
+    section {
+        padding: 44px 0;
+        border-top: 1px solid #e7e5e4
+    }
+
+    .step {
+        background: #fff;
+        border: 1px solid #e7e5e4;
+        border-radius: 16px;
+        padding:22px
+    }
+
+    .step b {
+        display: block;
+        font-size: 18px;
+        margin-bottom: 6px
+    }
+
+    label {
+        display: block;
+        font-weight: 600;
+        margin:16px 0 6px
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid #d6d3d1;
+        border-radius: 12px;
+        font: inherit;
+        background: #fff
+    }
+
+    form {
+        background: #fff;
+        border: 1px solid #e7e5e4;
+        border-radius: 22px;
+        padding: 28px;
+        max-width: 720px
+    }
+
+    .pill {
+        display: inline-block;
+        background: #f5e6d3;
+        color: #7c2d12;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 700
+    }
+
+    footer {
+        padding: 36px 0 54px;
+        color: #78716c;
+        font-size: 14px
+    }
+
+    @media (max-width: 640px) {
+        .hero {
+            padding-top:36px
+        }
+
+        header {
+            align-items: flex-start;
+            gap: 12px;
+            flex-direction: column
+        }
+    }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <header>
+            <div>
+                <div class="logo">Loomy</div>
+                <div class="tag">Memories to keepsakes</div>
+            </div>
+            <a class="btn" href="#order">Request a founding order</a>
+        </header>
+        <div class="hero">
+            <span class="pill">10 founding concierge orders</span>
+            <h1>Turn a memory into something you can hold.</h1>
+            <p class="lede">Send a photo, place, pet, or short story. We design three concepts for a one-of-one pillow, blanket, or tote. You approve the proof. Only then is it made and shipped.</p>
+            <p>
+                <a class="btn" href="#order">Start with your memory</a>
+                <a class="btn light" href="#examples">See example ideas</a>
+            </p>
+            <p class="note">Launch test. Every order manually reviewed. No design goes to production without your approval.</p>
+        </div>
+        <section>
+            <h2>Three products. One story.</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Memory Pillow</h3>
+                    <div class="price">$79</div>
+                    <p>House, pet, wedding place, or family photo reimagined as textile art. For sofas, reading chairs, first homes.</p>
+                </div>
+                <div class="card">
+                    <h3>Story Blanket</h3>
+                    <div class="price">$129</div>
+                    <p>A larger canvas for a trip, anniversary, new baby, or remembrance. Names, date, and place woven into the design.</p>
+                </div>
+                <div class="card">
+                    <h3>Everyday Tote</h3>
+                    <div class="price">$89</div>
+                    <p>Your place, pet, garden, or family saying, carried daily. Practical, personal, not novelty merch.</p>
+                </div>
+            </div>
+            <p class="note">Founding prices include design concepts and proof review. Final shipping and delivery estimate confirmed before payment.</p>
+        </section>
+        <section id="examples">
+            <h2>Made for occasions</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Housewarming</h3>
+                    <p>The front door, street, garden, or skyline of a first home, with the move-in date.</p>
+                </div>
+                <div class="card">
+                    <h3>Anniversary</h3>
+                    <p>Where you met, married, or traveled, turned into a quiet piece for the home.</p>
+                </div>
+                <div class="card">
+                    <h3>Pet gift or remembrance</h3>
+                    <p>A favorite photo and the small details only their person would know.</p>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2>How the founding test works</h2>
+            <div class="grid">
+                <div class="step">
+                    <b>1. Tell the story</b>
+                    Photo, recipient, occasion, colors, words to include or avoid.
+                </div>
+                <div class="step">
+                    <b>2. Choose a concept</b>
+                    Three directions, not one take-it-or-leave-it design.
+                </div>
+                <div class="step">
+                    <b>3. Approve the proof</b>
+                    Check spelling, placement, and colors before production.
+                </div>
+                <div class="step">
+                    <b>4. Made and shipped</b>
+                    One of one, made to order, story card included.
+                </div>
+            </div>
+        </section>
+        <section id="order">
+            <h2>Request a founding order</h2>
+            <p>Ten spots. Tell us the memory. We reply with fit, timing, and payment details before anything is made.</p>
+            <form id="orderForm">
+                <label>
+                    Your name
+                    <input name="name" required>
+                </label>
+                <label>
+                    Email
+                    <input name="email" type="email" required>
+                </label>
+                <label>
+                    Product
+                    <select name="product">
+                        <option>Memory Pillow, $79</option>
+                        <option>Story Blanket, $129</option>
+                        <option>Everyday Tote, $89</option>
+                        <option>Not sure yet</option>
+                    </select>
+                </label>
+                <label>
+                    Occasion
+                    <select name="occasion">
+                        <option>Housewarming</option>
+                        <option>Anniversary or wedding</option>
+                        <option>Pet gift or remembrance</option>
+                        <option>Other</option>
+                    </select>
+                </label>
+                <label>
+                    Recipient and date needed
+                    <input name="recipient" placeholder="For Mom, needed by March 1">
+                </label>
+                <label>
+                    The memory
+                    <textarea name="story" rows="5" required placeholder="What happened, where, who is it for, what should it feel like?"></textarea>
+                </label>
+                <label>
+                    Photo link or description
+                    <input name="photo" placeholder="Link, or: I will attach it to the email">
+                </label>
+                <label>
+                    Colors and words
+                    <input name="details" placeholder="Warm cream and green. Include: Est. 2026">
+                </label>
+                <p>
+                    <button class="btn" type="submit">Open email with my request</button>
+                </p>
+                <p class="note">This opens your email app. Nothing is charged and nothing is made until you approve a proof and payment details.</p>
+            </form>
+        </section>
+        <section>
+            <h2>Plain rules</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Your photo, your rights</h3>
+                    <p>Only send photos and words you have the right to use. No brands, celebrities, teams, or characters.</p>
+                </div>
+                <div class="card">
+                    <h3>Proof before production</h3>
+                    <p>Custom items are final sale except defects or damage, so approval matters.</p>
+                </div>
+                <div class="card">
+                    <h3>Honest preview</h3>
+                    <p>Screen colors vary. We check print margins, resolution, and spelling by hand.</p>
+                </div>
+            </div>
+        </section>
+        <footer>Loomy - Memories to keepsakes. Founding test, Dec 2026.</footer>
+    </div>
+    <script>
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        var f = new FormData(e.target);
+        var lines = [];
+        f.forEach(function(v, k) {
+            lines.push(k + ': ' + v)
+        });
+        window.location.href = 'mailto:karlcreativestudios@gmail.com?subject=' + encodeURIComponent('Founding order request') + '&body=' + encodeURIComponent(lines.join('\n'));
+    });
+    </script>
+</body>
+</html>
