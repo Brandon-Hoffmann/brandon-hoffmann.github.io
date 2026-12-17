@@ -1,0 +1,1513 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+    <meta name="color-scheme" content="light dark"/>
+    <link rel="icon" href="data:,"/>
+    <title>Loomy - Memories to keepsakes | Prototype</title>
+    <style>
+    :root {
+        --bg: #f4f1ea;
+        --surface: #fffdf8;
+        --surface2: #ece7db;
+        --ink: #1e241f;
+        --muted: #5c665e;
+        --line: #d8d0bf;
+        --accent: #2f5d3f;
+        --accent-ink: #fff;
+        --accent2: #b4552d;
+        --gold: #c49a3c;
+        --radius: 18px;
+        --shadow: 0 10px 30px rgba(30, 36, 31, .10);
+    }
+
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --bg: #141713;
+            --surface: #1e221d;
+            --surface2: #262a24;
+            --ink: #eef0e8;
+            --muted: #a9b3a6;
+            --line: #3a4036;
+            --accent: #7fb98e;
+            --accent-ink: #122016;
+            --accent2: #e08a5f;
+            --gold: #d9b45c;
+            --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+        }
+    }
+
+    * {
+        box-sizing: border-box
+    }
+
+    body {
+        margin: 0;
+        font-family: Georgia, 'Times New Roman', serif;
+        background: var(--bg);
+        color: var(--ink);
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+    }
+
+    button, [role="button"], select, input, textarea {
+        font-family: system-ui, -apple-system, Segoe UI, sans-serif
+    }
+
+    button, select, input:not([type=file]) {
+        min-height: 44px
+    }
+
+    .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 20px 16px 48px
+    }
+
+    header.hero {
+        padding: 28px 0 8px
+    }
+
+    .kicker {
+        font-family: system-ui, sans-serif;
+        font-size: 12px;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        color: var(--accent2);
+        font-weight: 700
+    }
+
+    h1 {
+        font-size: clamp(34px, 6vw, 56px);
+        line-height: 1.02;
+        margin: 8px 0 10px;
+        font-weight: 600
+    }
+
+    h1 em {
+        color: var(--accent);
+        font-style: italic
+    }
+
+    .lede {
+        font-size: 18px;
+        line-height: 1.55;
+        color: var(--muted);
+        max-width: 640px;
+        margin: 0
+    }
+
+    .steps {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 22px 0 6px;
+        font-family: system-ui, sans-serif
+    }
+
+    .step {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 8px 14px 8px 8px;
+        font-size: 13px;
+        font-weight: 600
+    }
+
+    .step b {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--surface2);
+        display: grid;
+        place-items: center;
+        font-size: 13px
+    }
+
+    .step.active {
+        border-color:var(--accent)
+    }
+
+    .step.active b {
+        background: var(--accent);
+        color: var(--accent-ink)
+    }
+
+    .step.done b {
+        background: var(--gold);
+        color: #1e241f
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        margin-top: 16px
+    }
+
+    @media (max-width: 820px) {
+        .grid {
+            grid-template-columns: 1fr
+        }
+    }
+
+    .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 20px;
+        box-shadow: var(--shadow)
+    }
+
+    .card h2 {
+        margin: 0 0 4px;
+        font-size: 22px
+    }
+
+    .card p.sub {
+        margin: 0 0 16px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.5;
+        font-family: system-ui, sans-serif
+    }
+
+    label.fl {
+        display: block;
+        font-family: system-ui, sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 16px 0 6px
+    }
+
+    label.fl:first-of-type {
+        margin-top: 0
+    }
+
+    input[type=text], input[type=email], select, textarea {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--bg);
+        color: var(--ink);
+        padding: 10px 12px;
+        font-size: 15px
+    }
+
+    textarea {
+        min-height: 96px;
+        resize: vertical;
+        line-height: 1.5
+    }
+
+    .drop {
+        border: 2px dashed var(--line);
+        border-radius: 14px;
+        padding: 18px;
+        text-align: center;
+        background: var(--bg);
+        cursor: pointer;
+        min-height: 120px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px
+    }
+
+    .drop:hover, .drop.over {
+        border-color: var(--accent)
+    }
+
+    .drop strong {
+        font-family: system-ui, sans-serif;
+        font-size: 15px
+    }
+
+    .drop span {
+        font-family: system-ui, sans-serif;
+        font-size: 13px;
+        color: var(--muted)
+    }
+
+    .drop img {
+        max-width: 100%;
+        max-height: 220px;
+        border-radius: 10px;
+        object-fit: cover
+    }
+
+    .products {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px
+    }
+
+    @media (max-width: 520px) {
+        .products {
+            grid-template-columns: 1fr
+        }
+    }
+
+    .prod {
+        border: 2px solid var(--line);
+        border-radius: 14px;
+        padding: 14px;
+        cursor: pointer;
+        background: var(--bg);
+        text-align: left;
+        width: 100%
+    }
+
+    .prod[aria-checked="true"] {
+        border-color: var(--accent);
+        background: var(--surface2)
+    }
+
+    .prod .ic {
+        display: block;
+        margin-bottom: 6px;
+        color: var(--accent)
+    }
+
+    .prod strong {
+        display: block;
+        font-family: system-ui, sans-serif;
+        font-size: 15px
+    }
+
+    .prod span {
+        font-family: system-ui, sans-serif;
+        font-size: 13px;
+        color: var(--muted)
+    }
+
+    .prod .price {
+        font-family: Georgia, serif;
+        font-size: 20px;
+        color: var(--ink);
+        margin-top: 6px;
+        display: block
+    }
+
+    .btn {
+        border: 0;
+        border-radius: 999px;
+        padding: 12px 22px;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        min-height: 48px
+    }
+
+    .btn-primary {
+        background: var(--accent);
+        color: var(--accent-ink);
+        width: 100%;
+        margin-top: 18px
+    }
+
+    .btn-secondary {
+        background: var(--surface2);
+        color: var(--ink);
+        border: 1px solid var(--line)
+    }
+
+    .btn-warm {
+        background: var(--accent2);
+        color: #fff
+    }
+
+    .btn:disabled {
+        opacity: .45;
+        cursor: not-allowed
+    }
+
+    .hint {
+        font-family: system-ui, sans-serif;
+        font-size: 12.5px;
+        color: var(--muted);
+        margin-top: 10px;
+        line-height: 1.5
+    }/* Concepts */
+
+    .concepts {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px
+    }
+
+    @media (max-width: 900px) {
+        .concepts {
+            grid-template-columns: 1fr
+        }
+    }
+
+    .concept {
+        border: 2px solid var(--line);
+        border-radius: 16px;
+        overflow: hidden;
+        background: var(--surface);
+        cursor: pointer;
+        text-align: left;
+        padding: 0;
+        width: 100%
+    }
+
+    .concept[aria-checked="true"] {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent)
+    }
+
+    .concept .body {
+        padding: 14px
+    }
+
+    .concept h3 {
+        margin: 0 0 4px;
+        font-size: 17px
+    }
+
+    .concept p {
+        margin: 0;
+        font-family: system-ui, sans-serif;
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.45
+    }
+
+    .concept .pick {
+        margin-top: 10px;
+        font-family: system-ui, sans-serif;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        color: var(--accent)
+    }/* CSS product mockups */
+
+    .stage {
+        background: linear-gradient(180deg, var(--surface2), var(--bg));
+        padding: 22px 14px;
+        display: flex;
+        justify-content: center
+    }
+
+    .mock {
+        position: relative;
+        background: #fdfaf2;
+        box-shadow: 0 14px 24px rgba(0, 0, 0, .18);
+        overflow: hidden;
+        color: #222
+    }
+
+    .mock.pillow {
+        width: 190px;
+        height: 190px;
+        border-radius: 26px
+    }
+
+    .mock.tote {
+        width: 170px;
+        height: 200px;
+        border-radius: 6px 6px 14px 14px;
+        margin-top: 22px
+    }
+
+    .mock.tote::before, .mock.tote::after {
+        content: "";
+        position: absolute;
+        top: -26px;
+        width: 44px;
+        height: 34px;
+        border: 7px solid #e8dfc9;
+        border-bottom: 0;
+        border-radius: 44px 44px 0 0
+    }
+
+    .mock.tote::before {
+        left:22px
+    }
+
+    .mock.tote::after {
+        right: 22px
+    }
+
+    .mock.blanket {
+        width: 230px;
+        height: 160px;
+        border-radius: 8px
+    }
+
+    .mock.blanket::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 12px;
+        background: repeating-linear-gradient(90deg, #e8dfc9 0 6px, transparent 6px 12px)
+    }
+
+    .mock img.ph {
+        object-fit: cover;
+        display: block;
+        background: #ddd
+    }
+
+    .mock .noimg {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 16px;
+        font-family: system-ui, sans-serif;
+        font-size: 12px;
+        color: #777;
+        background: repeating-linear-gradient(45deg, #efe9da 0 12px, #e7dfca 12px 24px)
+    }/* Concept A heritage */
+
+    .cA {
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        height: 100%
+    }
+
+    .cA img.ph {
+        width: 72%;
+        height: 58%;
+        border: 3px solid #fff;
+        outline: 1px solid #cbbf9f;
+        border-radius: 4px
+    }
+
+    .cA .cap {
+        margin-top: 10px;
+        font-size: 12.5px;
+        font-style: italic;
+        text-align: center;
+        line-height: 1.4;
+        color: #3a3a32
+    }
+
+    .cA .rule {
+        width: 36px;
+        height: 2px;
+        background: var(--gold);
+        margin-top: 8px
+    }/* Concept B story ribbon */
+
+    .cB {
+        display: flex;
+        height: 100%
+    }
+
+    .cB img.ph {
+        width: 52%;
+        height: 100%
+    }
+
+    .cB .side {
+        flex: 1;
+        padding: 12px 10px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center
+    }
+
+    .cB .side b {
+        font-size: 12px;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        font-family: system-ui, sans-serif;
+        color: #8a6d1f
+    }
+
+    .cB .side p {
+        font-size: 11.5px;
+        line-height: 1.5;
+        font-style: italic;
+        color: #3a3a32;
+        margin: 6px 0 0
+    }/* Concept C full bleed */
+
+    .cC {
+        position: relative;
+        height: 100%
+    }
+
+    .cC img.ph {
+        width: 100%;
+        height: 100%
+    }
+
+    .cC .band {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(24, 28, 24, .82);
+        color: #f5f1e6;
+        padding: 9px 12px;
+        font-size: 11.5px;
+        line-height: 1.45;
+        font-style: italic
+    }
+
+    .cC .band b {
+        display: block;
+        font-style: normal;
+        font-family: system-ui, sans-serif;
+        font-size: 10.5px;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        color: #e8c96a
+    }
+
+    canvas.tex {
+        display: block;
+        width: 100%;
+        height: 8px
+    }
+
+    .empty {
+        border: 1.5px dashed var(--line);
+        border-radius: 14px;
+        padding: 28px;
+        text-align: center;
+        color: var(--muted);
+        font-family: system-ui, sans-serif;
+        font-size: 14px;
+        line-height: 1.6
+    }/* Proof */
+
+    .proofwrap {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 20px;
+        align-items: start
+    }
+
+    @media (max-width: 700px) {
+        .proofwrap {
+            grid-template-columns: 1fr
+        }
+    }
+
+    .proofwrap .stage {
+        border-radius: 14px;
+        border: 1px solid var(--line)
+    }
+
+    .proofwrap .mock {
+        transform: scale(1.15);
+        margin: 14px 0
+    }
+
+    ul.check {
+        list-style: none;
+        margin: 0 0 14px;
+        padding: 0;
+        font-family: system-ui, sans-serif;
+        font-size: 14px;
+        line-height: 1.5
+    }
+
+    ul.check li {
+        padding: 9px 12px;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        margin-bottom: 8px;
+        display: flex;
+        gap: 10px
+    }
+
+    ul.check li::before {
+        content: "✓";
+        color: var(--accent);
+        font-weight: 900
+    }
+
+    .rowbtns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 14px
+    }
+
+    .rowbtns .btn {
+        flex: 1;
+        min-width: 150px
+    }
+
+    .badge {
+        display: inline-block;
+        font-family: system-ui, sans-serif;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--surface2);
+        border: 1px solid var(--line)
+    }
+
+    .badge.ok {
+        background: var(--accent);
+        color: var(--accent-ink);
+        border-color: var(--accent)
+    }
+
+    .badge.warn {
+        background: #f3dfc2;
+        color: #6b4a12;
+        border-color: #dfc491
+    }
+
+    @media (prefers-color-scheme: dark) {
+        .badge.warn {
+            background: #3d2f16;
+            color: #eec27a;
+            border-color: #6b551f
+        }
+    }/* Orders */
+
+    .stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 14px
+    }
+
+    .stat {
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px 16px;
+        min-width: 120px
+    }
+
+    .stat b {
+        display: block;
+        font-size:24px
+    }
+
+    .stat span {
+        font-family: system-ui, sans-serif;
+        font-size: 12px;
+        color: var(--muted)
+    }
+
+    .order {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 16px;
+        margin-bottom: 12px;
+        background: var(--bg)
+    }
+
+    .order header {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        justify-content: space-between
+    }
+
+    .order h3 {
+        margin: 0;
+        font-size: 18px
+    }
+
+    .order .meta {
+        font-family: system-ui, sans-serif;
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.6;
+        margin-top: 6px
+    }
+
+    .order .story {
+        font-style: italic;
+        font-size: 14px;
+        line-height: 1.55;
+        margin: 8px 0 0;
+        border-left: 3px solid var(--gold);
+        padding-left: 12px
+    }
+
+    .toast {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 18px);
+        background: var(--ink);
+        color: var(--bg);
+        font-family: system-ui, sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 12px 20px;
+        border-radius: 999px;
+        box-shadow: var(--shadow);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .25s;
+        z-index: 50;
+        max-width: 92vw;
+        text-align: center
+    }
+
+    .toast.show {
+        opacity: 1
+    }
+
+    dialog {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--surface);
+        color: var(--ink);
+        max-width: 640px;
+        width: calc(100vw - 32px);
+        padding: 0;
+        box-shadow: var(--shadow)
+    }
+
+    dialog::backdrop {
+        background: rgba(0, 0, 0, .45)
+    }
+
+    .sheet {
+        padding: 24px;
+        font-family: system-ui, sans-serif;
+        font-size: 14px;
+        line-height: 1.6
+    }
+
+    .sheet h2 {
+        font-family: Georgia, serif;
+        margin: 0 0 2px
+    }
+
+    .sheet table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 14px 0
+    }
+
+    .sheet td {
+        border-top: 1px solid var(--line);
+        padding: 8px 6px;
+        vertical-align: top
+    }
+
+    .sheet td:first-child {
+        font-weight: 700;
+        width: 150px;
+        color: var(--muted)
+    }
+
+    footer {
+        margin-top: 28px;
+        font-family: system-ui, sans-serif;
+        font-size: 12.5px;
+        color: var(--muted);
+        line-height: 1.6;
+        text-align: center
+    }
+
+    @media print {
+        body {
+            background:#fff
+        }
+
+        .no-print {
+            display: none !important
+        }
+    }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <header class="hero">
+            <div class="kicker">Loomy · Memories to keepsakes · Prototype · Dec 16, 2026</div>
+            <h1>
+                A memory, made into
+                <br/>
+                <em>something you can hold.</em>
+            </h1>
+            <p class="lede">Upload a photo, tell its story, pick a keepsake — pillow, tote, or blanket. We generate three design concepts, you approve the proof, and the order goes to a print supplier with a story card included.</p>
+            <div class="steps no-print" role="list" aria-label="Progress">
+                <div class="step active" id="st1" role="listitem">
+                    <b>1</b>
+                     Photo &amp; story
+                </div>
+                <div class="step" id="st2" role="listitem">
+                    <b>2</b>
+                     Concepts
+                </div>
+                <div class="step" id="st3" role="listitem">
+                    <b>3</b>
+                     Approve proof
+                </div>
+                <div class="step" id="st4" role="listitem">
+                    <b>4</b>
+                     Order &amp; handoff
+                </div>
+            </div>
+        </header>
+
+        <!-- STEP 1 -->
+        <section class="grid" aria-label="Create your keepsake">
+            <div class="card">
+                <h2>1 · Your photo</h2>
+                <p class="sub">One photo is the heart of the piece. JPG or PNG, straight from your phone is fine.</p>
+                <div class="drop" id="drop" tabindex="0" role="button" aria-label="Upload a photo">
+                    <div id="dropEmpty">
+                        <strong>Tap to upload a photo</strong>
+                        <br/>
+                        <span>or drag &amp; drop it here</span>
+                    </div>
+                    <img id="preview" alt="Your uploaded photo preview" style="display:none"/>
+                    <span id="fileName"></span>
+                </div>
+                <input type="file" id="fileInput" accept="image/*" hidden/>
+                <label class="fl" for="story">The story behind it</label>
+                <textarea id="story" placeholder="e.g. Grandma Rose in her garden, summer 1987. She grew tomatoes for the whole street and swore the secret was talking to them."></textarea>
+                <label class="fl" for="occasion">Occasion</label>
+                <select id="occasion">
+                    <option>Birthday</option>
+                    <option>Anniversary</option>
+                    <option>Wedding</option>
+                    <option>Memorial / In memory</option>
+                    <option>New baby</option>
+                    <option>Housewarming</option>
+                    <option>Holiday</option>
+                    <option>Just because</option>
+                </select>
+                <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:0;gap:12px">
+                    <div>
+                        <label class="fl" for="recipient">For (recipient)</label>
+                        <input type="text" id="recipient" placeholder="Mom"/>
+                    </div>
+                    <div>
+                        <label class="fl" for="buyer">Your name</label>
+                        <input type="text" id="buyer" placeholder="Your name"/>
+                    </div>
+                </div>
+                <label class="fl" for="email">Email for the proof</label>
+                <input type="email" id="email" placeholder="you@example.com"/>
+            </div>
+
+            <div class="card">
+                <h2>2 · Pick the keepsake</h2>
+                <p class="sub">Founding concierge pricing. Made to order by a print-on-demand supplier, story card in every box. Prototype — no payment is taken.</p>
+                <div class="products" role="radiogroup" aria-label="Product">
+                    <button type="button" class="prod" role="radio" aria-checked="true" data-product="Pillow" data-price="79">
+                        <span class="ic" aria-hidden="true">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <rect x="3" y="6" width="18" height="13" rx="4"/>
+                                <path d="M3 10c2 1.5 2 3.5 0 5M21 10c-2 1.5-2 3.5 0 5"/>
+                            </svg>
+                        </span>
+                        <strong>Pillow</strong>
+                        <span>18×18″, soft velvet, hidden zip</span>
+                        <span class="price">$79</span>
+                    </button>
+                    <button type="button" class="prod" role="radio" aria-checked="false" data-product="Tote" data-price="89">
+                        <span class="ic" aria-hidden="true">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M5 8h14l-1.2 12a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/>
+                                <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+                            </svg>
+                        </span>
+                        <strong>Tote</strong>
+                        <span>Heavy canvas, 15×16″, lined</span>
+                        <span class="price">$89</span>
+                    </button>
+                    <button type="button" class="prod" role="radio" aria-checked="false" data-product="Blanket" data-price="129">
+                        <span class="ic" aria-hidden="true">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M4 5h16v11H4z"/>
+                                <path d="M4 9h16M4 13h16M7 16v3M12 16v3M17 16v3"/>
+                            </svg>
+                        </span>
+                        <strong>Blanket</strong>
+                        <span>Woven throw, 50×60″, fringed</span>
+                        <span class="price">$129</span>
+                    </button>
+                </div>
+                <label class="fl" for="giftNote">Gift note (optional)</label>
+                <input type="text" id="giftNote" placeholder="Printed on the story card"/>
+                <button class="btn btn-primary" id="generateBtn" type="button">Generate 3 concepts →</button>
+                <p class="hint">Concepts are layout mockups rendered live in your browser from your photo and story. The final print file is prepared by hand during the concierge test after you approve a proof.</p>
+            </div>
+        </section>
+
+        <!-- STEP 2 CONCEPTS -->
+        <section class="card" style="margin-top:18px" aria-label="Design concepts">
+            <h2>3 · Your concepts</h2>
+            <p class="sub">Three directions for the same memory. Tap one to select it for proofing.</p>
+            <div id="conceptsEmpty" class="empty">
+                No concepts yet.
+                <br/>
+                Add a photo and story above, then tap 
+                <strong>Generate 3 concepts</strong>
+                .
+            </div>
+            <div class="concepts" id="concepts" role="radiogroup" aria-label="Concepts" style="display:none"></div>
+        </section>
+
+        <!-- STEP 3 PROOF -->
+        <section class="card" style="margin-top:18px" aria-label="Proof approval">
+            <h2>4 · Approve the proof</h2>
+            <p class="sub">This proof is the layout you are approving — photo placement, story text, and spelling of names. After approval, the supplier's print file is prepared from it by hand during the concierge test.</p>
+            <div id="proofEmpty" class="empty">Select a concept above and your proof appears here.</div>
+            <div id="proofArea" style="display:none">
+                <div class="proofwrap">
+                    <div class="stage" id="proofStage"></div>
+                    <div>
+                        <p style="margin:0 0 10px">
+                            <span class="badge" id="proofBadge">Awaiting your approval</span>
+                        </p>
+                        <ul class="check" id="proofCheck"></ul>
+                        <label class="fl" for="changeNote">Want a change? Tell us here</label>
+                        <input type="text" id="changeNote" placeholder="e.g. Crop tighter on her face"/>
+                        <div class="rowbtns">
+                            <button class="btn btn-secondary" id="changeBtn" type="button">Request changes</button>
+                            <button class="btn btn-warm" id="approveBtn" type="button">Approve proof ✓</button>
+                        </div>
+                        <div class="rowbtns">
+                            <button class="btn btn-primary" id="orderBtn" type="button" disabled style="margin-top:0">Place founding order</button>
+                        </div>
+                        <p class="hint">Approving locks the design. Placing the order saves the record on this device and builds the supplier handoff sheet below. No card is charged in the prototype.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 4 ORDERS -->
+        <section class="card" style="margin-top:18px" aria-label="Orders">
+            <h2>5 · Orders &amp; supplier handoff</h2>
+            <p class="sub">Every placed order is recorded here. Export the list as CSV, or open a handoff sheet to send the supplier.</p>
+            <div class="stats">
+                <div class="stat">
+                    <b id="statCount">0</b>
+                    <span>orders recorded</span>
+                </div>
+                <div class="stat">
+                    <b id="statRevenue">$0</b>
+                    <span>founding order value</span>
+                </div>
+                <div class="stat">
+                    <b id="statGoal">0 / 10</b>
+                    <span>founding test goal</span>
+                </div>
+            </div>
+            <div id="ordersEmpty" class="empty">No orders yet. Approve a proof and place the first founding order.</div>
+            <div id="ordersList"></div>
+            <div class="rowbtns no-print">
+                <button class="btn btn-secondary" id="exportBtn" type="button">⬇ Export orders CSV</button>
+                <button class="btn btn-secondary" id="clearBtn" type="button">Clear all orders</button>
+            </div>
+        </section>
+
+        <footer>Loomy - Memories to keepsakes · Prototype · Concierge validation build · Orders live only in this browser (localStorage) · Pass mark: 10 prepaid founding orders</footer>
+    </div>
+
+    <dialog id="sheetDialog" aria-label="Supplier handoff sheet">
+        <div class="sheet" id="sheetBody"></div>
+        <div class="rowbtns" style="padding:0 24px 24px">
+            <button class="btn btn-secondary" id="copySheetBtn" type="button">Copy handoff text</button>
+            <button class="btn btn-secondary" id="dlSheetBtn" type="button">Download .txt</button>
+            <button class="btn btn-primary" id="closeSheetBtn" type="button" style="margin-top:0">Close</button>
+        </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+    (function() {
+        "use strict";
+        var LS_KEY = "loomy_orders_v1";
+        var state = {
+            photoData: "",
+            photoName: "",
+            product: "Pillow",
+            price: 79,
+            concept: null,
+            approved: false,
+            concepts: []
+        };
+
+        var $ = function(id) {
+            return document.getElementById(id);
+        };
+        var drop = $("drop"),
+            fileInput = $("fileInput"),
+            preview = $("preview"),
+            dropEmpty = $("dropEmpty"),
+            fileName = $("fileName");
+
+        function toast(msg) {
+            var t = $("toast");
+            t.textContent = msg;
+            t.classList.add("show");
+            setTimeout(function() {
+                t.classList.remove("show");
+            }, 2600);
+        }
+        function esc(s) {
+            return String(s == null ? "" : s).replace(/[&<>"']/g, function(c) {
+                return {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#39;"
+                }[c];
+            });
+        }
+
+        /* --- Photo upload --- */
+        drop.addEventListener("click", function() {
+            fileInput.click();
+        });
+        drop.addEventListener("keydown", function(e) {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                fileInput.click();
+            }
+        });
+        ["dragover", "dragenter"].forEach(function(ev) {
+            drop.addEventListener(ev, function(e) {
+                e.preventDefault();
+                drop.classList.add("over");
+            });
+        });
+        ["dragleave", "drop"].forEach(function(ev) {
+            drop.addEventListener(ev, function(e) {
+                e.preventDefault();
+                drop.classList.remove("over");
+            });
+        });
+        drop.addEventListener("drop", function(e) {
+            var f = e.dataTransfer.files && e.dataTransfer.files[0];
+            if (f)
+                readPhoto(f);
+        });
+        fileInput.addEventListener("change", function() {
+            if (fileInput.files[0])
+                readPhoto(fileInput.files[0]);
+        });
+        function readPhoto(file) {
+            if (!/^image\//.test(file.type)) {
+                toast("Please choose an image file.");
+                return;
+            }
+            var r = new FileReader();
+            r.onload = function() {
+                state.photoData = r.result;
+                state.photoName = file.name;
+                preview.src = r.result;
+                preview.style.display = "block";
+                dropEmpty.style.display = "none";
+                fileName.textContent = file.name;
+                markStep(1, true);
+                toast("Photo added ✓");
+            };
+            r.readAsDataURL(file);
+        }
+
+        /* --- Product picker --- */
+        var prods = document.querySelectorAll(".prod");
+        prods.forEach(function(p) {
+            p.addEventListener("click", function() {
+                prods.forEach(function(x) {
+                    x.setAttribute("aria-checked", "false");
+                });
+                p.setAttribute("aria-checked", "true");
+                state.product = p.getAttribute("data-product");
+                state.price = parseInt(p.getAttribute("data-price"), 10);
+                if (state.concepts.length)
+                    renderConcepts();
+                if (state.concept)
+                    renderProof();
+            });
+        });
+
+        function inputs() {
+            return {
+                story: $("story").value.trim(),
+                occasion: $("occasion").value,
+                recipient: $("recipient").value.trim() || "Someone special",
+                buyer: $("buyer").value.trim(),
+                email: $("email").value.trim(),
+                giftNote: $("giftNote").value.trim()
+            };
+        }
+
+        /* --- Mockup builders (CSS product shapes) --- */
+        function mockHTML(kind) {
+            var v = inputs();
+            var img = state.photoData ? '<img class="ph" src="' + state.photoData + '" alt="Your photo on the ' + esc(state.product.toLowerCase()) + '" />'
+            : '<div class="noimg">Your photo<br />appears here</div>';
+            var storyShort = v.story ? esc(v.story.slice(0, 110)) + (v.story.length > 110 ? "…" : "") : "Your story, printed with care.";
+            var title = esc(v.occasion) + " · For " + esc(v.recipient);
+            var inner = "";
+            if (kind === "A") {
+                inner = '<div class="cA">' + img + '<div class="cap">' + storyShort + '</div><div class="rule"></div></div>';
+            }
+            else if (kind === "B") {
+                inner = '<div class="cB">' + img + '<div class="side"><b>' + esc(title) + '</b><p>' + storyShort + '</p></div></div>';
+            }
+            else {
+                inner = '<div class="cC">' + img + '<div class="band"><b>' + esc(title) + '</b>' + storyShort + '</div></div>';
+            }
+            return '<div class="mock ' + state.product.toLowerCase() + '">' + inner + '</div>';
+        }
+
+        var CONCEPT_DEFS = [
+        {
+            id: "A",
+            name: "Heritage Frame",
+            desc: "Centered portrait, double border, story set as a caption beneath — the classic family-album look."
+        },
+        {
+            id: "B",
+            name: "Story Ribbon",
+            desc: "Photo on one side, occasion and story typeset beside it like the opening page of a book."
+        },
+        {
+            id: "C",
+            name: "Full-Bleed Keepsake",
+            desc: "The photo fills the piece edge to edge, with the story carried on a band across the bottom."
+        }
+        ];
+
+        $("generateBtn").addEventListener("click", function() {
+            var v = inputs();
+            if (!state.photoData) {
+                toast("Add a photo first — it's the heart of the piece.");
+                return;
+            }
+            if (!v.story) {
+                toast("Add the story — even two sentences makes it an heirloom.");
+                $("story").focus();
+                return;
+            }
+            state.concepts = CONCEPT_DEFS.slice();
+            state.concept = null;
+            state.approved = false;
+            renderConcepts();
+            markStep(2, true);
+            setActiveStep(3);
+            $("concepts").scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+            toast("3 concepts generated ✓");
+        });
+
+        function renderConcepts() {
+            var wrap = $("concepts");
+            wrap.innerHTML = "";
+            $("conceptsEmpty").style.display = "none";
+            wrap.style.display = "grid";
+            state.concepts.forEach(function(c) {
+                var b = document.createElement("button");
+                b.type = "button";
+                b.className = "concept";
+                b.setAttribute("role", "radio");
+                b.setAttribute("aria-checked", state.concept === c.id ? "true" : "false");
+                b.innerHTML = '<canvas class="tex" width="600" height="8" aria-hidden="true"></canvas><div class="stage">' + mockHTML(c.id) + '</div><div class="body"><h3>' + esc(c.name) + '</h3><p>' + esc(c.desc) + '</p><div class="pick">' + (state.concept === c.id ? "✓ Selected for proof" : "Tap to select") + '</div></div>';
+                var cv = b.querySelector("canvas.tex");
+                var ctx = cv.getContext("2d");
+                var cols = {
+                    A: ["#2f5d3f", "#c49a3c", "#b4552d"],
+                    B: ["#b4552d", "#2f5d3f", "#c49a3c"],
+                    C: ["#c49a3c", "#b4552d", "#2f5d3f"]
+                }[c.id];
+                cols.forEach(function(col, i) {
+                    ctx.fillStyle = col;
+                    ctx.fillRect(i * 200, 0, 200, 8);
+                });
+                b.addEventListener("click", function() {
+                    state.concept = c.id;
+                    state.approved = false;
+                    renderConcepts();
+                    renderProof();
+                    setActiveStep(3);
+                });
+                wrap.appendChild(b);
+            });
+        }
+
+        /* --- Proof --- */
+        function renderProof() {
+            if (!state.concept) {
+                $("proofEmpty").style.display = "block";
+                $("proofArea").style.display = "none";
+                return;
+            }
+            var v = inputs();
+            var c = CONCEPT_DEFS.filter(function(x) {
+                return x.id === state.concept;
+            })[0];
+            $("proofEmpty").style.display = "none";
+            $("proofArea").style.display = "block";
+            $("proofStage").innerHTML = mockHTML(state.concept);
+            $("proofBadge").textContent = state.approved ? "Proof approved ✓" : "Awaiting your approval";
+            $("proofBadge").className = "badge" + (state.approved ? " ok" : " warn");
+            $("orderBtn").disabled = !state.approved;
+            $("approveBtn").disabled = state.approved;
+            $("proofCheck").innerHTML =
+            "<li><span><strong>" + esc(state.product) + "</strong> — " + esc(c.name) + " design, $" + state.price + "</span></li>" +
+            "<li><span>Occasion: <strong>" + esc(v.occasion) + "</strong> · For: <strong>" + esc(v.recipient) + "</strong></span></li>" +
+            "<li><span>Story card text: “" + esc(v.story.slice(0, 140)) + (v.story.length > 140 ? "…" : "") + "”</span></li>" +
+            (v.giftNote ? "<li><span>Gift note: “" + esc(v.giftNote) + "”</span></li>" : "") +
+            "<li><span>Photo: " + esc(state.photoName || "uploaded image") + " — check faces are clear and uncropped</span></li>";
+        }
+
+        $("changeBtn").addEventListener("click", function() {
+            var n = $("changeNote").value.trim();
+            if (!n) {
+                toast("Describe the change you'd like first.");
+                $("changeNote").focus();
+                return;
+            }
+            state.approved = false;
+            renderProof();
+            toast("Change noted: “" + n.slice(0, 60) + "” — we'll revise the proof before printing.");
+            $("changeNote").value = "";
+        });
+        $("approveBtn").addEventListener("click", function() {
+            state.approved = true;
+            renderProof();
+            markStep(3, true);
+            setActiveStep(4);
+            toast("Proof approved ✓ — ready to place the order.");
+        });
+
+        /* --- Orders (localStorage) --- */
+        function loadOrders() {
+            try {
+                return JSON.parse(localStorage.getItem(LS_KEY) || "[]");
+            } catch (e) {
+                return [];
+            }
+        }
+        function saveOrders(o) {
+            localStorage.setItem(LS_KEY, JSON.stringify(o));
+        }
+
+        $("orderBtn").addEventListener("click", function() {
+            if (!state.approved) {
+                toast("Approve the proof first.");
+                return;
+            }
+            var v = inputs();
+            var c = CONCEPT_DEFS.filter(function(x) {
+                return x.id === state.concept;
+            })[0];
+            var orders = loadOrders();
+            var order = {
+                id: "HL-" + String(1000 + orders.length + Math.floor(Math.random() * 89)),
+                date: new Date().toISOString(),
+                buyer: v.buyer || "(not given)",
+                email: v.email || "(not given)",
+                recipient: v.recipient,
+                occasion: v.occasion,
+                product: state.product,
+                price: state.price,
+                concept: c.name,
+                photoName: state.photoName || "uploaded image",
+                story: v.story,
+                giftNote: v.giftNote,
+                status: "Proof approved — awaiting supplier"
+            };
+            orders.unshift(order);
+            saveOrders(orders);
+            markStep(4, true);
+            renderOrders();
+            toast("Order " + order.id + " recorded ✓");
+            $("ordersList").scrollIntoView({
+                behavior: "smooth"
+            });
+        });
+
+        function renderOrders() {
+            var orders = loadOrders();
+            $("statCount").textContent = orders.length;
+            $("statRevenue").textContent = "$" + orders.reduce(function(s, o) {
+                return s + (+o.price || 0);
+            }, 0);
+            $("statGoal").textContent = Math.min(orders.length, 10) + " / 10";
+            $("ordersEmpty").style.display = orders.length ? "none" : "block";
+            var list = $("ordersList");
+            list.innerHTML = "";
+            orders.forEach(function(o, idx) {
+                var d = document.createElement("div");
+                d.className = "order";
+                d.innerHTML = '<header><h3>' + esc(o.id) + ' · ' + esc(o.product) + ' — $' + esc(o.price) + '</h3><span class="badge ok">' + esc(o.status) + '</span></header>' +
+                '<div class="meta">' + new Date(o.date).toLocaleString() + ' · ' + esc(o.concept) + ' · ' + esc(o.occasion) + ' for <strong>' + esc(o.recipient) + '</strong><br />Buyer: ' + esc(o.buyer) + ' · ' + esc(o.email) + ' · Photo: ' + esc(o.photoName) + '</div>' +
+                (o.story ? '<p class="story">“' + esc(o.story) + '”</p>' : "") +
+                '<div class="rowbtns"><button class="btn btn-warm" type="button" data-handoff="' + idx + '">Supplier handoff sheet</button></div>';
+                list.appendChild(d);
+            });
+            list.querySelectorAll("[data-handoff]").forEach(function(btn) {
+                btn.addEventListener("click", function() {
+                    openSheet(loadOrders()[parseInt(btn.getAttribute("data-handoff"), 10)]);
+                });
+            });
+        }
+
+        /* --- Supplier handoff --- */
+        var currentSheet = null,
+            currentSheetText = "";
+        function sheetText(o) {
+            return [
+            "LOOMY — SUPPLIER HANDOFF SHEET",
+            "Order: " + o.id + "   Date: " + new Date(o.date).toLocaleString(),
+            "----------------------------------------",
+            "Product:        " + o.product + " ($" + o.price + ")",
+            "Design concept: " + o.concept,
+            "Artwork file:   " + o.photoName + " (supplied by customer, on file)",
+            "Occasion:       " + o.occasion,
+            "Recipient:      " + o.recipient,
+            "Buyer:          " + o.buyer + " <" + o.email + ">",
+            "Status:         " + o.status,
+            "",
+            "PRINT NOTES",
+            "- Print the approved proof exactly as approved; do not re-crop faces.",
+            "- Include the story card in the box, text below, gift note if present.",
+            "",
+            "STORY CARD TEXT",
+            o.story || "(none)",
+            o.giftNote ? "\nGift note: " + o.giftNote : "",
+            "",
+            "Ship to buyer unless gift address is confirmed by email."
+            ].join("\n");
+        }
+        function openSheet(o) {
+            if (!o)
+                return;
+            currentSheet = o;
+            currentSheetText = sheetText(o);
+            $("sheetBody").innerHTML = "<h2>Supplier handoff — " + esc(o.id) + "</h2><p style='color:var(--muted);margin:0'>Send this to the print supplier with the customer's photo file attached.</p>" +
+            "<table>" +
+            "<tr><td>Product</td><td>" + esc(o.product) + " — $" + esc(o.price) + "</td></tr>" +
+            "<tr><td>Design</td><td>" + esc(o.concept) + "</td></tr>" +
+            "<tr><td>Artwork file</td><td>" + esc(o.photoName) + "</td></tr>" +
+            "<tr><td>Occasion</td><td>" + esc(o.occasion) + "</td></tr>" +
+            "<tr><td>Recipient</td><td>" + esc(o.recipient) + "</td></tr>" +
+            "<tr><td>Buyer</td><td>" + esc(o.buyer) + " · " + esc(o.email) + "</td></tr>" +
+            "<tr><td>Story card</td><td>“" + esc(o.story) + "”" + (o.giftNote ? "<br />Gift note: “" + esc(o.giftNote) + "”" : "") + "</td></tr>" +
+            "<tr><td>Print notes</td><td>Print approved proof exactly; do not re-crop faces. Story card in every box.</td></tr>" +
+            "</table>";
+            $("sheetDialog").showModal();
+        }
+        $("closeSheetBtn").addEventListener("click", function() {
+            $("sheetDialog").close();
+        });
+        $("copySheetBtn").addEventListener("click", function() {
+            function done() {
+                toast("Handoff text copied ✓");
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(currentSheetText).then(done, function() {
+                    fallback();
+                });
+            } else
+                fallback();
+            function fallback() {
+                var ta = document.createElement("textarea");
+                ta.value = currentSheetText;
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand("copy");
+                    done();
+                } catch (e) {
+                    toast("Copy failed — use Download instead.");
+                }
+                document.body.removeChild(ta);
+            }
+        });
+        $("dlSheetBtn").addEventListener("click", function() {
+            download(new Blob([currentSheetText], {
+                type: "text/plain"
+            }), (currentSheet ? currentSheet.id : "handoff") + "-supplier-handoff.txt");
+            toast("Handoff sheet downloaded ✓");
+        });
+
+        /* --- CSV export --- */
+        function download(blob, name) {
+            var a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = name;
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(function() {
+                URL.revokeObjectURL(a.href);
+                a.remove();
+            }, 400);
+        }
+        $("exportBtn").addEventListener("click", function() {
+            var orders = loadOrders();
+            if (!orders.length) {
+                toast("No orders to export yet.");
+                return;
+            }
+            var cols = ["id", "date", "buyer", "email", "recipient", "occasion", "product", "price", "concept", "photoName", "story", "giftNote", "status"];
+            function cell(v) {
+                return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+            }
+            var csv = cols.join(",") + "\n" + orders.map(function(o) {
+                return cols.map(function(c) {
+                    return cell(o[c]);
+                }).join(",");
+            }).join("\n");
+            download(new Blob([csv], {
+                type: "text/csv"
+            }), "loomy-orders.csv");
+            toast("CSV exported — " + orders.length + " order(s) ✓");
+        });
+        $("clearBtn").addEventListener("click", function() {
+            if (!loadOrders().length) {
+                toast("No orders to clear.");
+                return;
+            }
+            localStorage.removeItem(LS_KEY);
+            renderOrders();
+            toast("All orders cleared from this device.");
+        });
+
+        /* --- Steps --- */
+        function markStep(n) {
+            var el = $("st" + n);
+            if (el) {
+                el.classList.add("done");
+                el.classList.remove("active");
+            }
+        }
+        function setActiveStep(n) {
+            [1, 2, 3, 4].forEach(function(i) {
+                var el = $("st" + i);
+                if (el && !el.classList.contains("done"))
+                    el.classList.toggle("active", i === n);
+            });
+        }
+
+        renderOrders();
+    })();
+    </script>
+</body>
+</html>
