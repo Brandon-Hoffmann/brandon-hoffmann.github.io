@@ -39,7 +39,26 @@
     padding:8px 12px;border-radius:999px;
   }
   .proto-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--amber);flex:none;}
+  .proto-badge.ok{background:var(--green-soft);border-color:#a6d8c2;color:var(--green-dark);}
+  .proto-badge.ok .dot{background:var(--green);}
+  .proto-badge.bad{background:var(--red-soft);border-color:#f5c6c0;color:var(--red);}
+  .proto-badge.bad .dot{background:var(--red);}
+  .badge-stack{display:grid;gap:8px;justify-items:end;}
   .intro{color:var(--muted);max-width:760px;margin:10px 0 20px;font-size:15px;}
+
+
+  /* Live pilot */
+  .live-card{border-color:var(--green);box-shadow:0 0 0 1px var(--green);margin-bottom:20px;}
+  .live-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .live-box{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fcfcfd;}
+  .live-box h3{margin-bottom:8px;}
+  .live-status{font-size:14px;color:var(--muted);margin-top:10px;white-space:pre-wrap;}
+  .live-status.err{color:var(--red);font-weight:600;}
+  .live-status.ok{color:var(--green-dark);font-weight:600;}
+  .live-item{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px;background:#fff;font-size:14px;}
+  .live-item .ttl{font-weight:700;}
+  .live-meta{color:var(--muted);font-size:13px;margin-top:3px;}
+  @media (max-width:900px){.live-grid{grid-template-columns:1fr;}}
 
   /* Stats */
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;}
@@ -64,7 +83,7 @@
   .field:last-child{margin-bottom:0;}
   label{display:block;font-size:13.5px;font-weight:600;margin-bottom:5px;}
   label .opt{font-weight:400;color:var(--faint);}
-  input[type="text"],input[type="email"],input[type="number"],input[type="date"],select,textarea{
+  input[type="text"],input[type="email"],input[type="password"],input[type="number"],input[type="date"],select,textarea{
     width:100%;padding:9px 11px;border:1px solid var(--line-strong);border-radius:8px;
     font:inherit;font-size:15px;background:#fff;color:var(--ink);
   }
@@ -170,15 +189,124 @@
       <h1 class="brand-name">Bid<span>Co</span></h1>
       <p class="tagline">Agentic RFQ Exchange</p>
     </div>
-    <p class="proto-badge"><span class="dot" aria-hidden="true"></span> Prototype: simulated sellers, no real payments</p>
+    <div class="badge-stack">
+      <p class="proto-badge"><span class="dot" aria-hidden="true"></span> Prototype: simulated sellers, no real payments</p>
+      <p class="proto-badge" id="backendBadge" role="status"><span class="dot" aria-hidden="true"></span> <span id="backendStatus">Checking Supabase backend...</span></p>
+    </div>
   </header>
-  <p class="intro">A working test of agent to agent procurement. A buyer posts a request for quote (RFQ) with mandate limits. Simulated seller agents bid, negotiate for up to three rounds inside those limits, and a human approves the final deal. Nothing here moves real money.</p>
+  <p class="intro">A working test of agent to agent procurement. Sign in below for the live Supabase pilot: buyer and seller test accounts, real database RFQs and bids, mandate checks in the negotiate Edge Function, human approval. The simulated demo further down still runs local. Nothing here moves real money.</p>
 
   <section class="stats" aria-label="Prototype totals">
     <div class="stat"><div class="num" id="statRfqs">0</div><div class="lbl">RFQs saved</div></div>
     <div class="stat"><div class="num" id="statDeals">0</div><div class="lbl">Deals approved</div></div>
     <div class="stat"><div class="num" id="statValue">$0</div><div class="lbl">Approved value</div></div>
     <div class="stat"><div class="num" id="statSavings">$0</div><div class="lbl">Savings vs budget cap</div></div>
+  </section>
+
+
+  <section class="card live-card" aria-labelledby="liveHeading">
+    <div class="card-head">
+      <h2 id="liveHeading">Live pilot sign-in</h2>
+      <span class="badge in">Supabase live</span>
+    </div>
+    <p class="sub">Buyer test and seller test accounts only. Sign in as buyer to see your mandate, RFQs, and bids, then counter, request approval, or approve. Sign out and sign in as seller to see open RFQs and submit or revise your bid. No payment, no custody.</p>
+    <div class="live-grid">
+      <div class="live-box">
+        <h3>Account</h3>
+        <form id="liveSignInForm" novalidate>
+          <div class="field">
+            <label for="liveEmail">Email</label>
+            <input type="email" id="liveEmail" autocomplete="username" placeholder="buyer@bidco.test" />
+          </div>
+          <div class="field">
+            <label for="livePassword">Password</label>
+            <input type="password" id="livePassword" autocomplete="current-password" />
+            <p class="hint">Sent only to Supabase Auth over HTTPS. Never stored by this page.</p>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn primary" id="liveSignInBtn">Sign in</button>
+            <button type="button" class="btn" id="liveSignOutBtn" style="display:none;">Sign out</button>
+            <button type="button" class="btn" id="liveRefreshBtn" style="display:none;">Refresh live data</button>
+          </div>
+        </form>
+        <p class="live-status" id="liveStatus" role="status">Not signed in. Live data is hidden until sign-in, row level security decides what each account can see.</p>
+        <div id="liveIdentity"></div>
+      </div>
+      <div class="live-box">
+        <h3>Negotiation counter</h3>
+        <div class="two">
+          <div class="field">
+            <label for="liveCounterTotal">Counter total ($)</label>
+            <input type="number" id="liveCounterTotal" min="0" step="0.01" placeholder="600" />
+          </div>
+          <div class="field">
+            <label for="liveCounterMsg">Message <span class="opt">(optional)</span></label>
+            <input type="text" id="liveCounterMsg" placeholder="Can you meet this total?" />
+          </div>
+        </div>
+        <p class="hint">Set a counter total, then use Counter on a bid below. Buyer counters over the cap are rejected by the Edge Function. Max 3 rounds. Seller: after countering, revise your bid parts in the seller form so the bid total matches before approval.</p>
+        <div class="check-row">
+          <input type="checkbox" id="liveApproveConfirm" />
+          <label for="liveApproveConfirm">I am the human approver for this pilot deal. No payment is taken.</label>
+        </div>
+      </div>
+    </div>
+
+    <div id="liveData" style="display:none;margin-top:16px;">
+      <div class="live-grid">
+        <div>
+          <h3 style="margin-bottom:10px;">Mandates and RFQs</h3>
+          <div id="liveMandates"></div>
+          <div id="liveRfqs"></div>
+          <div class="live-box" id="liveBuyerBox" style="display:none;">
+            <h3>Post a live RFQ (buyer)</h3>
+            <div class="field"><label for="liveRfqTitle">Title</label><input type="text" id="liveRfqTitle" placeholder="500 mailer boxes" /></div>
+            <div class="two">
+              <div class="field"><label for="liveRfqCategory">Category</label><input type="text" id="liveRfqCategory" value="packaging" /></div>
+              <div class="field"><label for="liveRfqQty">Quantity</label><input type="number" id="liveRfqQty" min="1" step="1" value="500" /></div>
+            </div>
+            <div class="two">
+              <div class="field"><label for="liveRfqCap">Budget cap total ($)</label><input type="number" id="liveRfqCap" min="1" step="0.01" value="650" /></div>
+              <div class="field"><label for="liveRfqCurrent">Current supplier total ($)</label><input type="number" id="liveRfqCurrent" min="0" step="0.01" value="720" /></div>
+            </div>
+            <div class="two">
+              <div class="field"><label for="liveRfqDeadline">Delivery deadline</label><input type="date" id="liveRfqDeadline" /></div>
+              <div class="field"><label for="liveRfqLocation">Delivery location</label><input type="text" id="liveRfqLocation" value="Berwyn Heights, MD 20740" /></div>
+            </div>
+            <div class="btn-row"><button type="button" class="btn primary" id="livePostRfqBtn">Post live RFQ</button></div>
+            <p class="hint">Uses your active mandate. Category must match the mandate, cap cannot exceed the per order cap. Database guard enforces both.</p>
+          </div>
+        </div>
+        <div>
+          <h3 style="margin-bottom:10px;">Bids and deals</h3>
+          <div id="liveBids"></div>
+          <div class="live-box" id="liveSellerBox" style="display:none;">
+            <h3>Submit or revise bid (seller)</h3>
+            <div class="field"><label for="liveBidRfq">Open RFQ</label><select id="liveBidRfq"></select></div>
+            <div class="two">
+              <div class="field"><label for="liveBidUnit">Unit price ($)</label><input type="number" id="liveBidUnit" min="0" step="0.01" value="1.10" /></div>
+              <div class="field"><label for="liveBidQty">Quantity</label><input type="number" id="liveBidQty" min="1" step="1" value="500" /></div>
+            </div>
+            <div class="two">
+              <div class="field"><label for="liveBidShipping">Shipping ($)</label><input type="number" id="liveBidShipping" min="0" step="0.01" value="40" /></div>
+              <div class="field"><label for="liveBidTax">Tax estimate ($)</label><input type="number" id="liveBidTax" min="0" step="0.01" value="33" /></div>
+            </div>
+            <div class="two">
+              <div class="field"><label for="liveBidDelivery">Delivery date</label><input type="date" id="liveBidDelivery" /></div>
+              <div class="field"><label for="liveBidTerms">Terms</label><input type="text" id="liveBidTerms" value="Net 30 after human approval. No autonomous payment." /></div>
+            </div>
+            <div class="check-row">
+              <input type="checkbox" id="liveBidSubstitute" />
+              <label for="liveBidSubstitute">This bid offers a substitute</label>
+            </div>
+            <div class="btn-row"><button type="button" class="btn primary" id="liveSubmitBidBtn">Submit / revise bid</button></div>
+            <p class="hint">Total is calculated from unit, quantity, shipping, and tax. Quote expires in 3 days. One bid per seller per RFQ, revising updates it.</p>
+          </div>
+          <h3 style="margin:16px 0 10px;">Deals</h3>
+          <div id="liveDeals"></div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <div class="grid">
@@ -397,7 +525,7 @@
         </ul>
       </div>
     </div>
-    <p><strong>Trust notes:</strong> All four sellers are simulated and labeled as such. This prototype holds no money, takes no custody of funds, and makes no autonomous payment. Every approved deal still requires a named human approver and an explicit confirmation. Data lives only in this browser (localStorage) and can be exported or cleared above.</p>
+    <p><strong>Trust notes:</strong> All four sellers are simulated and labeled as such. This prototype holds no money, takes no custody of funds, and makes no autonomous payment. Every approved deal still requires a named human approver and an explicit confirmation. Simulated demo data lives only in this browser (localStorage). Live pilot data lives in Supabase behind sign-in and row level security. Passwords go only to Supabase Auth, are never stored by this page, and the session token is kept in sessionStorage for this tab only.</p>
     <p>BidCo - Agentic RFQ Exchange prototype, built December 16, 2026. For validation testing only.</p>
   </footer>
 </div>
@@ -416,6 +544,17 @@
 <script>
 (function(){
   "use strict";
+
+  /* Supabase frontend config, Dec 17, 2026. Publishable key only, safe in browser with RLS.
+     Never put a secret or service role key here. Live pilot sign-in below uses Supabase
+     Auth plus REST and the negotiate Edge Function. Simulated demo still runs local. */
+  var BIDCO_BACKEND = {
+    enabled: true,
+    healthCheck: true,
+    url: "https://tumfspclwmftbtevqxjd.supabase.co",
+    publishableKey: "sb_publishable_jkjohVV85czLkn30fwhFmQ_YkH6SIgF"
+  };
+  window.BIDCO_BACKEND = BIDCO_BACKEND;
 
   var LS_RFQS = "bidco_rfqs_v1";
   var LS_DEALS = "bidco_deals_v1";
@@ -487,6 +626,22 @@
       if (state.rfqs[i].id === state.currentId) return state.rfqs[i];
     }
     return state.rfqs.length ? state.rfqs[state.rfqs.length - 1] : null;
+  }
+
+  /* ---------- Supabase health check (read only, no demo data sent) ---------- */
+  function checkBackend(){
+    var badge = $("backendBadge"), label = $("backendStatus");
+    if (!badge || !label || !BIDCO_BACKEND.healthCheck) return;
+    fetch(BIDCO_BACKEND.url + "/auth/v1/health", { headers: { apikey: BIDCO_BACKEND.publishableKey } })
+      .then(function(res){
+        if (!res.ok) throw new Error("health " + res.status);
+        badge.classList.add("ok");
+        label.textContent = "Supabase backend connected. Live pilot sign-in below.";
+      })
+      .catch(function(){
+        badge.classList.add("bad");
+        label.textContent = "Supabase backend unreachable. Demo still works local.";
+      });
   }
 
   /* ---------- Demo values ---------- */
@@ -988,6 +1143,360 @@
     document.getElementById("bidsHeading").scrollIntoView({behavior:"smooth", block:"start"});
   }
 
+
+  /* ---------- Live pilot: Supabase Auth, REST, negotiate Edge Function ----------
+     Passwords go only to Supabase Auth and are cleared from the form after sign-in.
+     Session token lives in sessionStorage (this tab only), never localStorage.
+     All row visibility is decided by RLS. Approval and negotiation writes go
+     through the negotiate Edge Function, never direct table writes. */
+  var live = { session:null, user:null, businesses:[], memberships:[], mandates:[], rfqs:[], bids:[], deals:[], agents:[] };
+  var LS_SESSION = "bidco_live_session_v1";
+  var SEED_NAMES = {
+    "11111111-1111-4111-8111-111111111111":"Demo Buyer Co (test seed)",
+    "22222222-2222-4222-8222-222222222222":"Demo Seller Co (test seed)"
+  };
+  function liveStatus(msg, kind){
+    var el = $("liveStatus");
+    el.textContent = msg;
+    el.className = "live-status" + (kind ? " " + kind : "");
+  }
+  function centsToMoney(c){ return money((Number(c)||0)/100); }
+  function dollarsToCents(v){ return Math.round((Number(v)||0)*100); }
+  function bizName(id){
+    for (var i=0;i<live.businesses.length;i++) if (live.businesses[i].id===id) return live.businesses[i].name;
+    return SEED_NAMES[id] || ("Business " + String(id||"").slice(0,8));
+  }
+  function myBusiness(roleWanted){
+    for (var i=0;i<live.businesses.length;i++){
+      var b = live.businesses[i];
+      if (!roleWanted || b.role===roleWanted || b.role==="both") return b;
+    }
+    return live.businesses[0] || null;
+  }
+  function saveSession(){
+    try {
+      if (live.session) sessionStorage.setItem(LS_SESSION, JSON.stringify(live.session));
+      else sessionStorage.removeItem(LS_SESSION);
+    } catch(e){}
+  }
+  function loadSession(){
+    try {
+      var raw = sessionStorage.getItem(LS_SESSION);
+      if (raw) live.session = JSON.parse(raw);
+    } catch(e){ live.session = null; }
+  }
+  function liveFetch(path, options){
+    options = options || {};
+    var headers = { apikey: BIDCO_BACKEND.publishableKey, "Content-Type":"application/json" };
+    if (live.session && live.session.access_token) headers.Authorization = "Bearer " + live.session.access_token;
+    if (options.prefer) headers.Prefer = options.prefer;
+    return fetch(BIDCO_BACKEND.url + path, {
+      method: options.method || "GET",
+      headers: headers,
+      body: options.body ? JSON.stringify(options.body) : undefined
+    }).then(function(res){
+      return res.text().then(function(text){
+        var data = null;
+        try { data = text ? JSON.parse(text) : null; } catch(e){ data = text; }
+        if (!res.ok){
+          var detail = (data && (data.message || data.error_description || data.error || data.msg)) || text || res.status;
+          var err = new Error(detail);
+          err.status = res.status; err.data = data;
+          throw err;
+        }
+        return data;
+      });
+    });
+  }
+  function refreshSessionIfNeeded(){
+    if (!live.session) return Promise.resolve(false);
+    var exp = live.session.expires_at ? live.session.expires_at*1000 : 0;
+    if (exp && exp - Date.now() > 60000) return Promise.resolve(true);
+    if (!live.session.refresh_token) return Promise.resolve(false);
+    return fetch(BIDCO_BACKEND.url + "/auth/v1/token?grant_type=refresh_token", {
+      method:"POST",
+      headers:{ apikey:BIDCO_BACKEND.publishableKey, "Content-Type":"application/json" },
+      body: JSON.stringify({ refresh_token: live.session.refresh_token })
+    }).then(function(res){
+      if (!res.ok) throw new Error("session expired");
+      return res.json();
+    }).then(function(data){
+      live.session = data; saveSession(); return true;
+    }).catch(function(){
+      live.session = null; live.user = null; saveSession(); return false;
+    });
+  }
+  function liveSignIn(ev){
+    ev.preventDefault();
+    var email = $("liveEmail").value.trim();
+    var password = $("livePassword").value;
+    if (!email || !password){ liveStatus("Enter email and password.", "err"); return; }
+    liveStatus("Signing in...");
+    fetch(BIDCO_BACKEND.url + "/auth/v1/token?grant_type=password", {
+      method:"POST",
+      headers:{ apikey:BIDCO_BACKEND.publishableKey, "Content-Type":"application/json" },
+      body: JSON.stringify({ email:email, password:password })
+    }).then(function(res){
+      return res.json().then(function(data){
+        if (!res.ok) throw new Error(data.error_description || data.msg || data.message || "Sign-in failed");
+        return data;
+      });
+    }).then(function(data){
+      $("livePassword").value = "";
+      live.session = data; saveSession();
+      return loadLiveData();
+    }).catch(function(e){
+      $("livePassword").value = "";
+      liveStatus("Sign-in failed: " + e.message, "err");
+    });
+  }
+  function liveSignOut(){
+    var done = function(){
+      live = { session:null, user:null, businesses:[], memberships:[], mandates:[], rfqs:[], bids:[], deals:[], agents:[] };
+      saveSession(); renderLive();
+      liveStatus("Signed out. Live data hidden.");
+    };
+    if (live.session && live.session.access_token){
+      liveFetch("/auth/v1/logout", { method:"POST" }).then(done).catch(done);
+    } else done();
+  }
+  function loadLiveData(){
+    return refreshSessionIfNeeded().then(function(ok){
+      if (!ok || !live.session){ renderLive(); return; }
+      liveStatus("Loading live data...");
+      return liveFetch("/auth/v1/user").then(function(user){
+        live.user = user;
+        return liveFetch("/rest/v1/business_members?select=business_id,role&user_id=eq." + encodeURIComponent(user.id));
+      }).then(function(memberships){
+        live.memberships = memberships || [];
+        var ids = live.memberships.map(function(m){ return m.business_id; });
+        if (!ids.length){ live.businesses = []; return []; }
+        return liveFetch("/rest/v1/businesses?select=*&id=in.(" + ids.join(",") + ")");
+      }).then(function(businesses){
+        live.businesses = businesses || [];
+        var bizIds = live.businesses.map(function(b){ return b.id; });
+        var mandateQ = bizIds.length
+          ? liveFetch("/rest/v1/mandates?select=*&business_id=in.(" + bizIds.join(",") + ")&order=created_at.desc")
+          : Promise.resolve([]);
+        var agentQ = bizIds.length
+          ? liveFetch("/rest/v1/agents?select=*&business_id=in.(" + bizIds.join(",") + ")")
+          : Promise.resolve([]);
+        return Promise.all([
+          mandateQ, agentQ,
+          liveFetch("/rest/v1/rfqs?select=*&order=created_at.desc"),
+          liveFetch("/rest/v1/bids?select=*&order=total_cents.asc"),
+          liveFetch("/rest/v1/deals?select=*&order=created_at.desc")
+        ]);
+      }).then(function(parts){
+        live.mandates = parts[0] || []; live.agents = parts[1] || [];
+        live.rfqs = parts[2] || []; live.bids = parts[3] || []; live.deals = parts[4] || [];
+        renderLive();
+        liveStatus("Signed in as " + (live.user.email || "") + ". " + live.rfqs.length + " RFQ(s), " + live.bids.length + " bid(s) visible to this account.", "ok");
+      });
+    }).catch(function(e){
+      liveStatus("Live data failed: " + e.message + (e.status ? " (" + e.status + ")" : ""), "err");
+      renderLive();
+    });
+  }
+  function negotiateCall(body){
+    return refreshSessionIfNeeded().then(function(){
+      return liveFetch("/functions/v1/negotiate", { method:"POST", body:body });
+    });
+  }
+  function actorBusinessForBid(bid){
+    for (var i=0;i<live.businesses.length;i++){
+      var id = live.businesses[i].id;
+      if (id === bid.seller_business_id) return id;
+      for (var j=0;j<live.rfqs.length;j++){
+        if (live.rfqs[j].id === bid.rfq_id && live.rfqs[j].buyer_business_id === id) return id;
+      }
+    }
+    return null;
+  }
+  function liveBidAction(action, bidId){
+    var bid = null;
+    live.bids.forEach(function(b){ if (b.id===bidId) bid=b; });
+    if (!bid) return;
+    var actor = actorBusinessForBid(bid);
+    if (!actor){ liveStatus("This account is not a party to that bid.", "err"); return; }
+    var body = { action:action, bid_id:bid.id, actor_business_id:actor };
+    if (action === "counter"){
+      var total = parseFloat($("liveCounterTotal").value);
+      if (!(total >= 0)){ liveStatus("Set a counter total first.", "err"); return; }
+      body.proposed_total_cents = dollarsToCents(total);
+      body.message = $("liveCounterMsg").value.trim() || null;
+    }
+    if (action === "approve_deal" && !$("liveApproveConfirm").checked){
+      liveStatus("Check the human approver box before approving.", "err"); return;
+    }
+    liveStatus("Working: " + action + "...");
+    negotiateCall(body).then(function(result){
+      if (action === "check_bid"){
+        var c = result.check || {};
+        liveStatus(c.ok ? "Cap check passed. Total " + centsToMoney(c.total_cents) + ", cap " + centsToMoney(c.budget_cap_cents) + "."
+                        : "Cap check failed: " + ((c.reasons||[]).join(", ") || "see check"), c.ok ? "ok" : "err");
+        return null;
+      }
+      liveStatus(action + " done. Refreshing...", "ok");
+      return loadLiveData();
+    }).catch(function(e){
+      var extra = e.data && e.data.check ? " Reasons: " + ((e.data.check.reasons||[]).join(", ")) : "";
+      liveStatus(action + " rejected: " + e.message + extra, "err");
+    });
+  }
+  function postLiveRfq(){
+    var buyer = myBusiness("buyer");
+    var mandate = null;
+    live.mandates.forEach(function(m){ if (m.business_id===buyer.id && m.status==="active" && !mandate) mandate=m; });
+    if (!buyer || !mandate){ liveStatus("No active buyer mandate on this account.", "err"); return; }
+    var title = $("liveRfqTitle").value.trim();
+    if (!title){ liveStatus("Add an RFQ title.", "err"); return; }
+    var deadline = $("liveRfqDeadline").value || toISODate(addDays(new Date(),7));
+    var row = {
+      mandate_id: mandate.id, buyer_business_id: buyer.id,
+      category: $("liveRfqCategory").value.trim() || "packaging",
+      title: title, specs: { source:"bidco-live-prototype" },
+      quantity: parseFloat($("liveRfqQty").value) || 1, unit:"each",
+      budget_cap_cents: dollarsToCents($("liveRfqCap").value),
+      current_supplier_total_cents: dollarsToCents($("liveRfqCurrent").value),
+      delivery_deadline: deadline,
+      delivery_location: $("liveRfqLocation").value.trim(),
+      hide_buyer_identity: true, status:"open",
+      expires_at: new Date(Date.now()+7*86400000).toISOString()
+    };
+    liveStatus("Posting live RFQ...");
+    liveFetch("/rest/v1/rfqs", { method:"POST", body:row, prefer:"return=representation" })
+      .then(function(){ liveStatus("Live RFQ posted.", "ok"); return loadLiveData(); })
+      .catch(function(e){ liveStatus("RFQ rejected: " + e.message, "err"); });
+  }
+  function submitLiveBid(){
+    var seller = myBusiness("seller");
+    if (!seller){ liveStatus("No seller business on this account.", "err"); return; }
+    var rfqId = $("liveBidRfq").value;
+    if (!rfqId){ liveStatus("Pick an open RFQ first.", "err"); return; }
+    var unitCents = dollarsToCents($("liveBidUnit").value);
+    var qty = parseFloat($("liveBidQty").value) || 1;
+    var shipping = dollarsToCents($("liveBidShipping").value);
+    var tax = dollarsToCents($("liveBidTax").value);
+    var total = Math.round(unitCents*qty) + shipping + tax;
+    var agent = null;
+    live.agents.forEach(function(a){ if (a.business_id===seller.id && !a.revoked_at && !agent) agent=a; });
+    var row = {
+      rfq_id: rfqId, seller_business_id: seller.id,
+      seller_agent_id: agent ? agent.id : null, status:"submitted",
+      unit_price_cents: unitCents, quantity: qty,
+      shipping_cents: shipping, tax_estimate_cents: tax, total_cents: total,
+      delivery_date: $("liveBidDelivery").value || toISODate(addDays(new Date(),5)),
+      terms: $("liveBidTerms").value.trim(),
+      substitute_offered: $("liveBidSubstitute").checked,
+      quote_expires_at: new Date(Date.now()+3*86400000).toISOString(), round:0
+    };
+    var existing = null;
+    live.bids.forEach(function(b){ if (b.rfq_id===rfqId && b.seller_business_id===seller.id) existing=b; });
+    liveStatus((existing ? "Revising" : "Submitting") + " bid, total " + centsToMoney(total) + "...");
+    var req = existing
+      ? liveFetch("/rest/v1/bids?id=eq." + existing.id, { method:"PATCH", body:row, prefer:"return=representation" })
+      : liveFetch("/rest/v1/bids", { method:"POST", body:row, prefer:"return=representation" });
+    req.then(function(){ liveStatus("Bid saved, total " + centsToMoney(total) + ".", "ok"); return loadLiveData(); })
+       .catch(function(e){ liveStatus("Bid rejected: " + e.message, "err"); });
+  }
+  function renderLive(){
+    var signedIn = !!(live.session && live.user);
+    $("liveSignInBtn").style.display = signedIn ? "none" : "";
+    $("liveSignOutBtn").style.display = signedIn ? "" : "none";
+    $("liveRefreshBtn").style.display = signedIn ? "" : "none";
+    $("liveData").style.display = signedIn ? "block" : "none";
+    if (!signedIn){ $("liveIdentity").innerHTML = ""; return; }
+
+    var buyer = myBusiness("buyer"), seller = myBusiness("seller");
+    var isBuyer = buyer && (buyer.role==="buyer" || buyer.role==="both");
+    var isSeller = seller && (seller.role==="seller" || seller.role==="both");
+    $("liveIdentity").innerHTML = live.businesses.map(function(b){
+      var m = live.memberships.filter(function(x){ return x.business_id===b.id; })[0];
+      return '<div class="live-item" style="margin-top:10px;"><span class="ttl">' + esc(b.name) + '</span> ' +
+        '<span class="badge in">' + esc(b.role) + '</span>' +
+        '<div class="live-meta">Your role: ' + esc(m ? m.role : "") + ' | ' + esc(live.user.email || "") + '</div></div>';
+    }).join("") || '<p class="live-status err">Signed in, but no business membership found. Seed data may not include this account.</p>';
+
+    $("liveMandates").innerHTML = live.mandates.length ? live.mandates.map(function(m){
+      return '<div class="live-item"><span class="ttl">Mandate</span> <span class="badge ' + (m.status==="active" ? "in" : "warn") + '">' + esc(m.status) + '</span>' +
+        '<div class="live-meta">Per order cap ' + centsToMoney(m.per_order_cap_cents) +
+        (m.monthly_cap_cents ? ', monthly cap ' + centsToMoney(m.monthly_cap_cents) : '') +
+        ', categories ' + esc((m.allowed_categories||[]).join(", ") || "any") +
+        ', substitutes ' + (m.allow_substitutes ? "allowed" : "not allowed") +
+        ', max rounds ' + m.max_negotiation_rounds + ', expires ' + fmtDate(m.expires_at) + '</div></div>';
+    }).join("") : (isSeller ? '<p class="empty-note" style="margin-bottom:10px;">Seller view: buyer mandates stay private. You see open RFQs and your own bids.</p>' : '');
+
+    $("liveRfqs").innerHTML = live.rfqs.length ? live.rfqs.map(function(r){
+      return '<div class="live-item"><span class="ttl">' + esc(r.title) + '</span> <span class="badge warn">' + esc(r.status) + '</span>' +
+        '<div class="live-meta">' + esc(r.category) + ' | qty ' + esc(r.quantity) + ' ' + esc(r.unit||"") +
+        ' | cap ' + centsToMoney(r.budget_cap_cents) +
+        (r.current_supplier_total_cents ? ' | current supplier ' + centsToMoney(r.current_supplier_total_cents) : '') +
+        '<br>Buyer: ' + esc(r.hide_buyer_identity && !(buyer && buyer.id===r.buyer_business_id) ? "hidden" : bizName(r.buyer_business_id)) +
+        (r.delivery_deadline ? ' | needed by ' + fmtDate(r.delivery_deadline) : '') +
+        (r.delivery_location ? ' | ' + esc(r.delivery_location) : '') + '</div></div>';
+    }).join("") : '<p class="empty-note">No RFQs visible to this account.</p>';
+
+    $("liveBids").innerHTML = live.bids.length ? live.bids.map(function(b){
+      var rfq = live.rfqs.filter(function(r){ return r.id===b.rfq_id; })[0];
+      var mine = live.businesses.some(function(x){ return x.id===b.seller_business_id; });
+      var iAmBuyer = !!(buyer && rfq && buyer.id===rfq.buyer_business_id);
+      var btns = '<button type="button" class="btn small" data-live-action="check_bid" data-bid="' + esc(b.id) + '">Check cap</button>' +
+        '<button type="button" class="btn small" data-live-action="counter" data-bid="' + esc(b.id) + '">Counter</button>';
+      if (iAmBuyer){
+        btns += '<button type="button" class="btn small" data-live-action="request_approval" data-bid="' + esc(b.id) + '">Request approval</button>' +
+                '<button type="button" class="btn small primary" data-live-action="approve_deal" data-bid="' + esc(b.id) + '">Approve deal</button>';
+      }
+      return '<div class="live-item"><span class="ttl">' + centsToMoney(b.total_cents) + ' total</span> ' +
+        '<span class="badge ' + (b.status==="accepted" ? "in" : "warn") + '">' + esc(b.status) + '</span>' +
+        (mine ? ' <span class="badge sim">Your bid</span>' : '') +
+        '<div class="live-meta">Seller: ' + esc(bizName(b.seller_business_id)) +
+        (rfq ? ' | RFQ: ' + esc(rfq.title) : '') +
+        '<br>Unit ' + centsToMoney(b.unit_price_cents) + ' x ' + esc(b.quantity) +
+        ', shipping ' + centsToMoney(b.shipping_cents) + ', tax est. ' + centsToMoney(b.tax_estimate_cents) +
+        ', round ' + b.round + (b.substitute_offered ? ', substitute offered' : ', exact match') +
+        (b.delivery_date ? '<br>Delivery ' + fmtDate(b.delivery_date) : '') +
+        (b.terms ? ' | ' + esc(b.terms) : '') + '</div>' +
+        '<div class="btn-row">' + btns + '</div></div>';
+    }).join("") : '<p class="empty-note">No bids visible to this account yet.</p>';
+
+    var actionBtns = $("liveBids").querySelectorAll("[data-live-action]");
+    for (var i=0;i<actionBtns.length;i++){
+      actionBtns[i].addEventListener("click", function(){
+        liveBidAction(this.getAttribute("data-live-action"), this.getAttribute("data-bid"));
+      });
+    }
+
+    $("liveDeals").innerHTML = live.deals.length ? live.deals.map(function(d){
+      return '<div class="live-item"><span class="ttl">' + centsToMoney(d.approved_total_cents) + ' approved</span> ' +
+        '<span class="badge in">' + esc(d.status) + '</span>' +
+        '<div class="live-meta">Buyer ' + esc(bizName(d.buyer_business_id)) + ' | Seller ' + esc(bizName(d.seller_business_id)) +
+        '<br>Approved ' + esc(fmtTime(d.created_at)) + '. No payment taken, order direct buyer to seller.</div></div>';
+    }).join("") : '<p class="empty-note">No deals yet. Approval creates the deal record here.</p>';
+
+    $("liveBuyerBox").style.display = isBuyer ? "block" : "none";
+    $("liveSellerBox").style.display = isSeller ? "block" : "none";
+    if (isSeller){
+      var open = live.rfqs.filter(function(r){ return (r.status==="open" || r.status==="negotiating") && !(seller && r.buyer_business_id===seller.id); });
+      $("liveBidRfq").innerHTML = open.length
+        ? open.map(function(r){ return '<option value="' + esc(r.id) + '">' + esc(r.title) + ' - cap ' + centsToMoney(r.budget_cap_cents) + '</option>'; }).join("")
+        : '<option value="">No open RFQs</option>';
+      var sel = open[0];
+      if (sel) $("liveBidQty").value = sel.quantity;
+    }
+  }
+  function initLive(){
+    loadSession();
+    $("liveRfqDeadline").value = toISODate(addDays(new Date(),7));
+    $("liveBidDelivery").value = toISODate(addDays(new Date(),5));
+    $("liveSignInForm").addEventListener("submit", liveSignIn);
+    $("liveSignOutBtn").addEventListener("click", liveSignOut);
+    $("liveRefreshBtn").addEventListener("click", loadLiveData);
+    $("livePostRfqBtn").addEventListener("click", postLiveRfq);
+    $("liveSubmitBidBtn").addEventListener("click", submitLiveBid);
+    if (live.session) loadLiveData(); else renderLive();
+  }
+
   /* ---------- Wiring ---------- */
   function init(){
     load();
@@ -1026,6 +1535,8 @@
       $("dataNote").textContent = "All saved prototype data cleared.";
     });
     renderAll();
+    checkBackend();
+    initLive();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
