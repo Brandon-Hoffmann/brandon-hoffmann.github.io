@@ -215,22 +215,6 @@
         white-space: nowrap
     }
 
-    .check {
-        display: flex;
-        gap: 8px;
-        align-items: flex-start;
-        margin-top: 10px;
-        font-size: .88rem;
-        color: #44403c;
-        cursor:pointer
-    }
-
-    .check input {
-        width: auto;
-        margin-top: 3px;
-        accent-color: #14532d
-    }
-
     form.gridform {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -408,14 +392,6 @@
                         <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
                         <button type="submit">Sign up</button>
                     </div>
-                    <label class="check" for="ebookOptIn">
-                        <input type="checkbox" id="ebookOptIn" name="ebook" value="yes" checked>
-                        <span>
-                            Send my free 
-                            <em>Is It Love?</em>
-                             poetry ebook
-                        </span>
-                    </label>
                 </form>
                 <p id="nlStatus" role="status" style="display:none"></p>
             </div>
