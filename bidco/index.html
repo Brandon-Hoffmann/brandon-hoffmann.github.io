@@ -5,23 +5,65 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>BidCo - Agentic RFQ Exchange</title>
     <meta name="description" content="BidCo lets buyer and seller agents negotiate repeat purchases inside owner-set price, deadline, and approval limits. Try the live prototype. Human approves the final deal.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="BidCo - Agentic RFQ Exchange">
+    <meta property="og:description" content="Agents negotiate repeat purchases inside owner-set price, deadline, and approval limits. One query in, one best-deal email out, one click to approve.">
+    <meta property="og:url" content="https://brandonhoffmann.com/bidco">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c2420'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='17' fill='%23f7f4ee' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
+    :root {
+        --paper: #f7f4ee;
+        --surface: #fffdf8;
+        --surface-2: #efe9dd;
+        --ink: #1c2420;
+        --muted: #4d574f;
+        --faint: #5f6a60;
+        --line: #ddd5c4;
+        --line-strong: #c9bfa8;
+        --accent: #0b6b3a;
+        --accent-ink: #ffffff;
+        --accent-soft: #e3efe4;
+        --dark: #1c2420;
+        --dark-2: #28322c;
+        --dark-text: #eef0ea;
+        --dark-muted: #b9c2b8;
+        --dark-accent: #9fd8ae;
+        --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
     * {
         box-sizing: border-box
     }
 
     body {
         margin: 0;
-        font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif;
-        color: #101828;
-        background: #f7f8fa;
-        line-height: 1.55
+        font-family: var(--sans);
+        font-weight: 400;
+        color: var(--ink);
+        background: var(--paper);
+        line-height: 1.55;
+        font-size: 16px
     }
 
     .wrap {
         max-width: 1080px;
         margin: auto;
-        padding: 24px 20px 64px
+        padding: 20px 20px 64px
+    }
+
+    a {
+        color: var(--ink)
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+        border-radius: 4px
     }
 
     nav {
@@ -29,116 +71,230 @@
         justify-content: space-between;
         align-items: center;
         gap: 12px;
-        padding: 8px 0 34px;
-        flex-wrap: wrap
+        padding: 8px 0 40px;
+        flex-wrap: wrap;
+        border-bottom: 1px solid var(--line)
     }
 
     .logo {
-        font-weight: 800;
-        font-size: 22px
+        font-weight: 500;
+        font-size: 22px;
+        letter-spacing: -.01em
+    }
+
+    .logo span {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--faint);
+        margin-left: 10px;
+        letter-spacing: 0
     }
 
     .navlinks {
         display: flex;
-        gap: 10px;
+        gap: 8px;
         align-items: center;
         flex-wrap: wrap
     }
 
     .navlinks a {
-        color: #101828;
+        color: var(--ink);
         text-decoration: none;
-        font-weight: 600;
-        font-size: 15px
+        font-weight: 500;
+        font-size: 15px;
+        padding: 10px 12px;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center
     }
 
-    .pill {
-        border: 1px solid #d0d5dd;
-        border-radius: 999px;
-        padding: 6px 12px;
-        background: #fff;
-        font-size: 13px
+    .navlinks a:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px
     }
 
-    .tag {
-        display: inline-block;
-        background: #ecfdf3;
-        color: #027a48;
-        border-radius: 999px;
-        padding: 4px 10px;
+    .navlinks .nav-cta {
+        border: 1px solid var(--ink);
+        border-radius: 6px;
+        padding: 10px 16px
+    }
+
+    .navlinks .nav-cta:hover {
+        background: var(--ink);
+        color: var(--paper);
+        text-decoration: none
+    }
+
+    .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 7fr) minmax(300px, 5fr);
+        gap: 48px;
+        align-items: start;
+        padding-top: 44px
+    }
+
+    .kicker {
+        font-family: var(--mono);
         font-size: 13px;
-        font-weight: 700
+        color: var(--muted);
+        margin: 0 0 16px
     }
 
     h1 {
-        font-size: clamp(38px, 6vw, 68px);
-        line-height: 1.02;
-        letter-spacing: -.04em;
-        margin: 18px 0;
-        max-width: 850px
+        font-size: clamp(36px, 5.4vw, 60px);
+        line-height: 1.04;
+        letter-spacing: -.025em;
+        margin: 0 0 20px;
+        font-weight: 500;
+        max-width: 640px
     }
 
     h2 {
-        font-size: 30px;
+        font-size: 28px;
+        line-height: 1.15;
         margin: 0 0 12px;
-        letter-spacing: -.02em
+        letter-spacing: -.015em;
+        font-weight: 500
     }
 
     h3 {
-        margin: 0 0 8px
+        margin: 0 0 8px;
+        font-size: 17px;
+        font-weight: 500
+    }
+
+    p {
+        margin: 0 0 16px
     }
 
     .lead {
-        font-size: 20px;
-        color: #475467;
-        max-width: 780px
+        font-size: 19px;
+        color: var(--muted);
+        max-width: 620px
     }
 
     .cta-row {
         display: flex;
         gap: 12px;
         flex-wrap: wrap;
-        margin: 26px 0 14px
+        margin: 28px 0 16px
     }
 
     .btn {
-        display: inline-block;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 52px;
         text-decoration: none;
-        border-radius: 999px;
-        padding: 15px 26px;
-        font-weight: 800;
-        font-size: 17px
+        border-radius: 6px;
+        padding: 14px 24px;
+        font-weight: 500;
+        font-size: 16px
     }
 
     .btn-primary {
-        background: #027a48;
-        color: #fff;
-        box-shadow: 0 8px 20px rgba(2, 122, 72, .25)
+        background: var(--accent);
+        color: var(--accent-ink)
     }
 
     .btn-primary:hover {
-        background: #05603a
+        background: #095c31
     }
 
     .btn-secondary {
-        background: #fff;
-        color: #101828;
-        border: 1px solid #d0d5dd
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--line-strong)
+    }
+
+    .btn-secondary:hover {
+        border-color: var(--ink)
     }
 
     .cta-note {
         font-size: 15px;
-        color: #475467;
-        max-width: 780px;
+        color: var(--muted);
+        max-width: 620px;
         margin: 0
     }
 
+    .bid-sheet {
+        background: var(--surface);
+        border: 1px solid var(--line-strong);
+        border-radius: 8px;
+        padding: 24px;
+        font-size: 15px
+    }
+
+    .bid-sheet .sheet-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 12px;
+        margin-bottom: 16px
+    }
+
+    .bid-sheet .sheet-title {
+        font-weight: 500
+    }
+
+    .bid-sheet .sheet-status {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--accent)
+    }
+
+    .bid-sheet dl {
+        margin: 0;
+        display: grid;
+        gap: 10px
+    }
+
+    .bid-sheet .row {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px
+    }
+
+    .bid-sheet dt {
+        color: var(--muted)
+    }
+
+    .bid-sheet dd {
+        margin: 0;
+        font-family: var(--mono);
+        font-variant-numeric: tabular-nums;
+        text-align: right
+    }
+
+    .bid-sheet .row.total {
+        border-top: 1px solid var(--line);
+        padding-top: 12px;
+        margin-top: 2px
+    }
+
+    .bid-sheet .row.total dd {
+        font-size: 20px;
+        color: var(--accent)
+    }
+
+    .bid-sheet .sheet-note {
+        margin: 16px 0 0;
+        font-size: 14px;
+        color: var(--muted)
+    }
+
+    section {
+        margin-top: 56px
+    }
+
     .tester {
-        background: #101828;
-        color: #f2f4f7;
-        border-radius: 20px;
-        padding: 26px;
-        margin-top: 34px
+        background: var(--dark);
+        color: var(--dark-text);
+        border-radius: 10px;
+        padding: 32px;
+        margin-top: 56px
     }
 
     .tester h2 {
@@ -146,118 +302,321 @@
     }
 
     .tester p {
-        color: #d0d5dd;
+        color: var(--dark-muted);
         max-width: 820px
     }
 
     .tester .steps {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 14px;
-        margin: 18px 0
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0;
+        margin: 24px 0;
+        border-top: 1px solid var(--dark-2)
     }
 
     .tester .step {
-        background: #1d2939;
-        border-radius: 14px;
-        padding: 16px
+        padding: 20px 20px 4px 0
+    }
+
+    .tester .step + .step {
+        border-left: 1px solid var(--dark-2);
+        padding-left: 20px
     }
 
     .tester .step strong {
-        color: #b7f7c5;
+        color: var(--dark-accent);
         display: block;
-        margin-bottom: 6px
+        margin-bottom: 6px;
+        font-weight: 500;
+        font-family: var(--mono);
+        font-size: 14px
     }
 
     .tester .btn-primary {
-        background: #12b76a;
-        color: #052e16;
-        box-shadow: none
+        background: var(--dark-accent);
+        color: #12241a
     }
 
-    .grid {
+    .tester .btn-primary:hover {
+        background: #b7e6c2
+    }
+
+    .tester .note {
+        color: #93a194
+    }
+
+    .note {
+        font-size: 14px;
+        color: var(--faint)
+    }
+
+    .rows {
+        border-top: 1px solid var(--line);
+        margin-top: 24px
+    }
+
+    .rows .row-item {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-        gap: 16px;
-        margin: 28px 0
+        grid-template-columns: 220px 1fr;
+        gap: 24px;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--line)
     }
 
-    .card {
-        background: #fff;
-        border: 1px solid #eaecf0;
-        border-radius: 18px;
-        padding: 22px
+    .rows .row-item p {
+        margin: 0;
+        color: var(--muted);
+        max-width: 680px
     }
 
-    section {
-        margin-top: 44px
+    .steps-list {
+        border-top: 1px solid var(--line);
+        margin-top: 24px
+    }
+
+    .steps-list .step-item {
+        display: grid;
+        grid-template-columns: 72px 260px 1fr;
+        gap: 24px;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--line);
+        align-items: baseline
+    }
+
+    .steps-list .num {
+        font-family: var(--mono);
+        font-size: 15px;
+        color: var(--accent)
+    }
+
+    .steps-list p {
+        margin: 0;
+        color: var(--muted);
+        max-width: 560px
+    }
+
+    .example-link {
+        margin-top: 20px
+    }
+
+    .example {
+        background: var(--surface);
+        border: 1px solid var(--line-strong);
+        border-radius: 8px;
+        padding: 28px
+    }
+
+    .example code {
+        font-family: var(--mono);
+        font-size: 15px;
+        background: var(--surface-2);
+        display: block;
+        padding: 16px;
+        border-radius: 6px;
+        margin-bottom: 16px;
+        line-height: 1.6
+    }
+
+    .example p:last-child {
+        margin-bottom: 0
+    }
+
+    .figures {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px;
+        margin: 28px 0;
+        border-top: 1px solid var(--line);
+        padding-top: 28px
+    }
+
+    .figures .figure .big {
+        font-family: var(--mono);
+        font-size: 44px;
+        line-height: 1;
+        color: var(--ink);
+        display: block;
+        margin-bottom: 8px
+    }
+
+    .figures .figure p {
+        color: var(--muted);
+        margin: 0;
+        max-width: 300px
+    }
+
+    .trust {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 48px;
+        border-top: 1px solid var(--line);
+        margin-top: 24px
+    }
+
+    .trust .trust-item {
+        padding: 20px 0;
+        border-bottom: 1px solid var(--line)
+    }
+
+    .trust .trust-item p {
+        margin: 0;
+        color: var(--muted)
+    }
+
+    .pilot-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        margin-top: 24px
+    }
+
+    .pilot-panel {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 28px
     }
 
     form {
         display: grid;
-        gap: 10px
+        gap: 14px;
+        margin-top: 16px
     }
 
     label {
         font-size: 14px;
-        font-weight: 600
+        font-weight: 500;
+        display: grid;
+        gap: 6px
     }
 
     input, select, textarea {
         width: 100%;
         padding: 12px;
-        border: 1px solid #d0d5dd;
-        border-radius: 10px;
-        font: inherit
+        border: 1px solid var(--line-strong);
+        border-radius: 6px;
+        font: inherit;
+        font-weight: 400;
+        background: #fff;
+        color: var(--ink);
+        min-height: 48px
+    }
+
+    textarea {
+        min-height: 0
     }
 
     button {
-        background: #101828;
-        color: #fff;
+        background: var(--ink);
+        color: var(--paper);
         border: 0;
-        border-radius: 999px;
-        padding: 13px 20px;
-        font-weight: 700;
+        border-radius: 6px;
+        padding: 14px 20px;
+        font-weight: 500;
         cursor: pointer;
-        font: inherit
+        font: inherit;
+        min-height: 52px
     }
 
-    .note {
-        font-size: 13px;
-        color: #667085
-    }
-
-    .example {
-        background: #101828;
-        color: #f2f4f7;
-        border-radius: 20px;
-        padding: 26px
-    }
-
-    .example code {
-        color: #b7f7c5
+    button:hover {
+        background: #2c3831
     }
 
     footer {
-        margin-top: 52px;
-        color: #667085;
+        margin-top: 64px;
+        color: var(--faint);
         font-size: 14px;
-        border-top: 1px solid #eaecf0;
-        padding-top: 20px
+        border-top: 1px solid var(--line);
+        padding-top: 20px;
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap
     }
 
     footer a {
-        color: #101828
+        color: var(--ink)
+    }
+
+    @media (max-width: 820px) {
+        .hero {
+            grid-template-columns: 1fr;
+            gap: 32px
+        }
+
+        .tester .steps {
+            grid-template-columns: 1fr
+        }
+
+        .tester .step {
+            padding: 16px 0 4px
+        }
+
+        .tester .step + .step {
+            border-left: 0;
+            padding-left: 0;
+            border-top: 1px solid var(--dark-2)
+        }
+
+        .steps-list .step-item {
+            grid-template-columns: 48px 1fr
+        }
+
+        .steps-list .step-item p {
+            grid-column: 2
+        }
+
+        .figures {
+            grid-template-columns: 1fr;
+            gap: 24px
+        }
+
+        .trust {
+            grid-template-columns: 1fr
+        }
+
+        .pilot-grid {
+            grid-template-columns: 1fr
+        }
     }
 
     @media (max-width: 560px) {
-        .btn {
-            width: 100%;
-            text-align:center
+        .wrap {
+            padding: 16px 16px 48px
         }
 
-        .navlinks a:not(.pill) {
+        nav {
+            padding-bottom: 24px
+        }
+
+        .logo span {
             display: none
+        }
+
+        .navlinks {
+            gap: 2px
+        }
+
+        .navlinks a {
+            padding: 10px 8px;
+            font-size: 14px
+        }
+
+        .hero {
+            padding-top: 32px
+        }
+
+        .btn {
+            width: 100%
+        }
+
+        .tester, .example, .pilot-panel {
+            padding: 24px 20px
+        }
+
+        .rows .row-item {
+            grid-template-columns: 1fr;
+            gap: 6px
         }
     }
     </style>
@@ -265,23 +624,66 @@
 <body>
     <div class="wrap">
         <nav>
-            <div class="logo">BidCo</div>
+            <div class="logo">
+                BidCo
+                <span>Agentic RFQ Exchange</span>
+            </div>
             <div class="navlinks">
                 <a href="/bidco/example">Example</a>
                 <a href="#pilot">Join pilot</a>
-                <a class="pill" href="/bidco/prototype">Try live prototype</a>
+                <a class="nav-cta" href="/bidco/prototype">Try live prototype</a>
             </div>
         </nav>
 
-        <span class="tag">Agentic RFQ Exchange · B2B procurement first · Live prototype</span>
-        <h1>Agents negotiate. Humans set the limits.</h1>
-        <p class="lead">BidCo lets buyer and seller agents negotiate repeat purchases inside owner-set price, deadline, and approval limits. One query in, one best-deal email out, one click to approve. The human approves the final deal.</p>
-
-        <div class="cta-row">
-            <a class="btn btn-primary" href="/bidco/prototype">Try live prototype</a>
-            <a class="btn btn-secondary" href="/bidco/example">See a worked example</a>
+        <div class="hero">
+            <div>
+                <p class="kicker">B2B procurement first · Live prototype</p>
+                <h1>Agents negotiate. Humans set the limits.</h1>
+                <p class="lead">BidCo lets buyer and seller agents negotiate repeat purchases inside owner-set price, deadline, and approval limits. One query in, one best-deal email out, one click to approve. The human approves the final deal.</p>
+                <div class="cta-row">
+                    <a class="btn btn-primary" href="/bidco/prototype">Try live prototype</a>
+                    <a class="btn btn-secondary" href="/bidco/example">See a worked example</a>
+                </div>
+                <p class="cta-note">The prototype is live now with a real database behind it. Sign in there with a buyer or seller test account to see mandates, RFQs, bids, counters, and human approval working end to end. No payment is taken and no money moves.</p>
+            </div>
+            <aside class="bid-sheet" aria-label="Live test request in the prototype">
+                <div class="sheet-head">
+                    <span class="sheet-title">Open request, live in tester</span>
+                    <span class="sheet-status">1 bid in</span>
+                </div>
+                <dl>
+                    <div class="row">
+                        <dt>Need</dt>
+                        <dd>500 mailer boxes</dd>
+                    </div>
+                    <div class="row">
+                        <dt>Spec</dt>
+                        <dd>10x8x4, kraft</dd>
+                    </div>
+                    <div class="row">
+                        <dt>Deliver to</dt>
+                        <dd>20740 by Jan 9</dd>
+                    </div>
+                    <div class="row">
+                        <dt>Budget cap</dt>
+                        <dd>$650</dd>
+                    </div>
+                    <div class="row">
+                        <dt>Human approval above</dt>
+                        <dd>$500</dd>
+                    </div>
+                    <div class="row total">
+                        <dt>Seller bid</dt>
+                        <dd>$623</dd>
+                    </div>
+                    <div class="row">
+                        <dt>Under cap</dt>
+                        <dd>$27</dd>
+                    </div>
+                </dl>
+                <p class="sheet-note">The mandate stays private. The seller sees the request, never the cap.</p>
+            </aside>
         </div>
-        <p class="cta-note">The prototype is live now with a real database behind it. Sign in there with a buyer or seller test account to see mandates, RFQs, bids, counters, and human approval working end to end. No payment is taken and no money moves.</p>
 
         <section class="tester" id="tester">
             <h2>Prototype tester</h2>
@@ -301,45 +703,52 @@
                 </div>
             </div>
             <a class="btn btn-primary" href="/bidco/prototype">Open the prototype tester</a>
-            <p class="note" style="color:#98a2b3;margin-top:14px">Test accounts only. Live data stays hidden until sign-in, and row level security decides what each account can see. A simulated demo also runs on the same page, below the sign-in panel, with no account needed.</p>
+            <p class="note" style="margin-top:16px">Test accounts only. Live data stays hidden until sign-in, and row level security decides what each account can see. A simulated demo also runs on the same page, below the sign-in panel, with no account needed.</p>
         </section>
 
-        <div class="grid">
-            <div class="card">
-                <h3>For buyers</h3>
-                <p>Post one structured request for supplies, packaging, printing, IT peripherals, software renewals, or freight. Get comparable quotes without email chains or repeated forms.</p>
+        <section>
+            <h2>Who it serves</h2>
+            <div class="rows">
+                <div class="row-item">
+                    <h3>For buyers</h3>
+                    <p>Post one structured request for supplies, packaging, printing, IT peripherals, software renewals, or freight. Get comparable quotes without email chains or repeated forms.</p>
+                </div>
+                <div class="row-item">
+                    <h3>For sellers</h3>
+                    <p>Bid on real, qualified demand with clear specs, budget cap, deadline, and approval rules. Set your price floor once, your agent bids inside it.</p>
+                </div>
+                <div class="row-item">
+                    <h3>For both</h3>
+                    <p>Verified identity, mandate caps enforced in code, payment through a licensed provider, delivery proof, and reputation from settled deals only.</p>
+                </div>
             </div>
-            <div class="card">
-                <h3>For sellers</h3>
-                <p>Bid on real, qualified demand with clear specs, budget cap, deadline, and approval rules. Set your price floor once, your agent bids inside it.</p>
-            </div>
-            <div class="card">
-                <h3>For both</h3>
-                <p>Verified identity, mandate caps enforced in code, payment through a licensed provider, delivery proof, and reputation from settled deals only.</p>
-            </div>
-        </div>
+        </section>
 
         <section>
             <h2>How a deal works</h2>
-            <div class="grid">
-                <div class="card">
-                    <h3>1. Place one query</h3>
+            <div class="steps-list">
+                <div class="step-item">
+                    <span class="num">01</span>
+                    <h3>Place one query</h3>
                     <p>Plain language or structured. Item, quantity, specs, delivery ZIP, deadline, budget cap, approval limit, set once in your mandate.</p>
                 </div>
-                <div class="card">
-                    <h3>2. Seller agents bid</h3>
+                <div class="step-item">
+                    <span class="num">02</span>
+                    <h3>Seller agents bid</h3>
                     <p>Unit price, shipping, tax estimate, total, stock or capacity, delivery date, terms. Comparable totals, no spam calls.</p>
                 </div>
-                <div class="card">
-                    <h3>3. Negotiate in bounds</h3>
+                <div class="step-item">
+                    <span class="num">03</span>
+                    <h3>Negotiate in bounds</h3>
                     <p>Up to three structured rounds. Agents cannot exceed caps or invent payment instructions. Caps live in code outside the model.</p>
                 </div>
-                <div class="card">
-                    <h3>4. One best-deal email</h3>
+                <div class="step-item">
+                    <span class="num">04</span>
+                    <h3>One best-deal email</h3>
                     <p>Savings and alternatives in one message. One click approves. Payment runs through a licensed provider, release follows delivery proof.</p>
                 </div>
             </div>
-            <p>
+            <p class="example-link">
                 <a href="/bidco/example">
                     <strong>Read the worked example:</strong>
                 </a>
@@ -354,24 +763,27 @@
             </p>
             <p>
                 This exact request is live in the prototype tester right now, with a seller bid of $623 under the cap. 
-                <a href="/bidco/prototype" style="color:#b7f7c5;font-weight:700">Open it and counter.</a>
+                <a href="/bidco/prototype">Open it and counter.</a>
             </p>
         </section>
 
         <section>
             <h2>Validation: what we are proving</h2>
             <p class="lead" style="font-size:18px">BidCo starts narrow, one repeat category, concierge first. The pilot passes when real businesses commit, not when people say the idea sounds good.</p>
-            <div class="grid">
-                <div class="card">
-                    <h3>3 buyers</h3>
+            <div class="figures">
+                <div class="figure">
+                    <span class="big">3</span>
+                    <h3>Buyers</h3>
                     <p>Three buyers hand over a real RFQ they would otherwise email around for quotes.</p>
                 </div>
-                <div class="card">
-                    <h3>3 sellers</h3>
+                <div class="figure">
+                    <span class="big">3</span>
+                    <h3>Sellers</h3>
                     <p>Three sellers quote against those RFQs inside their own price floors.</p>
                 </div>
-                <div class="card">
-                    <h3>1 real deal</h3>
+                <div class="figure">
+                    <span class="big">1</span>
+                    <h3>Real deal</h3>
                     <p>One paid transaction or one signed pilot, approved by a human, settled through a licensed provider.</p>
                 </div>
             </div>
@@ -380,20 +792,20 @@
 
         <section>
             <h2>Trust is the product</h2>
-            <div class="grid">
-                <div class="card">
+            <div class="trust">
+                <div class="trust-item">
                     <h3>Signed mandate</h3>
                     <p>Who authorized the agent, what it can buy, caps, categories, expiry, revocation.</p>
                 </div>
-                <div class="card">
+                <div class="trust-item">
                     <h3>Deterministic limits</h3>
                     <p>Caps enforced outside the model. Seller text is data, never instructions.</p>
                 </div>
-                <div class="card">
+                <div class="trust-item">
                     <h3>Evidence bundle</h3>
                     <p>Mandate, bids, approvals, order record, delivery proof, dispute outcome.</p>
                 </div>
-                <div class="card">
+                <div class="trust-item">
                     <h3>Settled reputation</h3>
                     <p>Only completed, verified transactions count.</p>
                 </div>
@@ -403,17 +815,17 @@
         <section id="pilot">
             <h2>Join the pilot</h2>
             <p class="lead" style="font-size:18px">Try the prototype first, then tell us if your business would use it for a real repeat purchase.</p>
-            <div class="grid">
-                <div class="card">
+            <div class="pilot-grid">
+                <div class="pilot-panel">
                     <h3>Buyer pilot</h3>
                     <form action="mailto:karlcreativestudios@gmail.com" method="post" enctype="text/plain">
                         <label>
                             Business name
-                            <input name="business" required>
+                            <input name="business" autocomplete="organization" required>
                         </label>
                         <label>
                             Work email
-                            <input name="email" type="email" required>
+                            <input name="email" type="email" autocomplete="email" required>
                         </label>
                         <label>
                             Repeat category
@@ -437,16 +849,16 @@
                         <button>Request buyer pilot</button>
                     </form>
                 </div>
-                <div class="card">
+                <div class="pilot-panel">
                     <h3>Seller pilot</h3>
                     <form action="mailto:karlcreativestudios@gmail.com" method="post" enctype="text/plain">
                         <label>
                             Business name
-                            <input name="business" required>
+                            <input name="business" autocomplete="organization" required>
                         </label>
                         <label>
                             Work email
-                            <input name="email" type="email" required>
+                            <input name="email" type="email" autocomplete="email" required>
                         </label>
                         <label>
                             What you sell
@@ -471,17 +883,16 @@
                     </form>
                 </div>
             </div>
-            <p class="note">Forms open your email app. Nothing charged. No pricing yet.</p>
-            <div class="cta-row">
-                <a class="btn btn-primary" href="/bidco/prototype">Try live prototype</a>
-            </div>
+            <p class="note" style="margin-top:16px">Forms open your email app. Nothing charged. No pricing yet.</p>
         </section>
 
         <footer>
-            BidCo - Agentic RFQ Exchange. Agents negotiate inside human-set limits. 
-            <a href="/bidco/prototype">Prototype</a>
-             · 
-            <a href="/bidco/example">Example</a>
+            <span>BidCo - Agentic RFQ Exchange. Agents negotiate inside human-set limits.</span>
+            <span>
+                <a href="/bidco/prototype">Prototype</a>
+                 · 
+                <a href="/bidco/example">Example</a>
+            </span>
         </footer>
     </div>
 </body>
