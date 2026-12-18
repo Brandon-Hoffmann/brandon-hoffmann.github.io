@@ -1,0 +1,1615 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+    <meta name="color-scheme" content="light dark"/>
+    <link rel="icon" href="data:,"/>
+    <title>BidCo Example Guide: One Query, One Email, One Click</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+    button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+        min-height: 2.25rem
+    }
+
+    body {
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))
+    }
+
+    :root {
+        --bg: #f4f6f8;
+        --surface: #ffffff;
+        --surface2: #eef2f5;
+        --ink: #0f1d2e;
+        --muted: #5a6b7d;
+        --line: #d9e1e8;
+        --navy: #0f2a44;
+        --navy2: #14365a;
+        --teal: #0e7c6b;
+        --teal-soft: #e2f2ee;
+        --amber: #d98e04;
+        --amber-soft: #fdf0d3;
+        --green: #178a4c;
+        --green-soft: #e4f4ea;
+        --red: #c0392b;
+        --shadow: 0 10px 30px rgba(15, 29, 46, .10);
+        --radius: 18px;
+        --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        --sans: "Public Sans", system-ui, -apple-system, Segoe UI, sans-serif;
+        --display: "Bricolage Grotesque", "Public Sans", system-ui, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --bg: #0a111c;
+            --surface: #121e2f;
+            --surface2: #18283f;
+            --ink: #edf3f8;
+            --muted: #9db0c2;
+            --line: #263950;
+            --navy: #0f2a44;
+            --teal-soft: #123a34;
+            --amber-soft: #3a2d0f;
+            --green-soft: #123324;
+            --shadow: 0 10px 30px rgba(0, 0, 0, .35)
+        }
+    }
+
+    * {
+        box-sizing: border-box
+    }
+
+    html {
+        scroll-behavior: smooth
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior:auto
+        }
+
+        * {
+            animation: none !important;
+            transition: none !important
+        }
+    }
+
+    body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--sans);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased
+    }
+
+    a {
+        color: var(--teal)
+    }
+
+    .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 20px
+    }/* HERO */
+
+    .hero {
+        background: var(--navy);
+        color: #fff;
+        padding: 44px 0 36px;
+        position: relative;
+        overflow: hidden
+    }
+
+    .hero::after {
+        content: "";
+        position: absolute;
+        right: -70px;
+        top: -70px;
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
+        border: 44px solid rgba(255, 255, 255, .06);
+        pointer-events: none
+    }
+
+    .hero .wrap {
+        position: relative;
+        z-index: 1
+    }
+
+    .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255, 255, 255, .12);
+        border: 1px solid rgba(255, 255, 255, .22);
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: .82rem;
+        font-weight: 600
+    }
+
+    .eyebrow i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #3ddc97;
+        display: inline-block
+    }
+
+    h1 {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: clamp(2rem, 5.4vw, 3.4rem);
+        line-height: 1.02;
+        letter-spacing: -.02em;
+        margin: 18px 0 14px;
+        max-width: 18ch
+    }
+
+    h1 em {
+        font-style: normal;
+        color: #ffc94d
+    }
+
+    .hero p.lede {
+        font-size: clamp(1.02rem, 2vw, 1.2rem);
+        color: #d6e2ee;
+        max-width: 62ch;
+        margin: 0 0 22px
+    }
+
+    .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: .88rem
+    }
+
+    .hero-meta span {
+        background: rgba(255, 255, 255, .09);
+        padding: 8px 12px;
+        border-radius: 999px
+    }
+
+    .hero-meta b {
+        color: #fff
+    }/* FLOW STRIP */
+
+    .flow {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        margin: -22px auto 0;
+        position: relative;
+        z-index: 2;
+        padding: 18px
+    }
+
+    .flow h2 {
+        font-size: .82rem;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin: 0 0 14px;
+        font-weight: 700
+    }
+
+    .flow-steps {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px
+    }
+
+    .flow-step {
+        text-align: center;
+        padding: 12px 6px;
+        background: var(--surface2);
+        border-radius: 12px
+    }
+
+    .flow-step .n {
+        width: 30px;
+        height: 30px;
+        margin: 0 auto 8px;
+        border-radius: 50%;
+        background: var(--navy);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: .9rem;
+        font-family: var(--display)
+    }
+
+    @media (prefers-color-scheme: dark) {
+        .flow-step .n {
+            background: #2a5a8a
+        }
+    }
+
+    .flow-step strong {
+        display: block;
+        font-size: .92rem
+    }
+
+    .flow-step small {
+        color: var(--muted);
+        font-size: .78rem;
+        line-height: 1.3;
+        display: block;
+        margin-top: 2px
+    }
+
+    .flow-arrow {
+        display: none
+    }/* STICKY NAV */
+
+    .stepnav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+        margin-top: 26px
+    }
+
+    .stepnav .wrap {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        scrollbar-width: none
+    }
+
+    .stepnav .wrap::-webkit-scrollbar {
+        display: none
+    }
+
+    .stepnav a {
+        flex: 0 0 auto;
+        text-decoration: none;
+        color: var(--ink);
+        background: var(--surface);
+        border: 1px solid var(--line);
+        padding: 9px 14px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: .9rem;
+        min-height: 36px;
+        display: inline-flex;
+        align-items: center
+    }
+
+    .stepnav a.active {
+        background: var(--navy);
+        color: #fff;
+        border-color: var(--navy)
+    }/* PERSONA */
+
+    .persona {
+        margin: 28px 0 6px;
+        display: grid;
+        grid-template-columns: 64px 1fr;
+        gap: 16px;
+        background: var(--amber-soft);
+        border: 1px solid color-mix(in srgb, var(--amber) 35%, var(--line));
+        border-radius: var(--radius);
+        padding: 18px
+    }
+
+    .avatar {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: var(--navy);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: 1.3rem
+    }
+
+    .persona h2 {
+        margin: 0 0 4px;
+        font-family: var(--display);
+        font-size: 1.25rem
+    }
+
+    .persona p {
+        margin: 0;
+        color: var(--ink)
+    }
+
+    .persona p small {
+        color: var(--muted)
+    }/* STEPS */
+
+    .step {
+        padding: 34px 0 8px;
+        scroll-margin-top: 76px
+    }
+
+    .step-head {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        margin-bottom: 16px
+    }
+
+    .step-num {
+        flex: 0 0 auto;
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: var(--teal);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: 1.25rem
+    }
+
+    .step-head h2 {
+        margin: 0;
+        font-family: var(--display);
+        font-size: clamp(1.45rem, 3vw, 1.9rem);
+        line-height: 1.1;
+        letter-spacing: -.01em
+    }
+
+    .step-head p {
+        margin: 6px 0 0;
+        color: var(--muted);
+        max-width: 62ch
+    }
+
+    .step-grid {
+        display: grid;
+        grid-template-columns: 1.05fr .95fr;
+        gap: 22px;
+        align-items: start
+    }
+
+    .explain {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 20px
+    }
+
+    .explain h3 {
+        margin: 0 0 10px;
+        font-size: 1rem
+    }
+
+    .explain ul {
+        margin: 0;
+        padding-left: 20px
+    }
+
+    .explain li {
+        margin: 8px 0
+    }
+
+    .explain .plain {
+        background: var(--teal-soft);
+        border-radius: 12px;
+        padding: 12px 14px;
+        margin-top: 14px;
+        font-size: .95rem
+    }
+
+    .explain .plain strong {
+        color: var(--teal)
+    }
+
+    @media (prefers-color-scheme: dark) {
+        .explain .plain strong {
+            color: #5ee0c2
+        }
+    }
+
+    .timechip {
+        display: inline-block;
+        margin-top: 14px;
+        font-family: var(--mono);
+        font-size: .8rem;
+        background: var(--surface2);
+        padding: 6px 10px;
+        border-radius: 999px;
+        color: var(--muted)
+    }/* MOCK UI */
+
+    .mock {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        overflow: hidden
+    }
+
+    .mock-bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        background: var(--surface2);
+        border-bottom: 1px solid var(--line)
+    }
+
+    .dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%
+    }
+
+    .mock-bar .url {
+        flex: 1;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 5px 12px;
+        font-size: .8rem;
+        color: var(--muted);
+        font-family: var(--mono);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis
+    }
+
+    .mock-tag {
+        font-size: .72rem;
+        font-weight: 700;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        color: var(--muted)
+    }
+
+    .mock-body {
+        padding: 18px
+    }
+
+    .mock h4 {
+        margin: 0 0 4px;
+        font-size: 1.05rem
+    }
+
+    .mock .sub {
+        color: var(--muted);
+        font-size: .88rem;
+        margin: 0 0 14px
+    }
+
+    .query-box {
+        border: 2px solid var(--navy);
+        border-radius: 12px;
+        padding: 14px;
+        font-size: 1rem;
+        line-height: 1.5;
+        background: var(--surface)
+    }
+
+    @media (prefers-color-scheme: dark) {
+        .query-box {
+            border-color: #5b8ac0
+        }
+    }
+
+    .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 12px 0
+    }
+
+    .chip {
+        font-size: .82rem;
+        font-weight: 600;
+        background: var(--surface2);
+        border: 1px solid var(--line);
+        padding: 6px 10px;
+        border-radius: 999px
+    }
+
+    .chip b {
+        font-family: var(--mono)
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border: 0;
+        cursor: pointer;
+        font-family: var(--sans);
+        font-weight: 700;
+        border-radius: 12px;
+        padding: 12px 18px;
+        font-size: 1rem;
+        min-height: 48px
+    }
+
+    .btn-primary {
+        background: var(--teal);
+        color: #fff;
+        width: 100%
+    }
+
+    .btn-primary:hover {
+        filter: brightness(1.07)
+    }
+
+    .btn-ghost {
+        background: var(--surface2);
+        color: var(--ink);
+        border: 1px solid var(--line)
+    }
+
+    .btn-amber {
+        background: #f2b705;
+        color: #1a1400;
+        width: 100%
+    }
+
+    .bidrow {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+        align-items: center
+    }
+
+    .bidrow:last-child {
+        border-bottom: 0
+    }
+
+    .bidrow .who strong {
+        display: block;
+        font-size: .95rem
+    }
+
+    .bidrow .who small {
+        color: var(--muted)
+    }
+
+    .price {
+        font-family: var(--mono);
+        font-weight: 700;
+        font-size: 1.05rem;
+        white-space: nowrap
+    }
+
+    .price small {
+        display: block;
+        text-align: right;
+        font-weight: 500;
+        color: var(--muted);
+        font-size: .72rem
+    }
+
+    .best {
+        border: 2px solid var(--green);
+        background: var(--green-soft);
+        border-radius: 12px;
+        padding: 10px 12px;
+        margin-top: 6px
+    }
+
+    .badge {
+        display: inline-block;
+        font-size: .72rem;
+        font-weight: 800;
+        letter-spacing: .05em;
+        text-transform: uppercase;
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: var(--green);
+        color: #fff;
+        vertical-align: 2px;
+        margin-left: 6px
+    }
+
+    .badge-amber {
+        background: var(--amber);
+        color: #1a1400
+    }
+
+    .live {
+        display: inline-flex;
+        gap: 6px;
+        align-items: center;
+        font-size: .8rem;
+        font-weight: 700;
+        color: var(--red)
+    }
+
+    .live i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--red);
+        display: inline-block;
+        animation: pulse 1.4s infinite
+    }
+
+    @keyframes pulse {
+        0%, 100% {
+            opacity:1
+        }
+
+        50% {
+            opacity: .3
+        }
+    }/* EMAIL MOCK */
+
+    .email-head {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        margin-bottom: 12px
+    }
+
+    .email-head .from {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: var(--navy);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-family: var(--display)
+    }
+
+    .email-head strong {
+        display: block
+    }
+
+    .email-head small {
+        color: var(--muted)
+    }
+
+    .email-subject {
+        font-weight: 700;
+        font-size: 1.08rem;
+        line-height: 1.35;
+        margin: 10px 0
+    }
+
+    .dealbox {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 14px;
+        background: var(--surface2)
+    }
+
+    .dealbox table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: .92rem
+    }
+
+    .dealbox td {
+        padding: 6px 0;
+        border-bottom: 1px dashed var(--line)
+    }
+
+    .dealbox tr:last-child td {
+        border-bottom: 0;
+        font-weight: 800
+    }
+
+    .dealbox td:last-child {
+        text-align: right;
+        font-family: var(--mono)
+    }
+
+    .save-banner {
+        background: var(--green);
+        color: #fff;
+        border-radius: 12px;
+        padding: 12px 14px;
+        text-align: center;
+        font-weight: 800;
+        margin: 12px 0
+    }
+
+    .save-banner span {
+        font-family: var(--mono)
+    }/* TRACKING */
+
+    .track {
+        display: flex;
+        align-items: flex-start;
+        margin: 16px 0 6px
+    }
+
+    .track .pt {
+        flex: 1;
+        text-align: center;
+        position: relative
+    }
+
+    .track .pt::before {
+        content: "";
+        position: absolute;
+        top: 13px;
+        left: -50%;
+        width: 100%;
+        height: 3px;
+        background: var(--line)
+    }
+
+    .track .pt:first-child::before {
+        display: none
+    }
+
+    .track .pt.done::before {
+        background: var(--green)
+    }
+
+    .track .ball {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--surface);
+        border: 3px solid var(--line);
+        margin: 0 auto 6px;
+        position: relative;
+        z-index: 1;
+        display: grid;
+        place-items: center;
+        font-size: .8rem
+    }
+
+    .track .pt.done .ball {
+        background: var(--green);
+        border-color: var(--green);
+        color: #fff
+    }
+
+    .track .pt small {
+        font-size: .74rem;
+        color: var(--muted);
+        display: block;
+        line-height: 1.3
+    }
+
+    .track .pt.done small {
+        color: var(--ink);
+        font-weight: 600
+    }/* COMPARE */
+
+    .compare {
+        padding: 38px 0 6px
+    }
+
+    .compare h2, .faq h2, .final h2 {
+        font-family: var(--display);
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        margin: 0 0 8px;
+        letter-spacing: -.01em
+    }
+
+    .compare > p, .faq > p {
+        color: var(--muted);
+        margin: 0 0 18px;
+        max-width: 62ch
+    }
+
+    .compare-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px
+    }
+
+    .compare-card {
+        border-radius: var(--radius);
+        padding: 20px;
+        border: 1px solid var(--line);
+        background: var(--surface)
+    }
+
+    .compare-card.old {
+        opacity: .92
+    }
+
+    .compare-card.new {
+        border: 2px solid var(--teal)
+    }
+
+    .compare-card h3 {
+        margin: 0 0 12px;
+        font-size: 1.05rem
+    }
+
+    .compare-card ul {
+        margin: 0;
+        padding-left: 20px
+    }
+
+    .compare-card li {
+        margin: 9px 0
+    }/* FAQ */
+
+    .faq {
+        padding: 34px 0 10px
+    }
+
+    details {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 6px 16px;
+        margin: 10px 0
+    }
+
+    summary {
+        cursor: pointer;
+        font-weight: 700;
+        padding: 10px 0;
+        min-height: 44px;
+        display: flex;
+        align-items: center
+    }
+
+    details p {
+        margin: 0 0 14px;
+        color: var(--muted)
+    }/* FINAL */
+
+    .final {
+        background: var(--navy);
+        color: #fff;
+        border-radius: 20px;
+        padding: 26px;
+        margin: 30px 0 14px
+    }
+
+    .final p {
+        color: #d6e2ee;
+        margin: 0;
+        max-width: 64ch
+    }
+
+    .final .oneline {
+        font-family: var(--display);
+        font-size: clamp(1.25rem, 2.6vw, 1.6rem);
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        color: #fff
+    }
+
+    .final .oneline em {
+        font-style: normal;
+        color: #ffc94d
+    }
+
+    footer {
+        color: var(--muted);
+        font-size: .85rem;
+        padding: 10px 0 36px;
+        text-align: center
+    }
+
+    .confirmed-msg {
+        display: none;
+        background: var(--green-soft);
+        border: 1px solid var(--green);
+        border-radius: 12px;
+        padding: 12px 14px;
+        margin-top: 12px;
+        font-weight: 600
+    }
+
+    .confirmed-msg.show {
+        display: block
+    }
+
+    @media (max-width: 820px) {
+        .stepnav .wrap {
+            flex-wrap: wrap;
+            overflow-x: visible
+        }
+
+        .flow-steps {
+            grid-template-columns: repeat(2, 1fr)
+        }
+
+        .flow-step:last-child {
+            grid-column: 1/-1
+        }
+
+        .step-grid, .compare-grid {
+            grid-template-columns: 1fr
+        }
+
+        .persona {
+            grid-template-columns: 52px 1fr
+        }
+
+        .avatar {
+            width: 52px;
+            height: 52px
+        }
+    }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="wrap">
+            <span class="eyebrow">
+                <i></i>
+                 BidCo: Example Guide
+            </span>
+            <h1>
+                You ask once. Suppliers compete. 
+                <em>You click once to buy.</em>
+            </h1>
+            <p class="lede">This is a walk-through of one real-feeling example, in plain language and pictures of the screens. No video. Follow Maya, who runs a small online shop, as she restocks packaging supplies without calling a single supplier.</p>
+            <div class="hero-meta">
+                <span>
+                    📅 Example dated 
+                    <b>Dec 17, 2026</b>
+                </span>
+                <span>
+                    ⏱ About 
+                    <b>2 minutes</b>
+                     to read
+                </span>
+                <span>
+                    🖼 
+                    <b>5 mock screens</b>
+                    , example only
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <div class="wrap">
+        <section class="flow" aria-label="The whole flow at a glance">
+            <h2>The whole thing, at a glance</h2>
+            <div class="flow-steps">
+                <div class="flow-step">
+                    <div class="n">1</div>
+                    <strong>Ask once</strong>
+                    <small>Type what you need, once</small>
+                </div>
+                <div class="flow-step">
+                    <div class="n">2</div>
+                    <strong>Agents bid</strong>
+                    <small>Suppliers compete on price</small>
+                </div>
+                <div class="flow-step">
+                    <div class="n">3</div>
+                    <strong>One email</strong>
+                    <small>Best deal, in your inbox</small>
+                </div>
+                <div class="flow-step">
+                    <div class="n">4</div>
+                    <strong>One click</strong>
+                    <small>Approve and buy</small>
+                </div>
+                <div class="flow-step">
+                    <div class="n">5</div>
+                    <strong>Delivered</strong>
+                    <small>Tracked to your door</small>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <nav class="stepnav" aria-label="Jump to a step">
+        <div class="wrap">
+            <a href="#step1" data-step="step1">1 · Ask once</a>
+            <a href="#step2" data-step="step2">2 · Agents bid</a>
+            <a href="#step3" data-step="step3">3 · One email</a>
+            <a href="#step4" data-step="step4">4 · One click to buy</a>
+            <a href="#step5" data-step="step5">5 · Delivered</a>
+            <a href="#compare">Old way vs. BidCo</a>
+            <a href="#faq">Questions</a>
+        </div>
+    </nav>
+
+    <main class="wrap">
+
+        <section class="persona">
+            <div class="avatar" aria-hidden="true">M</div>
+            <div>
+                <h2>Meet Maya</h2>
+                <p>
+                    Maya sells candles online from Maryland. Her holiday orders are picking up and she is almost out of boxes and mailers. She needs them by 
+                    <strong>Wednesday, Dec 23</strong>
+                    , and she does not have an afternoon to spend comparing supplier websites. 
+                    <small>Names, prices, and dates in this guide are an example to show how it works.</small>
+                </p>
+            </div>
+        </section>
+
+        <!-- STEP 1 -->
+        <section class="step" id="step1">
+            <div class="step-head">
+                <div class="step-num">1</div>
+                <div>
+                    <h2>Maya types what she needs, once</h2>
+                    <p>No forms with 30 boxes to fill in. No part numbers. She writes it the way she would say it out loud.</p>
+                </div>
+            </div>
+            <div class="step-grid">
+                <div class="mock" role="img" aria-label="Mock screen of the BidCo ask page, with Maya's packaging request typed in plain words">
+                    <div class="mock-bar">
+                        <span class="dot" style="background:#ff5f57"></span>
+                        <span class="dot" style="background:#febc2e"></span>
+                        <span class="dot" style="background:#28c840"></span>
+                        <span class="url">bidco: Ask for bids</span>
+                        <span class="mock-tag">Mock screen</span>
+                    </div>
+                    <div class="mock-body">
+                        <h4>What do you need?</h4>
+                        <p class="sub">Say it in your own words. BidCo turns it into a clear request suppliers can bid on.</p>
+                        <div class="query-box">I need 500 medium shipping boxes (12×9×6), 200 poly mailers (10×13), and 6 rolls of packing tape. Delivered to Maryland by Dec 23 if possible.</div>
+                        <div class="chips">
+                            <span class="chip">
+                                Budget goal 
+                                <b>under $400</b>
+                            </span>
+                            <span class="chip">
+                                Needed by 
+                                <b>Dec 23</b>
+                            </span>
+                            <span class="chip">
+                                Deliver to 
+                                <b>Maryland</b>
+                            </span>
+                        </div>
+                        <button class="btn btn-primary" type="button" onclick="document.getElementById('sent-note').style.display='block';this.textContent='✓ Request sent to supplier agents'">Get bids for me →</button>
+                        <p id="sent-note" style="display:none;margin:12px 0 0;background:var(--green-soft);border:1px solid var(--green);border-radius:10px;padding:10px 12px;font-weight:600">Done. BidCo is now asking supplier agents for bids. Maya can close the page and get on with her day.</p>
+                    </div>
+                </div>
+                <div class="explain">
+                    <h3>What just happened</h3>
+                    <ul>
+                        <li>
+                            Maya wrote 
+                            <strong>one short message</strong>
+                            . That is her whole job in this step.
+                        </li>
+                        <li>
+                            BidCo reads it and pulls out the details that matter: 
+                            <strong>what, how many, where, and by when</strong>
+                            .
+                        </li>
+                        <li>
+                            If anything is unclear, say, the box size, BidCo asks 
+                            <strong>one quick follow-up</strong>
+                             before sending it out.
+                        </li>
+                    </ul>
+                    <div class="plain">
+                        <strong>In plain words:</strong>
+                         You describe the shopping list once. You do not visit five supplier sites or repeat yourself five times.
+                    </div>
+                    <span class="timechip">⏱ Maya's time: about 1 minute</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 2 -->
+        <section class="step" id="step2">
+            <div class="step-head">
+                <div class="step-num">2</div>
+                <div>
+                    <h2>Supplier agents bid against each other</h2>
+                    <p>BidCo sends Maya's request to suppliers who sell packaging. Their software agents answer with real prices, and they can see they are competing, so prices tend to drop.</p>
+                </div>
+            </div>
+            <div class="step-grid">
+                <div class="explain">
+                    <h3>What just happened</h3>
+                    <ul>
+                        <li>
+                            Each supplier's agent checks 
+                            <strong>stock, price, and delivery date</strong>
+                             and places a bid.
+                        </li>
+                        <li>
+                            When a lower bid comes in, other agents can 
+                            <strong>bid again</strong>
+                            , like an auction, but the price goes 
+                            <em>down</em>
+                            , not up.
+                        </li>
+                        <li>
+                            Maya does nothing during this step. She gets 
+                            <strong>no calls and no spam</strong>
+                            : suppliers never see her email or phone.
+                        </li>
+                    </ul>
+                    <div class="plain">
+                        <strong>In plain words:</strong>
+                         Instead of you chasing sellers for quotes, sellers compete for you, quietly, in the background.
+                    </div>
+                    <span class="timechip">⏱ Maya's time: 0 minutes · Bidding window: a few hours</span>
+                </div>
+                <div class="mock" role="img" aria-label="Mock screen showing four supplier bids dropping from 415 dollars to a best bid of 342 dollars">
+                    <div class="mock-bar">
+                        <span class="dot" style="background:#ff5f57"></span>
+                        <span class="dot" style="background:#febc2e"></span>
+                        <span class="dot" style="background:#28c840"></span>
+                        <span class="url">bidco: Live bids</span>
+                        <span class="mock-tag">Mock screen</span>
+                    </div>
+                    <div class="mock-body">
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+                            <h4 style="margin:0">Bids for Maya's bundle</h4>
+                            <span class="live">
+                                <i></i>
+                                 LIVE BIDDING
+                            </span>
+                        </div>
+                        <p class="sub">Maya's usual supplier charges $415 for this same bundle. Watch what competition does:</p>
+                        <div class="bidrow">
+                            <div class="who">
+                                <strong>PackRight Supply</strong>
+                                <small>Arrives Dec 22 · Verified supplier ✓</small>
+                            </div>
+                            <div class="price">
+                                $398
+                                <small>first bid</small>
+                            </div>
+                        </div>
+                        <div class="bidrow">
+                            <div class="who">
+                                <strong>Box &amp; Ship Co.</strong>
+                                <small>Arrives Dec 21 · Verified supplier ✓</small>
+                            </div>
+                            <div class="price">
+                                $376
+                                <small>first bid</small>
+                            </div>
+                        </div>
+                        <div class="bidrow">
+                            <div class="who">
+                                <strong>Mid-Atlantic Packaging</strong>
+                                <small>Arrives Dec 22 · Verified supplier ✓</small>
+                            </div>
+                            <div class="price">
+                                $359
+                                <small>rebid −$17</small>
+                            </div>
+                        </div>
+                        <div class="best">
+                            <div class="bidrow" style="border:0;padding:4px 0">
+                                <div class="who">
+                                    <strong>Harbor Pack</strong>
+                                    <span class="badge">Best bid</span>
+                                    <small style="display:block">Arrives Dec 22 · Verified supplier ✓ · 4.8★ from buyers</small>
+                                </div>
+                                <div class="price" style="color:var(--green)">
+                                    $342
+                                    <small>final bid</small>
+                                </div>
+                            </div>
+                        </div>
+                        <p style="margin:12px 0 0;font-size:.9rem;color:var(--muted)">Bidding closed. BidCo checked that Harbor Pack has the items in stock and can hit the Dec 23 deadline before naming it the winner.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 3 -->
+        <section class="step" id="step3">
+            <div class="step-head">
+                <div class="step-num">3</div>
+                <div>
+                    <h2>Maya gets one email, just the best deal</h2>
+                    <p>Not ten quotes to compare. One email that says: here is the winner, here is the full price, here is what you save, and here are two backups if you want them.</p>
+                </div>
+            </div>
+            <div class="step-grid">
+                <div class="mock" role="img" aria-label="Mock email from BidCo showing the best deal at 342 dollars, a saving of 73 dollars, with a review and approve button">
+                    <div class="mock-bar">
+                        <span class="dot" style="background:#ff5f57"></span>
+                        <span class="dot" style="background:#febc2e"></span>
+                        <span class="dot" style="background:#28c840"></span>
+                        <span class="url">Inbox: 1 new message</span>
+                        <span class="mock-tag">Mock email</span>
+                    </div>
+                    <div class="mock-body">
+                        <div class="email-head">
+                            <div class="from">B</div>
+                            <div>
+                                <strong>BidCo</strong>
+                                <small>to Maya · Today</small>
+                            </div>
+                        </div>
+                        <div class="email-subject">Your best deal: $342 for your packaging bundle, you save $73</div>
+                        <p style="margin:0 0 6px">Hi Maya, 4 suppliers bid on your request. The best one is ready when you are:</p>
+                        <div class="dealbox">
+                            <table>
+                                <tr>
+                                    <td>500 medium boxes, Harbor Pack</td>
+                                    <td>$186</td>
+                                </tr>
+                                <tr>
+                                    <td>200 poly mailers</td>
+                                    <td>$94</td>
+                                </tr>
+                                <tr>
+                                    <td>6 rolls packing tape</td>
+                                    <td>$42</td>
+                                </tr>
+                                <tr>
+                                    <td>Delivery (arrives Tue, Dec 22)</td>
+                                    <td>$20</td>
+                                </tr>
+                                <tr>
+                                    <td>Total</td>
+                                    <td>$342</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="save-banner">
+                            You save 
+                            <span>$73</span>
+                             vs. your usual supplier's $415
+                        </div>
+                        <a href="#step4" class="btn btn-amber" style="text-decoration:none">Review &amp; approve →</a>
+                        <p style="font-size:.85rem;color:var(--muted);margin:12px 0 0">Also available: Box &amp; Ship Co. at $376 (arrives a day earlier) · Mid-Atlantic at $359. This deal is held for you until tomorrow at noon. No charge unless you approve.</p>
+                    </div>
+                </div>
+                <div class="explain">
+                    <h3>What just happened</h3>
+                    <ul>
+                        <li>
+                            BidCo did the comparing for her: 
+                            <strong>total price, delivery date, and supplier track record</strong>
+                            .
+                        </li>
+                        <li>
+                            The email shows the 
+                            <strong>full price up front</strong>
+                            : items plus delivery. No surprise fees at checkout.
+                        </li>
+                        <li>
+                            Two runner-up deals are listed, in case Maya would rather 
+                            <strong>pay a little more to get it a day sooner</strong>
+                            .
+                        </li>
+                    </ul>
+                    <div class="plain">
+                        <strong>In plain words:</strong>
+                         One email, one clear winner, the whole price, and the savings in big numbers. Nothing to buy yet, and no charge for getting the bids.
+                    </div>
+                    <span class="timechip">⏱ Maya's time: about 30 seconds to read</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 4 -->
+        <section class="step" id="step4">
+            <div class="step-head">
+                <div class="step-num">4</div>
+                <div>
+                    <h2>One click buys it</h2>
+                    <p>Maya taps the button in the email, checks the one summary screen, and clicks once. Try it: the button below really works in this guide.</p>
+                </div>
+            </div>
+            <div class="step-grid">
+                <div class="explain">
+                    <h3>What just happened</h3>
+                    <ul>
+                        <li>
+                            The link in the email is 
+                            <strong>signed and personal to Maya</strong>
+                            : only she can approve her deal.
+                        </li>
+                        <li>
+                            Her card is already on file, so there is 
+                            <strong>no checkout form</strong>
+                             to fill in.
+                        </li>
+                        <li>
+                            Her money is held safely by a licensed payment partner and is only released to the supplier 
+                            <strong>when the order ships</strong>
+                            . BidCo never holds the money itself.
+                        </li>
+                        <li>
+                            Changed her mind before it ships? She can 
+                            <strong>cancel from the same screen</strong>
+                            .
+                        </li>
+                    </ul>
+                    <div class="plain">
+                        <strong>In plain words:</strong>
+                         If the price looks right, one click is the whole checkout. If it doesn't, she just ignores the email: the deal expires and she pays nothing.
+                    </div>
+                    <span class="timechip">⏱ Maya's time: about 20 seconds</span>
+                </div>
+                <div class="mock" role="img" aria-label="Mock approval screen with order summary and a single Approve and Buy button for 342 dollars">
+                    <div class="mock-bar">
+                        <span class="dot" style="background:#ff5f57"></span>
+                        <span class="dot" style="background:#febc2e"></span>
+                        <span class="dot" style="background:#28c840"></span>
+                        <span class="url">bidco: Review your deal</span>
+                        <span class="mock-tag">Mock screen</span>
+                    </div>
+                    <div class="mock-body">
+                        <h4>Approve this deal?</h4>
+                        <p class="sub">Harbor Pack · Verified supplier ✓ · 4.8★</p>
+                        <div class="dealbox">
+                            <table>
+                                <tr>
+                                    <td>Packaging bundle (500 boxes, 200 mailers, 6 tape)</td>
+                                    <td>$322</td>
+                                </tr>
+                                <tr>
+                                    <td>Delivery: arrives Tue, Dec 22</td>
+                                    <td>$20</td>
+                                </tr>
+                                <tr>
+                                    <td>Total charged to card on file ···· 4417</td>
+                                    <td>$342</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <button class="btn btn-primary" id="approveBtn" type="button" style="margin-top:14px">✓ Approve &amp; buy: $342</button>
+                        <div class="confirmed-msg" id="confirmedMsg">✓ Approved! Order #BC-1047 is confirmed. Harbor Pack is packing it now. Tracking is in Step 5 below.</div>
+                        <p style="font-size:.85rem;color:var(--muted);margin:12px 0 0;text-align:center">Money is held safely until your order ships. Free to decline: this deal expires tomorrow at noon.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 5 -->
+        <section class="step" id="step5">
+            <div class="step-head">
+                <div class="step-num">5</div>
+                <div>
+                    <h2>It arrives, and Maya can prove every step</h2>
+                    <p>She gets one confirmation, one tracking update when it ships, and one when it lands. If anything goes wrong, the full record of bids and promises is right there.</p>
+                </div>
+            </div>
+            <div class="step-grid">
+                <div class="mock" role="img" aria-label="Mock order tracking screen showing order confirmed, packed, shipped, and out for delivery on the way to arrival December 22">
+                    <div class="mock-bar">
+                        <span class="dot" style="background:#ff5f57"></span>
+                        <span class="dot" style="background:#febc2e"></span>
+                        <span class="dot" style="background:#28c840"></span>
+                        <span class="url">bidco: Order #BC-1047</span>
+                        <span class="mock-tag">Mock screen</span>
+                    </div>
+                    <div class="mock-body">
+                        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+                            <h4 style="margin:0">Order #BC-1047, on its way</h4>
+                            <span class="badge" style="background:var(--navy)">Paid $342</span>
+                        </div>
+                        <div class="track" aria-hidden="true">
+                            <div class="pt done">
+                                <div class="ball">✓</div>
+                                <small>
+                                    Approved
+                                    <br>
+                                    Dec 17
+                                </small>
+                            </div>
+                            <div class="pt done">
+                                <div class="ball">✓</div>
+                                <small>
+                                    Packed
+                                    <br>
+                                    Dec 18
+                                </small>
+                            </div>
+                            <div class="pt done">
+                                <div class="ball">✓</div>
+                                <small>
+                                    Shipped
+                                    <br>
+                                    Dec 19
+                                </small>
+                            </div>
+                            <div class="pt">
+                                <div class="ball"></div>
+                                <small>
+                                    Arrives
+                                    <br>
+                                    Tue, Dec 22
+                                </small>
+                            </div>
+                        </div>
+                        <div class="dealbox">
+                            <table>
+                                <tr>
+                                    <td>Supplier</td>
+                                    <td style="font-family:var(--sans)">Harbor Pack</td>
+                                </tr>
+                                <tr>
+                                    <td>Promised by</td>
+                                    <td style="font-family:var(--sans)">Wed, Dec 23</td>
+                                </tr>
+                                <tr>
+                                    <td>Expected</td>
+                                    <td style="font-family:var(--sans)">Tue, Dec 22 ✓ ahead of deadline</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <p style="font-size:.88rem;color:var(--muted);margin:12px 0 0">Something wrong with the order? Maya can open a dispute from this screen, with the winning bid and delivery promise attached automatically.</p>
+                    </div>
+                </div>
+                <div class="explain">
+                    <h3>What just happened</h3>
+                    <ul>
+                        <li>
+                            The supplier got paid to perform: 
+                            <strong>pack it, ship it, hit the date</strong>
+                            .
+                        </li>
+                        <li>
+                            Maya's inbox stayed quiet: 
+                            <strong>three short updates total</strong>
+                            , not a thread of 20 emails.
+                        </li>
+                        <li>
+                            The bid history becomes Harbor Pack's 
+                            <strong>track record</strong>
+                            . Delivering on time raises their rating; missing would lower it.
+                        </li>
+                    </ul>
+                    <div class="plain">
+                        <strong>In plain words:</strong>
+                         Maya asked on Thursday, clicked once, and had her supplies the following Tuesday, a day early, for $73 less than usual.
+                    </div>
+                    <span class="timechip">⏱ Maya's total time, start to finish: under 3 minutes</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- COMPARE -->
+        <section class="compare" id="compare">
+            <h2>The old way vs. the BidCo way</h2>
+            <p>Same shopping list. Very different afternoon.</p>
+            <div class="compare-grid">
+                <div class="compare-card old">
+                    <h3>🛒 Buying packaging the old way</h3>
+                    <ul>
+                        <li>Search 4–5 supplier sites, one by one</li>
+                        <li>Compare prices that hide shipping until checkout</li>
+                        <li>Email or call for quotes, then wait a day or two</li>
+                        <li>Create yet another account and re-type your card</li>
+                        <li>Hope the cheapest one is actually reliable</li>
+                        <li>
+                            <strong>Total: hours of your time, price still a guess</strong>
+                        </li>
+                    </ul>
+                </div>
+                <div class="compare-card new">
+                    <h3>⚡ With BidCo</h3>
+                    <ul>
+                        <li>
+                            Type what you need 
+                            <strong>once</strong>
+                            , in your own words
+                        </li>
+                        <li>
+                            Supplier agents 
+                            <strong>bid the price down</strong>
+                             for you
+                        </li>
+                        <li>
+                            <strong>One email</strong>
+                             with the winner, full price, and savings
+                        </li>
+                        <li>
+                            <strong>One click</strong>
+                             to approve, card already on file
+                        </li>
+                        <li>
+                            Only 
+                            <strong>verified suppliers</strong>
+                            , rated on every order
+                        </li>
+                        <li>
+                            <strong>Total: under 3 minutes of your time</strong>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="faq" id="faq">
+            <h2>Questions people ask</h2>
+            <p>Short answers, no jargon.</p>
+            <details>
+                <summary>Do I need to install or talk to an “agent” myself?</summary>
+                <p>No. You just type your request and read one email. The agents work behind the scenes: yours gathers the bids, and each supplier's agent answers for them. You never chat with a robot unless you want to ask a follow-up.</p>
+            </details>
+            <details>
+                <summary>What if I don't like the winning price?</summary>
+                <p>Do nothing. The deal expires at the time shown in the email (in Maya's case, tomorrow at noon) and you are charged nothing. You can also ask BidCo to run the request again with a lower budget goal.</p>
+            </details>
+            <details>
+                <summary>When am I actually charged?</summary>
+                <p>Only when you click “Approve &amp; buy.” Your payment is held safely by a licensed payment partner and released to the supplier when the order ships, not before.</p>
+            </details>
+            <details>
+                <summary>Who are the suppliers? Can I trust them?</summary>
+                <p>Suppliers are verified before they can bid, and every finished order adds to a public track record: price kept, date kept, items right. In Maya's example, Harbor Pack's 4.8★ rating came from real past orders like this one.</p>
+            </details>
+            <details>
+                <summary>What can I buy this way?</summary>
+                <p>Anything with a clear list and a deadline works well: packaging is the example here. The same flow fits office supplies, parts, materials, and other repeat business purchases where more than one supplier can quote.</p>
+            </details>
+        </section>
+
+        <section class="final">
+            <p class="oneline">
+                In one sentence: 
+                <em>you ask once, suppliers compete, you get one email, and one click buys it.</em>
+            </p>
+            <p>That is BidCo. Maya's packaging order, 500 boxes, 200 mailers, and tape for $342 instead of $415, delivered a day early, took her under three minutes, spread across a request, an email, and a single click.</p>
+        </section>
+
+        <footer>BidCo Example Guide · Example dated Dec 17, 2026 · Maya, Harbor Pack, and all prices are illustrative, to show how the flow works, not a real transaction.</footer>
+    </main>
+
+    <script>
+    (function() {
+        // Approve demo (Step 4)
+        var btn = document.getElementById('approveBtn'),
+            msg = document.getElementById('confirmedMsg');
+        if (btn) {
+            btn.addEventListener('click', function() {
+                btn.textContent = '✓ Approved: Order #BC-1047 confirmed';
+                btn.style.background = 'var(--green)';
+                btn.disabled = true;
+                btn.style.cursor = 'default';
+                if (msg)
+                    msg.classList.add('show');
+            });
+        }
+        // Step nav highlight
+        var links = document.querySelectorAll('.stepnav a[data-step]');
+        var map = {};
+        links.forEach(function(a) {
+            map[a.getAttribute('data-step')] = a;
+        });
+        if ('IntersectionObserver' in window) {
+            var io = new IntersectionObserver(function(entries) {
+                entries.forEach(function(e) {
+                    if (e.isIntersecting) {
+                        links.forEach(function(a) {
+                            a.classList.remove('active');
+                        });
+                        var a = map[e.target.id];
+                        if (a)
+                            a.classList.add('active');
+                    }
+                });
+            }, {
+                rootMargin: '-30% 0px -60% 0px'
+            });
+            ['step1', 'step2', 'step3', 'step4', 'step5'].forEach(function(id) {
+                var el = document.getElementById(id);
+                if (el)
+                    io.observe(el);
+            });
+        }
+    })();
+    </script>
+</body>
+</html>
