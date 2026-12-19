@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>BidCo - One query, best deal | Buyer query and seller onboarding</title>
+    <style>
+    body {
+        font-family: system-ui, sans-serif;
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 24px 20px 60px;
+        color: #14201a;
+        background: #fbfaf7
+    }
+
+    h1 {
+        font-size: 34px;
+        line-height:1.1
+    }
+
+    h2 {
+        margin-top:8px
+    }
+
+    .card {
+        background: #fff;
+        border: 1px solid #e3ded2;
+        border-radius: 14px;
+        padding: 20px;
+        margin: 16px 0
+    }
+
+    label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        margin:12px 0 4px
+    }
+
+    input, textarea, select {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 11px;
+        border: 1px solid #bbb;
+        border-radius: 8px;
+        font-size: 16px
+    }
+
+    button {
+        background: #14532d;
+        color: #fff;
+        border: 0;
+        border-radius: 8px;
+        padding: 12px 20px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 14px
+    }
+
+    button.secondary {
+        background: #eee;
+        color:#111
+    }
+
+    .muted {
+        color: #666;
+        font-size:14px
+    }
+
+    .ok {
+        color: #14532d;
+        font-weight: 600
+    }
+
+    pre {
+        background: #14201a;
+        color: #e8f5e9;
+        padding: 14px;
+        border-radius: 10px;
+        overflow: auto;
+        font-size: 13px;
+        white-space: pre-wrap
+    }
+
+    .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap:12px
+    }
+
+    @media (max-width: 560px) {
+        .row {
+            grid-template-columns: 1fr
+        }
+    }
+    </style>
+</head>
+<body>
+    <p style="letter-spacing:.08em;text-transform:uppercase;color:#666;font-size:12px">BidCo - Agentic RFQ Exchange</p>
+    <h1>One query. Agents negotiate. One best-deal email. You approve.</h1>
+    <p>Buyer: type what you need, with a budget cap. Seller: onboard once, set private price floors, your agent bids inside them. No payment is taken here and BidCo never holds money.</p>
+
+    <div class="card">
+        <h2>Sign in</h2>
+        <p class="muted" id="authState">Not signed in. Use a BidCo test account.</p>
+        <label>Email</label>
+        <input id="email" type="email" autocomplete="username">
+        <label>Password</label>
+        <input id="password" type="password" autocomplete="current-password">
+        <button id="signIn">Sign in</button>
+        <button id="signOut" class="secondary">Sign out</button>
+        <label>Your business</label>
+        <select id="business"></select>
+        <p class="muted">No business yet? Seller onboarding below creates one. Buyer test and seller test accounts already have businesses from the seed.</p>
+    </div>
+
+    <div class="card">
+        <h2>Buyer query</h2>
+        <label>What do you need?</label>
+        <textarea id="query" rows="3">Need 500 kraft mailer boxes under $650 delivered to 20740 by Jan 9</textarea>
+        <div class="row">
+            <div>
+                <label>Budget cap override ($, optional)</label>
+                <input id="cap" type="number" min="1" step="0.01">
+            </div>
+            <div>
+                <label>Current supplier total ($, optional)</label>
+                <input id="current" type="number" min="0" step="0.01">
+            </div>
+        </div>
+        <p class="muted" id="parsePreview"></p>
+        <button id="postQuery">Post query to seller agents</button>
+        <button id="bestDeal" class="secondary">Request best-deal email for last RFQ</button>
+        <p class="muted">Best-deal email is queued, not auto-sent, until sending is approved and a provider is connected. No approval link exists until the email is sent: links are minted when the email is rendered, never stored and never shown here. Sellers see the structured request (category, quantity, cap, delivery zip), not your raw query text or your identity.</p>
+    </div>
+
+    <div class="card">
+        <h2>Seller onboarding</h2>
+        <label>Business name</label>
+        <input id="sellerName" placeholder="Demo Seller Co">
+        <label>Website (optional)</label>
+        <input id="sellerSite" placeholder="https://">
+        <button id="onboard">Create seller business</button>
+        <h3>Private price floor</h3>
+        <p class="muted">The lowest unit price your agent may bid. Buyers never see floors, only bids.</p>
+        <div class="row">
+            <div>
+                <label>Category</label>
+                <input id="floorCategory" value="packaging">
+            </div>
+            <div>
+                <label>SKU (optional)</label>
+                <input id="floorSku">
+            </div>
+            <div>
+                <label>Floor unit price ($)</label>
+                <input id="floorPrice" type="number" min="0" step="0.01" value="0.95">
+            </div>
+            <div>
+                <label>List unit price ($, optional)</label>
+                <input id="listPrice" type="number" min="0" step="0.01" value="1.25">
+            </div>
+            <div>
+                <label>Max quantity (optional)</label>
+                <input id="floorMaxQty" type="number" min="1">
+            </div>
+            <div>
+                <label>Lead time days (optional)</label>
+                <input id="floorLead" type="number" min="0" max="365">
+            </div>
+        </div>
+        <button id="setFloor">Save price floor</button>
+        <button id="listRfqs" class="secondary">List open RFQs</button>
+    </div>
+
+    <div class="card">
+        <h2>Result</h2>
+        <pre id="out">Nothing yet.</pre>
+    </div>
+    <p class="muted">
+        <a href="/bidco">BidCo home</a>
+         - 
+        <a href="/bidco/prototype">Prototype tester</a>
+         - 
+        <a href="/bidco/example">Worked example</a>
+    </p>
+
+    <script>
+    var BACKEND = {
+        url: "https://tumfspclwmftbtevqxjd.supabase.co",
+        publishableKey: "sb_publishable_jkjohVV85czLkn30fwhFmQ_YkH6SIgF"
+    };
+    var session = null,
+        lastRfqId = null;
+    function $(id) {
+        return document.getElementById(id)
+    }
+    function show(v) {
+        $("out").textContent = typeof v === "string" ? v : JSON.stringify(v, null, 2)
+    }
+    function cents(v) {
+        return v === "" || v == null ? undefined : Math.round(Number(v) * 100)
+    }
+    async function api(path, opts) {
+        opts = opts || {};
+        var h = {
+            apikey: BACKEND.publishableKey,
+            "Content-Type": "application/json"
+        };
+        if (session)
+            h.Authorization = "Bearer " + session.access_token;
+        var r = await fetch(BACKEND.url + path, {
+            method: opts.method || "GET",
+            headers: h,
+            body: opts.body ? JSON.stringify(opts.body) : undefined
+        });
+        var t = await r.text(),
+            d = null;
+        try {
+            d = t ? JSON.parse(t) : null
+        } catch (e) {
+            d = t
+        }
+        if (!r.ok)
+            throw new Error(r.status + ": " + (typeof d === "string" ? d : JSON.stringify(d)));
+        return d
+    }
+    async function mcp(name, args) {
+        var d = await api("/functions/v1/mcp", {
+            method: "POST",
+            body: {
+                jsonrpc: "2.0",
+                id: 1,
+                method: "tools/call",
+                params: {
+                    name: name,
+                    arguments: args
+                }
+            }
+        });
+        var text = d && d.result && d.result.content && d.result.content[0] && d.result.content[0].text;
+        try {
+            return JSON.parse(text)
+        } catch (e) {
+            return d
+        }
+    }
+    async function loadBusinesses() {
+        if (!session)
+            return;
+        var rows = await api("/rest/v1/business_members?select=business_id,role,businesses(name,role)&user_id=eq." + session.user.id);
+        $("business").innerHTML = rows.map(function(r) {
+            return '<option value="' + r.business_id + '">' +
+            (r.businesses ? r.businesses.name : r.business_id) + " (" + (r.businesses ? r.businesses.role : "") + ", " + r.role + ")</option>"
+        }).join("")
+        || '<option value="">No business yet</option>'
+    }
+    $("signIn").onclick = async function() {
+        try {
+            var d = await api("/auth/v1/token?grant_type=password", {
+                method: "POST",
+                body: {
+                    email: $("email").value,
+                    password: $("password").value
+                }
+            });
+            session = d;
+            $("password").value = "";
+            $("authState").innerHTML = '<span class="ok">Signed in as ' + d.user.email + "</span>";
+            await loadBusinesses();
+            show("Signed in. Pick your business, then post a query or set a floor.");
+        } catch (e) {
+            show("Sign-in failed: " + e.message)
+        }
+    };
+    $("signOut").onclick = function() {
+        session = null;
+        $("authState").textContent = "Not signed in.";
+        $("business").innerHTML = "";
+        show("Signed out.")
+    };
+    function preview() {
+        var q = $("query").value;
+        var qty = (q.match(/\b(\d{1,6}(?:,\d{3})*)\s*(?:x\s*)?(?=[a-z])/i) || [])[1];
+        var cap = (q.match(/(?:under|below|max|budget|up to)\s*\$?\s*([\d,]+(?:\.\d{1,2})?)/i) || q.match(/\$\s*([\d,]+(?:\.\d{1,2})?)/i) || [])[1];
+        $("parsePreview").textContent = "Parsed: quantity " + (qty || 1) + ", cap " + (cap ? "$" + cap : "not stated, a cap is required before anything opens") + "."
+    }
+    $("query").oninput = preview;
+    preview();
+    $("postQuery").onclick = async function() {
+        try {
+            if (!session)
+                throw new Error("sign in first");
+            var d = await mcp("bidco_buyer_query", {
+                buyer_business_id: $("business").value,
+                query: $("query").value,
+                budget_cap_cents: cents($("cap").value),
+                current_supplier_total_cents: cents($("current").value)
+            });
+            if (d && d.rfq)
+                lastRfqId = d.rfq.id;
+            show(d)
+        } catch (e) {
+            show("Failed: " + e.message)
+        }
+    };
+    $("bestDeal").onclick = async function() {
+        try {
+            if (!lastRfqId)
+                throw new Error("post a query first");
+            show(await mcp("bidco_request_best_deal_email", {
+                rfq_id: lastRfqId
+            }))
+        } catch (e) {
+            show("Failed: " + e.message)
+        }
+    };
+    $("onboard").onclick = async function() {
+        try {
+            if (!session)
+                throw new Error("sign in first");
+            var d = await mcp("bidco_seller_onboard", {
+                name: $("sellerName").value,
+                website: $("sellerSite").value || undefined
+            });
+            show(d);
+            await loadBusinesses();
+            if (d.seller_business_id)
+                $("business").value = d.seller_business_id;
+        } catch (e) {
+            show("Failed: " + e.message)
+        }
+    };
+    $("setFloor").onclick = async function() {
+        try {
+            if (!session)
+                throw new Error("sign in first");
+            show(await mcp("bidco_set_price_floor", {
+                seller_business_id: $("business").value,
+                category: $("floorCategory").value,
+                sku: $("floorSku").value || undefined,
+                floor_unit_price_cents: cents($("floorPrice").value),
+                list_unit_price_cents: cents($("listPrice").value),
+                max_quantity: $("floorMaxQty").value ? Number($("floorMaxQty").value) : undefined,
+                lead_time_days: $("floorLead").value ? Number($("floorLead").value) : undefined
+            }))
+        } catch (e) {
+            show("Failed: " + e.message)
+        }
+    };
+    $("listRfqs").onclick = async function() {
+        try {
+            if (!session)
+                throw new Error("sign in first");
+            show(await mcp("bidco_list_open_rfqs", {}))
+        } catch (e) {
+            show("Failed: " + e.message)
+        }
+    };
+    </script>
+</body>
+</html>
