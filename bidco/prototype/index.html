@@ -4,7 +4,16 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<link rel="icon" href="data:," />
+<meta name="description" content="BidCo prototype: a guided two minute demo of agent to agent procurement. Buyer mandate, seller bids, negotiation inside caps, human approval. No payment taken." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="BidCo prototype - Agentic RFQ Exchange" />
+<meta property="og:description" content="Two minute guided demo: post a request, watch seller agents bid inside a mandate cap, review the best deal, approve as the human. No payment taken." />
+<meta property="og:url" content="https://brandonhoffmann.com/bidco/prototype" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c2420'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='17' fill='%23f7f4ee' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <title>BidCo - Agentic RFQ Exchange | Prototype</title>
 <style>
   :root{
@@ -30,13 +39,13 @@
 
   /* Header */
   .site-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:6px;}
-  .brand-name{font-size:28px;font-weight:800;letter-spacing:-0.02em;}
+  .brand-name{font-size:28px;font-weight:500;letter-spacing:-0.02em;}
   .brand-name span{color:var(--green);}
   .tagline{font-size:17px;color:var(--muted);margin-top:2px;}
   .proto-badge{
     display:inline-flex;align-items:center;gap:8px;background:var(--amber-soft);
-    border:1px solid #fedf89;color:var(--amber);font-size:13px;font-weight:600;
-    padding:8px 12px;border-radius:999px;
+    border:1px solid #fedf89;color:var(--amber);font-size:13px;font-weight:500;
+    padding:8px 12px;border-radius:6px;
   }
   .proto-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--amber);flex:none;}
   .proto-badge.ok{background:var(--green-soft);border-color:#a6d8c2;color:var(--green-dark);}
@@ -53,35 +62,35 @@
   .live-box{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fcfcfd;}
   .live-box h3{margin-bottom:8px;}
   .live-status{font-size:14px;color:var(--muted);margin-top:10px;white-space:pre-wrap;}
-  .live-status.err{color:var(--red);font-weight:600;}
-  .live-status.ok{color:var(--green-dark);font-weight:600;}
+  .live-status.err{color:var(--red);font-weight:500;}
+  .live-status.ok{color:var(--green-dark);font-weight:500;}
   .live-item{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px;background:#fff;font-size:14px;}
-  .live-item .ttl{font-weight:700;}
+  .live-item .ttl{font-weight:500;}
   .live-meta{color:var(--muted);font-size:13px;margin-top:3px;}
   @media (max-width:900px){.live-grid{grid-template-columns:1fr;}}
 
   /* Stats */
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;}
   .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;}
-  .stat .num{font-size:26px;font-weight:800;letter-spacing:-0.01em;}
+  .stat .num{font-size:26px;font-weight:500;letter-spacing:-0.01em;}
   .stat .lbl{font-size:13px;color:var(--faint);margin-top:2px;}
 
   /* Layout */
   .grid{display:grid;grid-template-columns:400px 1fr;gap:16px;align-items:start;}
   .col-stack{display:grid;gap:16px;}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;}
-  .card h2{font-size:19px;font-weight:700;margin-bottom:4px;}
-  .card h3{font-size:16px;font-weight:700;margin-bottom:4px;}
+  .card h2{font-size:19px;font-weight:500;margin-bottom:4px;}
+  .card h3{font-size:16px;font-weight:500;margin-bottom:4px;}
   .card .sub{font-size:14px;color:var(--muted);margin-bottom:14px;}
   .card-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px;}
   .card-head h2{margin-bottom:0;}
 
   /* Form */
   fieldset{border:1px solid var(--line);border-radius:10px;padding:14px;margin:0 0 14px;}
-  legend{font-size:13px;font-weight:700;color:var(--green-dark);padding:0 6px;}
+  legend{font-size:13px;font-weight:500;color:var(--green-dark);padding:0 6px;}
   .field{margin-bottom:12px;}
   .field:last-child{margin-bottom:0;}
-  label{display:block;font-size:13.5px;font-weight:600;margin-bottom:5px;}
+  label{display:block;font-size:13.5px;font-weight:500;margin-bottom:5px;}
   label .opt{font-weight:400;color:var(--faint);}
   input[type="text"],input[type="email"],input[type="password"],input[type="number"],input[type="date"],select,textarea{
     width:100%;padding:9px 11px;border:1px solid var(--line-strong);border-radius:8px;
@@ -98,7 +107,7 @@
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:8px;
     border:1px solid var(--line-strong);background:#fff;color:var(--ink);
-    font:inherit;font-size:14.5px;font-weight:600;padding:9px 16px;border-radius:9px;cursor:pointer;
+    font:inherit;font-size:14.5px;font-weight:500;padding:9px 16px;border-radius:9px;cursor:pointer;
     min-height:2.5rem;text-decoration:none;
   }
   .btn:hover{border-color:var(--green);color:var(--green-dark);}
@@ -110,7 +119,7 @@
   .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;}
 
   /* Badges */
-  .badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;}
+  .badge{display:inline-block;font-size:12px;font-weight:500;padding:3px 9px;border-radius:6px;white-space:nowrap;}
   .badge.sim{background:#eef2f6;color:#344054;border:1px solid var(--line-strong);}
   .badge.in{background:var(--green-soft);color:var(--green-dark);}
   .badge.out{background:var(--red-soft);color:var(--red);}
@@ -120,29 +129,29 @@
   /* Tables */
   .tbl-wrap{overflow:visible;}
   table{width:100%;border-collapse:collapse;font-size:14px;}
-  th{text-align:left;font-size:12.5px;color:var(--faint);font-weight:700;padding:8px 8px;border-bottom:2px solid var(--line);white-space:nowrap;}
+  th{text-align:left;font-size:12.5px;color:var(--faint);font-weight:500;padding:8px 8px;border-bottom:2px solid var(--line);white-space:nowrap;}
   td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top;}
   tr.best-row td{background:var(--green-soft);}
-  .seller-name{font-weight:700;}
+  .seller-name{font-weight:500;}
   .num-cell{white-space:nowrap;font-variant-numeric:tabular-nums;}
-  .total-cell{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;}
-  .score{font-weight:700;}
+  .total-cell{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .score{font-weight:500;}
   .empty-note{color:var(--muted);font-size:14.5px;padding:14px;border:1px dashed var(--line-strong);border-radius:10px;background:#fcfcfd;}
 
   /* Log */
   .log-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-height:420px;overflow:auto;}
   .log-item{border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-size:14px;}
   .log-item .when{font-size:12px;color:var(--faint);display:block;margin-bottom:2px;}
-  .log-item .who{font-weight:700;}
+  .log-item .who{font-weight:500;}
 
   /* Approval */
   #approvalCard{border-color:var(--green);box-shadow:0 0 0 1px var(--green);}
-  .check-table td:first-child{font-weight:600;}
-  .pass{color:var(--green-dark);font-weight:700;}
-  .fail{color:var(--red);font-weight:700;}
+  .check-table td:first-child{font-weight:500;}
+  .pass{color:var(--green-dark);font-weight:500;}
+  .fail{color:var(--red);font-weight:500;}
   .summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;}
   .summary-box{background:#fcfcfd;border:1px solid var(--line);border-radius:10px;padding:12px;}
-  .summary-box .v{font-size:20px;font-weight:800;}
+  .summary-box .v{font-size:20px;font-weight:500;}
   .summary-box .k{font-size:12.5px;color:var(--faint);}
 
   /* Modal */
@@ -172,12 +181,113 @@
     table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%;}
     table.stack tr{border:1px solid var(--line);border-radius:10px;margin-bottom:10px;padding:6px 4px;}
     table.stack td{border-bottom:none;padding:5px 10px;display:flex;justify-content:space-between;gap:14px;text-align:right;}
-    table.stack td::before{content:attr(data-label);font-size:12.5px;font-weight:700;color:var(--faint);text-align:left;padding-top:2px;}
+    table.stack td::before{content:attr(data-label);font-size:12.5px;font-weight:500;color:var(--faint);text-align:left;padding-top:2px;}
     table.stack td.cell-main{display:block;text-align:left;}
     table.stack td.cell-main::before{display:block;margin-bottom:2px;}
     .two{grid-template-columns:1fr;}
     .summary-grid{grid-template-columns:1fr;}
     .brand-name{font-size:24px;}
+  }
+
+  /* Share-ready polish, Dec 18 2026: match landing direction.
+     Exact, calm, a little warm. Procurement paperwork and bid sheets. */
+  :root{
+    --bg:#f7f4ee; --card:#fffdf8; --ink:#1c2420; --muted:#4d574f; --faint:#5f6a60;
+    --line:#ddd5c4; --line-strong:#c9bfa8;
+    --green:#0b6b3a; --green-dark:#095c31; --green-soft:#e3efe4;
+    --red:#a4261c; --red-soft:#f9ecea; --amber:#8a4b08; --amber-soft:#f6ecd9;
+    --dark:#1c2420; --dark-text:#eef0ea; --dark-muted:#b9c2b8; --dark-accent:#9fd8ae;
+    --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --radius:8px;
+  }
+  body{font-family:var(--sans);font-weight:400;}
+  .wrap{max-width:1080px;padding:20px 20px 64px;}
+  :focus-visible{outline:3px solid var(--green);outline-offset:2px;border-radius:4px;}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:44px;}
+  .btn{min-height:48px;border-radius:6px;font-weight:500;padding:12px 18px;}
+  .btn.small{min-height:44px;padding:10px 14px;}
+  .brand-name{font-size:24px;font-weight:500;letter-spacing:-0.01em;}
+  .brand-name span{color:inherit;}
+  .brand-name .brand-sub{font-family:var(--mono);font-size:13px;color:var(--faint);margin-left:10px;letter-spacing:0;font-weight:400;}
+  .tagline{font-size:15px;}
+  .proto-badge{border-radius:6px;font-weight:500;background:var(--card);border-color:var(--line-strong);color:var(--muted);}
+  .proto-badge.ok{background:var(--green-soft);border-color:#b9d6bf;color:var(--green-dark);}
+  .proto-badge.bad{background:var(--red-soft);border-color:#e3b8b2;color:var(--red);}
+  .head-nav{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:28px;}
+  .head-nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;}
+  .head-nav a:hover{text-decoration:underline;text-underline-offset:4px;}
+  .head-nav a:first-child{padding-left:0;}
+  .intro{font-size:17px;max-width:680px;margin:0 0 24px;}
+  h1.page-title{font-size:clamp(30px,4.6vw,44px);line-height:1.08;letter-spacing:-0.02em;font-weight:500;max-width:640px;margin-bottom:14px;}
+  .card{border-radius:8px;padding:24px;}
+  .card h2{font-size:20px;font-weight:500;letter-spacing:-0.01em;}
+  .card h3{font-weight:500;}
+  .live-card{border-color:var(--line-strong);box-shadow:none;}
+  #approvalCard{border-color:var(--green);box-shadow:none;}
+  .live-box,.live-item,.summary-box,.log-item,fieldset{border-radius:6px;background:var(--card);}
+  .live-box{background:#fff;}
+  .live-item .ttl,.seller-name,.log-item .who{font-weight:500;}
+  legend{font-weight:500;color:var(--muted);font-family:var(--mono);font-size:12.5px;}
+  label{font-weight:500;}
+  input[type="text"],input[type="email"],input[type="password"],input[type="number"],input[type="date"],select,textarea{border-radius:6px;padding:12px;min-height:48px;background:#fff;}
+  .badge{border-radius:4px;font-weight:500;padding:4px 8px;}
+  .badge.best{background:var(--green);}
+  th{font-weight:500;font-family:var(--mono);font-size:12px;}
+  .total-cell{font-weight:500;font-family:var(--mono);font-variant-numeric:tabular-nums;}
+  .num-cell,.score{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:400;}
+  .pass,.fail{font-weight:500;}
+  .summary-box .v{font-weight:500;font-family:var(--mono);font-variant-numeric:tabular-nums;}
+  .empty-note{border-radius:6px;background:var(--bg);border-style:solid;}
+  .stats{gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:24px;}
+  .stat{background:transparent;border:0;border-radius:0;padding:16px 16px 16px 0;}
+  .stat .num{font-size:24px;font-weight:500;font-family:var(--mono);font-variant-numeric:tabular-nums;}
+  .stat .lbl{color:var(--muted);}
+  .guide{background:var(--dark);color:var(--dark-text);border-radius:10px;padding:28px;margin-bottom:24px;}
+  .guide h2{font-size:22px;font-weight:500;color:#fff;margin-bottom:8px;}
+  .guide .guide-lead{color:var(--dark-muted);max-width:720px;margin-bottom:20px;}
+  .guide-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid #28322c;margin-bottom:20px;}
+  .guide-step{padding:18px 18px 4px 0;}
+  .guide-step + .guide-step{border-left:1px solid #28322c;padding-left:18px;}
+  .guide-step .gnum{font-family:var(--mono);font-size:13px;color:var(--dark-accent);display:block;margin-bottom:6px;}
+  .guide-step h3{font-size:16px;font-weight:500;color:#fff;margin-bottom:6px;}
+  .guide-step p{color:var(--dark-muted);font-size:14.5px;margin-bottom:14px;}
+  .guide .btn{background:transparent;border-color:#46534a;color:var(--dark-text);}
+  .guide .btn:hover{border-color:var(--dark-accent);color:#fff;}
+  .guide .btn.primary{background:var(--dark-accent);border-color:var(--dark-accent);color:#12241a;}
+  .guide .btn.primary:hover{background:#b7e6c2;color:#12241a;}
+  .guide .btn[disabled]{opacity:.4;}
+  .guide-status{font-family:var(--mono);font-size:13.5px;color:var(--dark-accent);margin:0;}
+  .trust-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:24px;}
+  .trust-strip div{padding:16px 16px 16px 0;}
+  .trust-strip div + div{border-left:1px solid var(--line);padding-left:16px;}
+  .trust-strip strong{display:block;font-weight:500;font-size:15px;margin-bottom:4px;}
+  .trust-strip span{color:var(--muted);font-size:14px;}
+  .invite-note{border:1px solid var(--line-strong);border-radius:6px;background:var(--bg);padding:14px 16px;font-size:14.5px;color:var(--muted);margin-bottom:16px;}
+  .invite-note strong{color:var(--ink);font-weight:500;}
+  .invite-note code{font-family:var(--mono);font-size:13.5px;color:var(--ink);}
+  .preset-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;}
+  .preset-row .btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg);}
+  .email-preview{border:1px solid var(--line-strong);border-radius:6px;background:#fff;padding:16px;margin:14px 0;font-size:14.5px;}
+  .email-preview .ep-head{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px;color:var(--muted);display:grid;gap:3px;}
+  .email-preview .ep-head strong{color:var(--ink);font-weight:500;}
+  .email-preview .ep-total{font-family:var(--mono);font-size:20px;color:var(--green-dark);}
+  .modal{border-radius:8px;}
+  footer strong{font-weight:500;}
+  @media (max-width:900px){
+    .guide-steps{grid-template-columns:1fr;}
+    .guide-step{padding:16px 0 4px;}
+    .guide-step + .guide-step{border-left:0;padding-left:0;border-top:1px solid #28322c;}
+    .trust-strip{grid-template-columns:1fr 1fr;}
+    .trust-strip div + div{border-left:0;padding-left:0;}
+  }
+  @media (max-width:560px){
+    .wrap{padding:16px 16px 48px;}
+    .card,.guide{padding:22px 18px;}
+    .brand-name .brand-sub{display:none;}
+    .stats{grid-template-columns:1fr 1fr;}
+    .trust-strip{grid-template-columns:1fr;}
+    .guide .btn,.preset-row .btn{width:100%;}
   }
 </style>
 </head>
@@ -186,17 +296,57 @@
 
   <header class="site-head">
     <div>
-      <h1 class="brand-name">Bid<span>Co</span></h1>
-      <p class="tagline">Agentic RFQ Exchange</p>
+      <p class="brand-name">BidCo<span class="brand-sub">Agentic RFQ Exchange</span></p>
     </div>
     <div class="badge-stack">
-      <p class="proto-badge"><span class="dot" aria-hidden="true"></span> Prototype: simulated sellers, no real payments</p>
-      <p class="proto-badge" id="backendBadge" role="status"><span class="dot" aria-hidden="true"></span> <span id="backendStatus">Checking Supabase backend...</span></p>
+      <p class="proto-badge"><span class="dot" aria-hidden="true"></span> Prototype. No real payments.</p>
+      <p class="proto-badge" id="backendBadge" role="status"><span class="dot" aria-hidden="true"></span> <span id="backendStatus">Checking live database...</span></p>
     </div>
   </header>
-  <p class="intro">A working test of agent to agent procurement. Sign in below for the live Supabase pilot: buyer and seller test accounts, real database RFQs and bids, mandate checks in the negotiate Edge Function, human approval. The simulated demo further down still runs local. Nothing here moves real money.</p>
+  <nav class="head-nav" aria-label="BidCo">
+    <a href="/bidco">BidCo home</a>
+    <a href="/bidco/example">Worked example</a>
+    <a href="#demoHeading">Guided demo</a>
+    <a href="#liveHeading">Live pilot, invite only</a>
+  </nav>
+  <h1 class="page-title">See agents negotiate inside a cap. Then approve as the human.</h1>
+  <p class="intro">Start with the guided demo. It takes about two minutes, needs no account, and uses simulated sellers. The live pilot below it runs on a real database for invited reviewers with test accounts. Nothing here moves real money.</p>
 
-  <section class="stats" aria-label="Prototype totals">
+  <section class="guide" aria-labelledby="demoHeading">
+    <h2 id="demoHeading">Guided demo, about two minutes</h2>
+    <p class="guide-lead">One request in. Seller agents bid. Negotiation stays inside the mandate cap. You review the best deal and approve. The demo request is prefilled: 500 mailer boxes, $650 cap, current supplier $720.</p>
+    <div class="guide-steps">
+      <div class="guide-step">
+        <span class="gnum">Step 1 of 3</span>
+        <h3>Post the request</h3>
+        <p>Sends the prefilled request and mandate to four simulated seller agents. Opening bids straddle the cap on purpose.</p>
+        <button type="button" class="btn primary" id="guidePostBtn">Post demo request</button>
+      </div>
+      <div class="guide-step">
+        <span class="gnum">Step 2 of 3</span>
+        <h3>Run one negotiation round</h3>
+        <p>The buyer agent counters toward 8% under cap. Sellers concede on price, shipping, and delivery, never past their floors.</p>
+        <button type="button" class="btn" id="guideNegotiateBtn" disabled>Run negotiation round</button>
+      </div>
+      <div class="guide-step">
+        <span class="gnum">Step 3 of 3</span>
+        <h3>Review the best deal</h3>
+        <p>Opens the best in-mandate bid with mandate checks and a best-deal email preview. Approval still needs your checkbox.</p>
+        <button type="button" class="btn" id="guideApproveBtn" disabled>Review best in-mandate bid</button>
+      </div>
+    </div>
+    <p class="guide-status" id="guideStatus" role="status">Ready. Step 1 posts the demo request.</p>
+  </section>
+
+  <div class="trust-strip" aria-label="Trust controls in this prototype">
+    <div><strong>Cap enforced in code</strong><span>Out of mandate bids cannot be approved.</span></div>
+    <div><strong>Human approves</strong><span>Agents negotiate. Only a named human confirms.</span></div>
+    <div><strong>Audit log</strong><span>Every agent message is recorded on the request.</span></div>
+    <div><strong>No payment, no custody</strong><span>Approval creates a pilot record only.</span></div>
+  </div>
+
+  <p class="hint" style="margin-bottom:8px;">Simulated demo totals, saved in this browser only.</p>
+  <section class="stats" aria-label="Simulated demo totals in this browser">
     <div class="stat"><div class="num" id="statRfqs">0</div><div class="lbl">RFQs saved</div></div>
     <div class="stat"><div class="num" id="statDeals">0</div><div class="lbl">Deals approved</div></div>
     <div class="stat"><div class="num" id="statValue">$0</div><div class="lbl">Approved value</div></div>
@@ -206,10 +356,17 @@
 
   <section class="card live-card" aria-labelledby="liveHeading">
     <div class="card-head">
-      <h2 id="liveHeading">Live pilot sign-in</h2>
-      <span class="badge in">Supabase live</span>
+      <h2 id="liveHeading">Live pilot, invite only</h2>
+      <span class="badge in">Real database</span>
     </div>
-    <p class="sub">Buyer test and seller test accounts only. Sign in as buyer to see your mandate, RFQs, and bids, then counter, request approval, or approve. Sign out and sign in as seller to see open RFQs and submit or revise your bid. No payment, no custody.</p>
+    <p class="sub">For invited reviewers. This is the same flow on a real database: mandate, RFQs, bids, counters, cap checks, and human approval, with row level security deciding what each account can see.</p>
+    <div class="invite-note">
+      <strong>No invite yet?</strong> Run the guided demo above, it needs no account. Invited reviewers use a test account: buyer <code>buyer@bidco.test</code> or seller <code>seller@bidco.test</code>. The password is provided separately by Brandon and is never shown on this page. There is no public signup during validation.
+      <div class="btn-row" style="margin-top:12px;">
+        <button type="button" class="btn small" id="fillBuyerBtn">Use buyer demo email</button>
+        <button type="button" class="btn small" id="fillSellerBtn">Use seller demo email</button>
+      </div>
+    </div>
     <div class="live-grid">
       <div class="live-box">
         <h3>Account</h3>
@@ -221,7 +378,7 @@
           <div class="field">
             <label for="livePassword">Password</label>
             <input type="password" id="livePassword" autocomplete="current-password" />
-            <p class="hint">Sent only to Supabase Auth over HTTPS. Never stored by this page.</p>
+            <p class="hint">Sent only to the auth service over HTTPS. Never stored by this page. Session lasts for this tab only.</p>
           </div>
           <div class="btn-row">
             <button type="submit" class="btn primary" id="liveSignInBtn">Sign in</button>
@@ -229,7 +386,7 @@
             <button type="button" class="btn" id="liveRefreshBtn" style="display:none;">Refresh live data</button>
           </div>
         </form>
-        <p class="live-status" id="liveStatus" role="status">Not signed in. Live data is hidden until sign-in, row level security decides what each account can see.</p>
+        <p class="live-status" id="liveStatus" role="status">Not signed in. Live data stays hidden until sign-in. Invited reviewers: pick a demo email above, then enter the password Brandon gave you.</p>
         <div id="liveIdentity"></div>
       </div>
       <div class="live-box">
@@ -312,8 +469,12 @@
   <div class="grid">
     <!-- RFQ FORM -->
     <section class="card" aria-labelledby="rfqHeading">
-      <h2 id="rfqHeading">Buyer RFQ</h2>
-      <p class="sub">Post a buying need and the mandate your agent may negotiate inside. Demo values are prefilled so you can run the full flow in one click.</p>
+      <h2 id="rfqHeading">Buyer request and mandate</h2>
+      <p class="sub">Post a buying need and the mandate your agent may negotiate inside. Pick a preset, change anything, then post.</p>
+      <div class="preset-row" role="group" aria-label="Demo presets">
+        <button type="button" class="btn small" id="presetPackagingBtn" aria-pressed="true">Packaging demo</button>
+        <button type="button" class="btn small" id="presetAiBtn" aria-pressed="false">AI services example</button>
+      </div>
       <form id="rfqForm" novalidate>
         <fieldset>
           <legend>Buyer</legend>
@@ -343,6 +504,7 @@
                 <option>Software renewal</option>
                 <option>Freight</option>
                 <option>Facilities</option>
+                <option>AI services</option>
                 <option>Other</option>
               </select>
             </div>
@@ -448,7 +610,7 @@
         </div>
         <p class="sub" id="bidsSub">Post an RFQ to receive bids from simulated seller agents. Bids are sorted by total cost. The best value in mandate bid is highlighted.</p>
         <div id="bidsArea">
-          <p class="empty-note">No bids yet. The demo RFQ on the left is ready to post.</p>
+          <p class="empty-note">No bids yet. Use Step 1 in the guided demo, or post the prefilled request in the form.</p>
         </div>
         <div class="btn-row" id="negotiateRow" style="display:none;">
           <button type="button" class="btn primary" id="negotiateBtn">Run negotiation round</button>
@@ -473,7 +635,7 @@
       <section class="card" aria-labelledby="logHeading">
         <h2 id="logHeading">Negotiation log</h2>
         <p class="sub">Every agent message on the current RFQ, newest first.</p>
-        <div id="logArea"><p class="empty-note">No activity yet.</p></div>
+        <div id="logArea"><p class="empty-note">No activity yet. Agent messages appear here after you post a request.</p></div>
       </section>
     </div>
   </div>
@@ -482,7 +644,7 @@
     <section class="card" aria-labelledby="dealsHeading">
       <h2 id="dealsHeading">Deal records</h2>
       <p class="sub">Approved deals are saved in this browser and restored on reload. Status on every deal: Approved - pilot, no payment taken.</p>
-      <div id="dealsArea"><p class="empty-note">No deals approved yet.</p></div>
+      <div id="dealsArea"><p class="empty-note">No deals approved yet. Approve a bid in Step 3 and the record lands here.</p></div>
     </section>
 
     <section class="card" aria-labelledby="savedHeading">
@@ -636,11 +798,11 @@
       .then(function(res){
         if (!res.ok) throw new Error("health " + res.status);
         badge.classList.add("ok");
-        label.textContent = "Supabase backend connected. Live pilot sign-in below.";
+        label.textContent = "Live database connected. Invite sign-in below.";
       })
       .catch(function(){
         badge.classList.add("bad");
-        label.textContent = "Supabase backend unreachable. Demo still works local.";
+        label.textContent = "Live database unreachable. Guided demo still works.";
       });
   }
 
@@ -773,7 +935,7 @@
     var area = $("bidsArea");
     var negRow = $("negotiateRow");
     if (!rfq || !rfq.bids || !rfq.bids.length){
-      area.innerHTML = '<p class="empty-note">No bids yet. The demo RFQ on the left is ready to post.</p>';
+      area.innerHTML = '<p class="empty-note">No bids yet. Use Step 1 in the guided demo, or post the prefilled request in the form.</p>';
       negRow.style.display = "none";
       $("rfqStatus").innerHTML = "";
       $("bidsSub").textContent = "Post an RFQ to receive bids from simulated seller agents. Bids are sorted by total cost. The best value in mandate bid is highlighted.";
@@ -843,7 +1005,7 @@
     var rfq = currentRfq();
     var area = $("logArea");
     if (!rfq || !rfq.log || !rfq.log.length){
-      area.innerHTML = '<p class="empty-note">No activity yet.</p>';
+      area.innerHTML = '<p class="empty-note">No activity yet. Agent messages appear here after you post a request.</p>';
       return;
     }
     var html = '<ul class="log-list">';
@@ -858,7 +1020,7 @@
   function renderDeals(){
     var area = $("dealsArea");
     if (!state.deals.length){
-      area.innerHTML = '<p class="empty-note">No deals approved yet.</p>';
+      area.innerHTML = '<p class="empty-note">No deals approved yet. Approve a bid in Step 3 and the record lands here.</p>';
       return;
     }
     var sorted = state.deals.slice().sort(function(a,b){ return b.approvedAt - a.approvedAt; });
@@ -916,8 +1078,23 @@
     }
   }
 
+  function updateGuide(){
+    var rfq = currentRfq();
+    var hasBids = !!(rfq && rfq.bids && rfq.bids.length);
+    var approved = !!(rfq && rfq.status === "Approved");
+    var best = hasBids && !approved ? bestValueBid(rfq) : null;
+    $("guideNegotiateBtn").disabled = !hasBids || approved || (rfq.round || 0) >= MAX_ROUNDS;
+    $("guideApproveBtn").disabled = !best;
+    var msg;
+    if (approved) msg = "Done. Deal approved and recorded below. No payment was taken. Post again or clear saved data to rerun.";
+    else if (!hasBids) msg = "Ready. Step 1 posts the demo request.";
+    else if ((rfq.round || 0) === 0) msg = "Bids in. Step 2 runs one negotiation round, or go straight to Step 3.";
+    else if ((rfq.round || 0) < MAX_ROUNDS) msg = "Round " + rfq.round + " of " + MAX_ROUNDS + " done. Run another round or review the best deal in Step 3.";
+    else msg = "Negotiation complete. Step 3 reviews the best in-mandate bid.";
+    $("guideStatus").textContent = msg;
+  }
   function renderAll(){
-    renderStats(); renderBids(); renderDeals(); renderSaved();
+    renderStats(); renderBids(); renderDeals(); renderSaved(); updateGuide();
   }
 
   /* ---------- Negotiation ---------- */
@@ -1000,6 +1177,15 @@
       html += '<tr><td>' + esc(c.label) + '</td><td>' + esc(c.detail) + '</td><td class="' + (c.pass ? "pass" : "fail") + '">' + (c.pass ? "Pass" : "Fail") + '</td></tr>';
     });
     html += '</tbody></table>';
+    var alternatives = rfq.bids.filter(function(b){ return b.id !== bid.id && inMandate(b, rfq); }).length;
+    html += '<div class="email-preview" aria-label="Best deal email preview">' +
+      '<div class="ep-head"><span>Best-deal email preview. Not sent by this prototype.</span>' +
+      '<span>To: <strong>' + esc(rfq.email) + '</strong></span>' +
+      '<span>Subject: <strong>Best deal ready: ' + esc(rfq.item) + ' at ' + money(t.total) + '</strong></span></div>' +
+      '<p>One query in, one best deal out. ' + esc(bid.seller) + ' (simulated) bid <span class="ep-total">' + money(t.total) + '</span>, ' +
+      money(savingsCap) + ' under your ' + money(rfq.budgetCap) + ' cap and ' + money(savingsCurrent) + ' under your current supplier. ' +
+      alternatives + ' other in-mandate bid(s) were compared. Delivery in ' + bid.days + ' days, terms ' + esc(bid.terms) + '.</p>' +
+      '<p style="margin-top:8px;color:var(--muted);">In the pilot this arrives as one email with a one click approve link. Here, tick the approver box below to record the same decision.</p></div>';
     $("approvalBody").innerHTML = html;
     $("confirmCheck").checked = false;
     $("confirmBtn").disabled = true;
@@ -1230,7 +1416,7 @@
     ev.preventDefault();
     var email = $("liveEmail").value.trim();
     var password = $("livePassword").value;
-    if (!email || !password){ liveStatus("Enter email and password.", "err"); return; }
+    if (!email || !password){ liveStatus("Enter the demo email and the password Brandon gave you. No invite yet? Run the guided demo above.", "err"); $(!email ? "liveEmail" : "livePassword").focus(); return; }
     liveStatus("Signing in...");
     fetch(BIDCO_BACKEND.url + "/auth/v1/token?grant_type=password", {
       method:"POST",
@@ -1398,7 +1584,16 @@
       ? liveFetch("/rest/v1/bids?id=eq." + existing.id, { method:"PATCH", body:row, prefer:"return=representation" })
       : liveFetch("/rest/v1/bids", { method:"POST", body:row, prefer:"return=representation" });
     req.then(function(){ liveStatus("Bid saved, total " + centsToMoney(total) + ".", "ok"); return loadLiveData(); })
-       .catch(function(e){ liveStatus("Bid rejected: " + e.message, "err"); });
+       .catch(function(e){
+         // Server-side price floor gate (database trigger, schema-v3.sql):
+         // this direct bid path is gated the same as the agent path.
+         var msg = /below_seller_floor/.test(e.message)
+           ? "Bid rejected: below your private price floor. Raise the unit price to at least your floor."
+           : /over_seller_max_quantity/.test(e.message)
+           ? "Bid rejected: quantity is over your private max quantity."
+           : "Bid rejected: " + e.message;
+         liveStatus(msg, "err");
+       });
   }
   function renderLive(){
     var signedIn = !!(live.session && live.user);
@@ -1533,6 +1728,55 @@
       $("clearModal").classList.remove("open");
       renderAll();
       $("dataNote").textContent = "All saved prototype data cleared.";
+    });
+    $("guidePostBtn").addEventListener("click", function(){
+      if (typeof $("rfqForm").requestSubmit === "function") $("rfqForm").requestSubmit();
+      else onSubmit({ preventDefault:function(){} });
+    });
+    $("guideNegotiateBtn").addEventListener("click", negotiate);
+    $("guideApproveBtn").addEventListener("click", function(){
+      var rfq = currentRfq();
+      var best = rfq ? bestValueBid(rfq) : null;
+      if (best) openApproval(best.id);
+    });
+    $("presetPackagingBtn").addEventListener("click", function(){
+      setDemoValues();
+      $("presetPackagingBtn").setAttribute("aria-pressed","true");
+      $("presetAiBtn").setAttribute("aria-pressed","false");
+      $("dataNote").textContent = "Packaging demo preset loaded.";
+    });
+    $("presetAiBtn").addEventListener("click", function(){
+      setDemoValues();
+      $("fCompany").value = "Sample Buyer Co (demo)";
+      $("fCategory").value = "AI services";
+      $("fQty").value = 3;
+      $("fItem").value = "AI receptionist setup and monthly service, 3 locations";
+      $("fCap").value = 900;
+      $("fCurrent").value = 1200;
+      $("fPerOrder").value = 900;
+      $("fMonthly").value = 2700;
+      $("fThreshold").value = 600;
+      $("presetPackagingBtn").setAttribute("aria-pressed","false");
+      $("presetAiBtn").setAttribute("aria-pressed","true");
+      $("dataNote").textContent = "AI services example loaded. Simulated sellers, sample figures only.";
+      document.getElementById("rfqHeading").scrollIntoView({behavior:"smooth", block:"start"});
+    });
+    $("fillBuyerBtn").addEventListener("click", function(){
+      $("liveEmail").value = "buyer@bidco.test";
+      $("livePassword").focus();
+      liveStatus("Buyer demo email filled. Enter the password Brandon gave you, then sign in.");
+    });
+    $("fillSellerBtn").addEventListener("click", function(){
+      $("liveEmail").value = "seller@bidco.test";
+      $("livePassword").focus();
+      liveStatus("Seller demo email filled. Enter the password Brandon gave you, then sign in.");
+    });
+    $("clearBtn").addEventListener("click", function(){ setTimeout(function(){ $("clearCancelBtn").focus(); }, 0); });
+    document.addEventListener("keydown", function(ev){
+      if (ev.key === "Escape" && $("clearModal").classList.contains("open")){
+        $("clearModal").classList.remove("open");
+        $("clearBtn").focus();
+      }
     });
     renderAll();
     checkBackend();
