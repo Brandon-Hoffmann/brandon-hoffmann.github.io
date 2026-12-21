@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Your BidCo quotes</title><style>
+:root{--paper:#faf8f3;--ink:#1c2420;--muted:#5a6660;--line:#ddd8cc;--green:#1e5c3f}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 20px 64px}
+h1{font-family:Georgia,serif;font-size:34px;line-height:1.15;margin:0 0 8px}
+.lede{color:var(--muted);margin:0 0 24px;max-width:36em}
+.status{margin:16px 0;padding:12px 16px;border:1px solid var(--line);background:#fff}
+.card{border:1px solid var(--line);background:#fff;padding:20px;margin:16px 0}
+.card.best{border-color:var(--green);border-width:2px}
+.seller{font-weight:700}.tag{color:var(--green);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.total{font-family:Georgia,serif;font-size:32px;margin:6px 0;font-variant-numeric:tabular-nums}
+.meta{color:var(--muted);font-size:14px;white-space:pre-wrap}
+.save{font-weight:700;color:var(--green)}
+button{min-height:44px;padding:10px 20px;border:0;background:var(--green);color:#fff;font:inherit;font-weight:600;cursor:pointer;margin-top:16px}
+button.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+label{display:block;font-size:13px;font-weight:600;margin:24px 0 4px}
+textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);background:#fff;font:inherit;color:inherit}
+</style></head><body><main>
+<h1>Your quotes</h1>
+<p class="lede" id="lede">Loading your quotes.</p>
+<div class="status" id="status" aria-live="polite">One moment.</div>
+<div id="cards"></div>
+<div id="decline" hidden>
+<label for="note">None of these work? Tell BidCo why, optional.</label>
+<textarea id="note" rows="2" maxlength="1000"></textarea>
+<button class="secondary" id="declineBtn">Decline all three</button>
+</div>
+<p class="meta">Questions: reply to the BidCo email, or call Brandon Hoffmann, 202-417-7831. Seller names are shared after you approve, so quotes stay fair.</p>
+<script>
+const $=id=>document.getElementById(id);
+const money=c=>c==null?'':'$'+(c/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const token=new URLSearchParams(location.search).get('t')||'';
+async function call(body){
+ const r=await fetch('https://tumfspclwmftbtevqxjd.supabase.co/functions/v1/manual-quotes',{
+  method:'POST',headers:{'Content-Type':'application/json',
+  apikey:'sb_publishable_jkjohVV85czLkn30fwhFmQ_YkH6SIgF',
+  Authorization:'Bearer sb_publishable_jkjohVV85czLkn30fwhFmQ_YkH6SIgF'},
+  body:JSON.stringify({token,...body})});
+ return {ok:r.ok,data:await r.json().catch(()=>({}))};
+}
+function render(d){
+ const r=d.request;
+ $('lede').textContent=`${r.title}, ${r.quantity} ${r.unit}. Total cost means price + shipping + tax for that quantity.`+
+  (r.last_invoice_total_cents!=null?` Your last total cost was ${money(r.last_invoice_total_cents)}.`:'');
+ $('status').textContent=d.decision==='approved'?'Approved. BidCo will set up the order details with you. The seller name is shown on your chosen quote.'
+  :d.decision==='declined'?'Declined. Nothing was ordered. Reply to the BidCo email if you want another round.'
+  :d.quotes.length?`Pick one to approve, or decline all three. This link works until ${new Date(d.expires_at).toLocaleDateString()}.`
+  :'No quotes yet. BidCo replies by email when quotes are ready.';
+ $('cards').innerHTML=d.quotes.map((q,i)=>{
+  const lines=[];
+  if(q.lead_time_days!=null)lines.push('Lead time: '+q.lead_time_days+' days');
+  if(q.delivery_date)lines.push('Delivery date: '+q.delivery_date);
+  if(q.shipping_cents)lines.push('Shipping included in total: '+money(q.shipping_cents));
+  if(q.substitute_offered)lines.push('Substitute offered, not the exact item');
+  if(q.terms)lines.push('Terms: '+q.terms);
+  if(q.quote_expires_at)lines.push('Quote good until '+new Date(q.quote_expires_at).toLocaleDateString());
+  return `<section class="card${i===0?' best':''}">
+   ${i===0?'<div class="tag">Lowest total</div>':''}
+   <div class="seller">${esc(q.seller)}${q.chosen?' — your pick':''}</div>
+   <div class="total">${money(q.total_cents)}</div>
+   ${q.savings_cents!=null?(q.savings_cents>0?`<div class="save">${money(q.savings_cents)} under your last total cost</div>`:`<div class="meta">${money(-q.savings_cents)} over your last total cost</div>`):''}
+   <p class="meta">${esc(lines.join('\n'))}</p>
+   ${d.decision==='pending'?`<button data-approve="${q.id}">Approve this quote</button>`:''}
+  </section>`}).join('');
+ $('decline').hidden=d.decision!=='pending'||!d.quotes.length;
+ document.querySelectorAll('[data-approve]').forEach(btn=>btn.onclick=async()=>{
+  if(!confirm('Approve this quote? BidCo will set up the order details with you.'))return;
+  $('status').textContent='Saving your pick.';
+  const {ok,data}=await call({action:'approve',quote_id:btn.dataset.approve});
+  if(ok)render(data);else $('status').textContent='That did not save. Refresh and try again, or reply to the BidCo email.';
+ });
+}
+$('declineBtn').onclick=async()=>{
+ if(!confirm('Decline all three quotes? Nothing will be ordered.'))return;
+ $('status').textContent='Saving.';
+ const {ok,data}=await call({action:'decline',note:$('note').value});
+ if(ok)render(data);else $('status').textContent='That did not save. Refresh and try again, or reply to the BidCo email.';
+};
+(async()=>{
+ if(!token){$('status').textContent='This link is missing its code. Use the full link from your BidCo email.';$('lede').textContent='';return}
+ const {ok,data}=await call({});
+ if(ok)render(data);
+ else{$('lede').textContent='';$('status').textContent=data.error==='link_expired'
+  ?'This link has expired. Reply to the BidCo email for a fresh link.'
+  :'This link does not work. Check the full link from your BidCo email, or reply and ask for a fresh one.'}
+})();
+</script></main></body></html>

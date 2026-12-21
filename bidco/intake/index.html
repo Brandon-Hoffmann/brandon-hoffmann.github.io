@@ -53,7 +53,7 @@ legend{font-family:Georgia,serif;font-size:19px;padding-right:12px}
 <label for="file">Photo or spec sheet <span class="hint">(optional, PDF or photo, 5 MB max)</span></label><input id="file" type="file" accept=".pdf,image/png,image/jpeg,image/webp">
 </fieldset>
 <fieldset><legend>Price and delivery</legend>
-<div class="row"><div><label for="landed">Last invoice total, dollars</label><input id="landed" type="number" min="0" step="0.01" placeholder="720.00"><p class="hint">Price + shipping + tax for that quantity.</p></div>
+<div class="row"><div><label for="landed">Last total cost, dollars</label><input id="landed" type="number" min="0" step="0.01" placeholder="720.00"><p class="hint">Price + shipping + tax for that quantity.</p></div>
 <div><label for="deadline">Need it by</label><input id="deadline" type="date"></div></div>
 <label for="supplier">Current supplier <span class="hint">(optional, stays private)</span></label><input id="supplier" maxlength="300">
 <div class="row"><div><label for="loc">Delivery town and state</label><input id="loc" maxlength="300" placeholder="College Park, MD"></div>
@@ -72,7 +72,7 @@ legend{font-family:Georgia,serif;font-size:19px;padding-right:12px}
 <p id="success-summary"></p>
 <ol class="steps">
 <li><div><strong>BidCo checks sellers by hand.</strong><span>Your specs, quantity, and delivery town go to sellers who can match them.</span></div></li>
-<li><div><strong>Quotes come back.</strong><span>Each quote is checked against the invoice total you shared, delivery included.</span></div></li>
+<li><div><strong>Quotes come back.</strong><span>Each quote is checked against the total cost you shared, delivery included.</span></div></li>
 <li><div><strong>You get one email.</strong><span>The best quote found, or a plain note if none beats your total. Reply to that email to approve or pass.</span></div></li>
 </ol>
 <p id="success-timing"></p>

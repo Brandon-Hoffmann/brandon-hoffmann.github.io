@@ -19,7 +19,9 @@ th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-a
 main{max-width:980px}
 details{border-bottom:1px solid var(--line);padding:10px 0}
 summary{cursor:pointer;font-weight:600}
-.detail{font-size:14px;color:var(--muted);margin:8px 0 0;white-space:pre-wrap}</style></head><body><main>
+.detail{font-size:14px;color:var(--muted);margin:8px 0 0;white-space:pre-wrap}
+.packet{border:1px solid var(--line);background:#fff;padding:16px;margin:12px 0;white-space:pre-wrap;font-size:14px}
+.packet textarea{width:100%;min-height:120px;margin-top:8px}</style></head><body><main>
 <h1>Manual RFQ admin</h1><p class="lede">Open requests, quotes, best-deal queue. Admin sign-in required. New here? Create an account below. Data stays hidden until admin access is granted.</p>
 <div class="status" id="status" aria-live="polite">Sign in, or create an account.</div>
 <form id="login"><div class="row"><div><label for="email">Email</label><input id="email" type="email" required autocomplete="email"></div>
@@ -59,9 +61,12 @@ async function load(){
    +line('Delivery',[x.delivery_location,x.delivery_zip].filter(Boolean).join(' '))
    +line('Access',x.delivery_access&&x.delivery_access.replace(/_/g,' + '))
    +line('File',x.attachment_name);
-  return `<details><summary>${esc(x.title)} — ${esc(x.buyer_name)}, ${x.quantity} ${esc(x.unit)}, invoice total ${money(x.current_landed_total_cents)}, ${esc(x.status)}</summary>
+  return `<details><summary>${esc(x.title)} — ${esc(x.buyer_name)}, ${x.quantity} ${esc(x.unit)}, total cost ${money(x.current_landed_total_cents)}, ${esc(x.status)}</summary>
   <p class="detail">${esc(x.buyer_email)}\n${esc(d)}</p>
-  ${x.attachment_path?`<button class="secondary" data-file="${esc(x.attachment_path)}">Open file</button>`:''}</details>`}).join('')||'<p>No requests.</p>';
+  ${x.attachment_path?`<button class="secondary" data-file="${esc(x.attachment_path)}">Open file</button>`:''}
+  <button class="secondary" data-research="${x.id}">Research packet</button>
+  <button class="secondary" data-link="${x.id}">Make quote link</button>
+  <div id="panel-${x.id}"></div></details>`}).join('')||'<p>No requests.</p>';
  document.querySelectorAll('[data-file]').forEach(btn=>btn.onclick=async()=>{
   const {data,error}=await sb.storage.from('manual-attachments').createSignedUrl(btn.dataset.file,600);
   if(error){$('status').textContent='File link failed: '+error.message;return}
@@ -70,11 +75,77 @@ async function load(){
  $('quotes').innerHTML='<table><tr><th>Seller</th><th>Total</th><th>Lead</th><th></th></tr>'+
   quotes.map(x=>`<tr><td>${esc(x.seller_name)}</td><td>${money(x.total_cents)}</td><td>${x.lead_time_days??''}</td><td><button class="secondary" data-choose="${x.id}">Choose best deal</button></td></tr>`).join('')+'</table>';
  $('queue').innerHTML=(b.data||[]).map(x=>`<div class="status"><b>${esc(x.subject)}</b> to ${esc(x.to_email)}<br>${esc(x.approval_status)} / ${esc(x.send_status)}<pre>${esc(x.body_text)}</pre></div>`).join('')||'<p>Queue empty.</p>';
+ document.querySelectorAll('[data-research]').forEach(btn=>btn.onclick=()=>research(btn.dataset.research));
+ document.querySelectorAll('[data-link]').forEach(btn=>btn.onclick=()=>quoteLink(btn.dataset.link));
  document.querySelectorAll('[data-choose]').forEach(btn=>btn.onclick=()=>choose(btn.dataset.choose));
 }
+
+function packetText(r){
+ const item=r.title, spec=(r.specs&&r.specs.detail)||'', zip=r.delivery_zip||'';
+ const near=[r.delivery_location,zip].filter(Boolean).join(' ');
+ const last=r.current_landed_total_cents!=null?money(r.current_landed_total_cents):'not given';
+ const searches=[`"${item}" wholesale supplier ${near}`,`"${item}" bulk quote ${r.quantity} ${r.unit}`,
+  `${item} distributor Maryland quote`,`${item} supplier email contact`];
+ return `RESEARCH PACKET: ${item}
+Buyer: ${r.buyer_name} (${r.buyer_email})
+How many: ${r.quantity} ${r.unit}
+Specs: ${spec||'not given, ask buyer before quoting'}
+Brand/model/SKU: ${r.brand_model_sku||'not given'}
+Last total cost: ${last} (price + shipping + tax for that quantity)
+Need by: ${r.deadline||'not given'}  Deliver to: ${near||'not given'}
+Substitutes: ${r.substitutes_allowed==null?'not stated':r.substitutes_allowed?'allowed':'exact item only'}
+
+DO THIS, ONE STEP AT A TIME:
+1. Copy a search line below into Google. Open sellers who sell this exact thing.
+${searches.map(x=>'   - '+x).join('\n')}
+2. Pick 5 sellers. Local first, then ones who ship here. Skip ads that hide who they are.
+3. On each seller's OWN website, find their email. If the email is only on a directory site, skip that seller. Never guess an email.
+4. Send each seller the email below. Change only the name. Send one at a time, a few minutes apart.
+5. When a seller replies, log it in Add quote above: seller, total cost, shipping, lead days, terms. If shipping or tax is missing, ask: "What is the full total cost delivered?"
+6. Compare total costs only. Cheapest full total wins, not cheapest item price.
+7. Pick the top 3 lowest. Click Make quote link on this request, copy the email draft, send it to the buyer. Nothing sends by itself.
+8. If nobody beats ${last}, tell the buyer plainly. No quote is a fine answer.
+
+QUOTE EMAIL TO SELLERS:
+Subject: Quote request: ${item}, ${r.quantity} ${r.unit}
+
+Hi [Name] team,
+
+A buyer asked BidCo to get quotes for ${item}, ${r.quantity} ${r.unit}${spec?'. Specs: '+spec:''}${near?'. Delivery to '+near:''}${r.deadline?'. Needed by '+r.deadline:''}.
+
+Can you send your full total cost, price + shipping + tax, plus lead time and terms? If you cannot match the specs, say what you can offer instead.
+
+Brandon Hoffmann
+BidCo
+202-417-7831
+7605 Villanova Road, Berwyn Heights, MD 20740
+This is a solicitation. Reply STOP and I will not contact you again.
+
+FREE RESEARCH: paste this whole packet into chat and ask Muse to find the 5 sellers and draft the emails. No paid tool needed.`;
+}
+function research(id){const r=reqs.find(x=>x.id===id),panel=$('panel-'+id);
+ panel.innerHTML=`<div class="packet"><b>Research packet, plain steps.</b> Copy it, work top to bottom, or paste it in chat for free research.<textarea readonly id="pkt-${id}"></textarea><button class="secondary" id="copy-${id}">Copy packet</button></div>`;
+ $('pkt-'+id).value=packetText(r);
+ $('copy-'+id).onclick=async()=>{await navigator.clipboard.writeText($('pkt-'+id).value);$('status').textContent='Packet copied.';};}
+async function quoteLink(id){const r=reqs.find(x=>x.id===id),panel=$('panel-'+id);
+ const mine=quotes.filter(q=>q.request_id===id&&['received','shortlisted','chosen'].includes(q.status));
+ if(!mine.length){panel.innerHTML='<div class="packet">Log at least one quote first, then make the link.</div>';return}
+ const bytes=crypto.getRandomValues(new Uint8Array(32));
+ const token=btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+ const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token));
+ const hash=[...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join('');
+ const {error}=await sb.from('manual_quote_links').insert({request_id:id,token_hash:hash});
+ if(error){panel.innerHTML='<div class="packet">Link failed: '+esc(error.message)+'</div>';return}
+ const url='https://brandonhoffmann.com/bidco/quotes/?t='+token;
+ const top=mine.slice().sort((a,b)=>a.total_cents-b.total_cents).slice(0,3);
+ const draft=`Subject: Your quotes: ${r.title}\n\nHi ${r.buyer_name},\n\nBidCo found ${top.length} quote(s) for ${r.title} (${r.quantity} ${r.unit}). Lowest total cost: ${money(top[0].total_cents)}${r.current_landed_total_cents!=null?', against your last total cost of '+money(r.current_landed_total_cents):''}.\n\nSee all quotes and pick one here:\n${url}\n\nSeller names show after you approve. Reply to this email with questions, or reply no and nothing happens.\n\nBrandon Hoffmann\nBidCo\n202-417-7831`;
+ panel.innerHTML=`<div class="packet"><b>Quote link made.</b> It works 14 days. Copy the email draft and send it yourself, nothing sent yet.<textarea readonly id="lnk-${id}"></textarea><button class="secondary" id="copylink-${id}">Copy email draft</button></div>`;
+ $('lnk-'+id).value=draft;
+ $('copylink-'+id).onclick=async()=>{await navigator.clipboard.writeText(draft);$('status').textContent='Email draft copied.';};}
+
 async function choose(qid){const q=quotes.find(x=>x.id===qid),r=reqs.find(x=>x.id===q.request_id);
  const save=r.current_landed_total_cents!=null?r.current_landed_total_cents-q.total_cents:null;
- const body=`Hi ${r.buyer_name},\n\nBest quote found for ${r.title} (${r.quantity} ${r.unit}): ${money(q.total_cents)} invoice total from ${q.seller_name}${q.lead_time_days!=null?', lead time '+q.lead_time_days+' days':''}.${save!=null?' That is '+money(save)+' under your last invoice total of '+money(r.current_landed_total_cents)+'.':''}\n\nReply approve and BidCo will set up the order details with you. Reply no and nothing happens.\n\nBrandon Hoffmann, BidCo, 202-417-7831`;
+ const body=`Hi ${r.buyer_name},\n\nBest quote found for ${r.title} (${r.quantity} ${r.unit}): ${money(q.total_cents)} total cost from ${q.seller_name}${q.lead_time_days!=null?', lead time '+q.lead_time_days+' days':''}.${save!=null?' That is '+money(save)+' under your last total cost of '+money(r.current_landed_total_cents)+'.':''}\n\nReply approve and BidCo will set up the order details with you. Reply no and nothing happens.\n\nBrandon Hoffmann, BidCo, 202-417-7831`;
  const {error}=await sb.from('manual_best_deal_queue').insert({request_id:r.id,quote_id:q.id,to_email:r.buyer_email,subject:'Best quote: '+r.title,body_text:body,savings_cents:save});
  $('status').textContent=error?'Queue failed: '+error.message:'Best deal queued. Email draft below, nothing sent.';
  if(!error){await sb.from('manual_quotes').update({status:'chosen'}).eq('id',q.id);
