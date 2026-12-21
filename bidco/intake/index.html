@@ -17,6 +17,11 @@ button.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
 table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
 .hp{position:absolute;left:-9999px}
+fieldset{border:0;border-top:1px solid var(--line);margin:28px 0 0;padding:4px 0 0}
+legend{font-family:Georgia,serif;font-size:19px;padding-right:12px}
+.hint{color:var(--muted);font-size:13px;margin:2px 0 0}
+.check{display:flex;gap:10px;align-items:center;font-weight:400;font-size:15px;margin-top:12px}
+.check input{width:20px;min-height:20px}
 [hidden]{display:none!important}
 .success{border:1px solid var(--line);background:#fff;padding:28px;margin-top:8px}
 .success h2{font-family:Georgia,serif;font-size:28px;line-height:1.2;margin:0 0 8px}
@@ -28,18 +33,37 @@ th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-a
 .steps span{color:var(--muted)}
 </style></head><body><main>
 <h1>One item. One quote test.</h1>
-<p class="lede">Share an item you reorder, its specs, quantity, and what you paid with delivery. BidCo looks for a lower quote by hand. The first test is free either way. Supplier name not needed.</p>
+<p class="lede">Share an item you reorder, its specs, quantity, and what you paid with delivery. BidCo looks for a lower quote by hand. The first test is free either way. Only the starred basics are required. The rest saves a second email.</p>
 <div class="status" id="status" aria-live="polite">Takes about two minutes. No account needed.</div>
 <form id="f">
+<fieldset><legend>You</legend>
 <label for="name">Your name or business</label><input id="name" required maxlength="200" autocomplete="organization">
 <label for="email">Contact email</label><input id="email" type="email" required maxlength="320" autocomplete="email">
-<label for="title">Item you reorder</label><input id="title" required maxlength="300" placeholder="Mailer boxes, 12 x 9 x 4">
-<label for="specs">Specs</label><textarea id="specs" rows="3" maxlength="4000" placeholder="Size, material, print, anything a seller must match"></textarea>
+</fieldset>
+<fieldset><legend>The item</legend>
+<label for="title">Item you reorder</label><input id="title" required maxlength="300" placeholder="Mailer boxes">
+<label for="sku">Brand, model, or SKU <span class="hint">(optional)</span></label><input id="sku" maxlength="300">
+<label for="specs">Exact specs a seller must match</label><textarea id="specs" rows="3" maxlength="4000" placeholder="Size, material, grade, weight, color, anything that must match"></textarea>
 <div class="row"><div><label for="qty">Quantity</label><input id="qty" type="number" min="1" step="any" required></div>
 <div><label for="unit">Unit</label><input id="unit" value="each" maxlength="40"></div></div>
+<label for="freq">How often do you reorder? <span class="hint">(optional)</span></label><input id="freq" maxlength="120" placeholder="Monthly, every 6 weeks, twice a year">
+<label class="check"><input type="checkbox" id="subs"> Substitutes are OK if specs match</label>
+<label for="certs">Certifications or compliance needed <span class="hint">(optional)</span></label><input id="certs" maxlength="1000" placeholder="Food safe, FSC, FDA, UL, none">
+<label for="print">Print or custom work <span class="hint">(optional)</span></label><input id="print" maxlength="1000" placeholder="Logo print, custom size, none">
+<label for="file">Photo or spec sheet <span class="hint">(optional, PDF or photo, 5 MB max)</span></label><input id="file" type="file" accept=".pdf,image/png,image/jpeg,image/webp">
+</fieldset>
+<fieldset><legend>Price and delivery</legend>
 <div class="row"><div><label for="landed">Last landed total, dollars</label><input id="landed" type="number" min="0" step="0.01" placeholder="720.00"></div>
 <div><label for="deadline">Need it by</label><input id="deadline" type="date"></div></div>
-<label for="loc">Delivery town and state</label><input id="loc" maxlength="300">
+<label for="supplier">Current supplier <span class="hint">(optional, stays private)</span></label><input id="supplier" maxlength="300">
+<div class="row"><div><label for="loc">Delivery town and state</label><input id="loc" maxlength="300" placeholder="College Park, MD"></div>
+<div><label for="zip">Delivery ZIP</label><input id="zip" inputmode="numeric" maxlength="10" placeholder="20740"></div></div>
+<label for="access">Delivery access</label><select id="access">
+<option value="">Not sure</option><option value="dock">Loading dock</option>
+<option value="forklift">Forklift</option><option value="inside">Inside delivery needed</option>
+<option value="dock_forklift">Dock and forklift</option><option value="all">Dock, forklift, inside</option>
+<option value="none">None, curbside is fine</option></select>
+</fieldset>
 <div class="hp" aria-hidden="true"><label>Website<input id="website" tabindex="-1" autocomplete="off"></label></div>
 <button type="submit" id="send">Send quote test</button>
 </form>
@@ -57,10 +81,18 @@ th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-a
 <script>
 const started=Date.now(), $=id=>document.getElementById(id);
 $('f').addEventListener('submit',async e=>{e.preventDefault();$('send').disabled=true;$('status').textContent='Sending.';
-const r=await fetch('https://tumfspclwmftbtevqxjd.supabase.co/functions/v1/manual-intake',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_jkjohVV85czLkn30fwhFmQ_YkH6SIgF','Authorization':'Bearer sb_publishable_jkjohVV85czLkn30fwhFmQ_YkH6SIgF'},body:JSON.stringify({buyer_name:$('name').value,buyer_email:$('email').value,title:$('title').value,specs:$('specs').value,quantity:Number($('qty').value),unit:$('unit').value,landed_total:Number($('landed').value),deadline:$('deadline').value,delivery_location:$('loc').value,website:$('website').value,started_at:started})});
+let attachment=null;const f=$('file').files[0];
+if(f){
+ if(f.size>5242880){$('status').textContent='File is over 5 MB. Pick a smaller file, or send without it.';$('send').disabled=false;return}
+ if(!['application/pdf','image/png','image/jpeg','image/webp'].includes(f.type)){$('status').textContent='File must be a PDF or photo (PNG, JPG, WebP), or send without it.';$('send').disabled=false;return}
+ const buf=new Uint8Array(await f.arrayBuffer());let bin='';
+ for(let i=0;i<buf.length;i+=8192)bin+=String.fromCharCode.apply(null,buf.subarray(i,i+8192));
+ attachment={name:f.name,type:f.type,data:btoa(bin)};
+}
+const r=await fetch('https://tumfspclwmftbtevqxjd.supabase.co/functions/v1/manual-intake',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_jkjohVV85czLkn30fwhFmQ_YkH6SIgF','Authorization':'Bearer sb_publishable_jkjohVV85czLkn30fwhFmQ_YkH6SIgF'},body:JSON.stringify({buyer_name:$('name').value,buyer_email:$('email').value,title:$('title').value,brand_model_sku:$('sku').value,specs:$('specs').value,quantity:Number($('qty').value),unit:$('unit').value,reorder_frequency:$('freq').value,substitutes_allowed:$('subs').checked,certifications:$('certs').value,print_custom:$('print').value,attachment,landed_total:Number($('landed').value),deadline:$('deadline').value,current_supplier:$('supplier').value,delivery_location:$('loc').value,delivery_zip:$('zip').value,delivery_access:$('access').value,website:$('website').value,started_at:started})});
 const d=await r.json().catch(()=>({}));
 if(r.ok){
-$('success-summary').textContent='Quote test received for '+$('title').value.trim()+'.';
+$('success-summary').textContent='Quote test received for '+$('title').value.trim()+'.'+(d.attachment==='failed'?' The file did not upload, reply to the confirmation email with it if needed.':'');
 $('success-timing').textContent='Expect a reply at '+$('email').value.trim()+' within two business days.';
 $('f').hidden=true;$('status').hidden=true;$('success').hidden=false;
 window.scrollTo({top:0});$('success-title').focus();

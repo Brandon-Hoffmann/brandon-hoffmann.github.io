@@ -16,7 +16,10 @@ button.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
 table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
 .hp{position:absolute;left:-9999px}
-main{max-width:980px}</style></head><body><main>
+main{max-width:980px}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+.detail{font-size:14px;color:var(--muted);margin:8px 0 0;white-space:pre-wrap}</style></head><body><main>
 <h1>Manual RFQ admin</h1><p class="lede">Open requests, quotes, best-deal queue. Admin sign-in required. New here? Create an account below. Data stays hidden until admin access is granted.</p>
 <div class="status" id="status" aria-live="polite">Sign in, or create an account.</div>
 <form id="login"><div class="row"><div><label for="email">Email</label><input id="email" type="email" required autocomplete="email"></div>
@@ -47,8 +50,22 @@ async function load(){
  if(r.error){$('status').textContent='Load failed: '+r.error.message;return}
  reqs=r.data;quotes=q.data||[];
  $('status').textContent=reqs.length?reqs.length+' request(s).':'No requests visible. Admin row may be missing.';
- $('requests').innerHTML='<table><tr><th>Item</th><th>Buyer</th><th>Qty</th><th>Current</th><th>Status</th></tr>'+
-  reqs.map(x=>`<tr><td>${esc(x.title)}</td><td>${esc(x.buyer_name)}<br>${esc(x.buyer_email)}</td><td>${x.quantity} ${esc(x.unit)}</td><td>${money(x.current_landed_total_cents)}</td><td>${esc(x.status)}</td></tr>`).join('')+'</table>';
+ const line=(k,v)=>v?k+': '+v+'\n':'';
+ $('requests').innerHTML=reqs.map(x=>{
+  const d=line('Brand/model/SKU',x.brand_model_sku)+line('Specs',x.specs&&x.specs.detail)
+   +line('Reorder',x.reorder_frequency)+line('Substitutes',x.substitutes_allowed==null?'':(x.substitutes_allowed?'allowed':'exact only'))
+   +line('Certifications',x.certifications)+line('Print/custom',x.print_custom)
+   +line('Current supplier',x.current_supplier)+line('Need by',x.deadline)
+   +line('Delivery',[x.delivery_location,x.delivery_zip].filter(Boolean).join(' '))
+   +line('Access',x.delivery_access&&x.delivery_access.replace(/_/g,' + '))
+   +line('File',x.attachment_name);
+  return `<details><summary>${esc(x.title)} — ${esc(x.buyer_name)}, ${x.quantity} ${esc(x.unit)}, ${money(x.current_landed_total_cents)}, ${esc(x.status)}</summary>
+  <p class="detail">${esc(x.buyer_email)}\n${esc(d)}</p>
+  ${x.attachment_path?`<button class="secondary" data-file="${esc(x.attachment_path)}">Open file</button>`:''}</details>`}).join('')||'<p>No requests.</p>';
+ document.querySelectorAll('[data-file]').forEach(btn=>btn.onclick=async()=>{
+  const {data,error}=await sb.storage.from('manual-attachments').createSignedUrl(btn.dataset.file,600);
+  if(error){$('status').textContent='File link failed: '+error.message;return}
+  window.open(data.signedUrl,'_blank');});
  $('qreq').innerHTML=reqs.map(x=>`<option value="${x.id}">${esc(x.title)}</option>`).join('');
  $('quotes').innerHTML='<table><tr><th>Seller</th><th>Total</th><th>Lead</th><th></th></tr>'+
   quotes.map(x=>`<tr><td>${esc(x.seller_name)}</td><td>${money(x.total_cents)}</td><td>${x.lead_time_days??''}</td><td><button class="secondary" data-choose="${x.id}">Choose best deal</button></td></tr>`).join('')+'</table>';
