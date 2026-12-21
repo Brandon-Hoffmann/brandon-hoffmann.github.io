@@ -17,6 +17,15 @@ button.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
 table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
 .hp{position:absolute;left:-9999px}
+[hidden]{display:none!important}
+.success{border:1px solid var(--line);background:#fff;padding:28px;margin-top:8px}
+.success h2{font-family:Georgia,serif;font-size:28px;line-height:1.2;margin:0 0 8px}
+.success p{margin:0 0 16px;color:var(--muted)}
+.steps{margin:0 0 20px;padding:0;list-style:none;counter-reset:step}
+.steps li{counter-increment:step;display:grid;grid-template-columns:32px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.steps li::before{content:counter(step);font-family:Georgia,serif;font-size:20px;color:var(--green);line-height:1.2}
+.steps strong{display:block}
+.steps span{color:var(--muted)}
 </style></head><body><main>
 <h1>One item. One quote test.</h1>
 <p class="lede">Share an item you reorder, its specs, quantity, and what you paid with delivery. BidCo looks for a lower quote by hand. The first test is free either way. Supplier name not needed.</p>
@@ -34,11 +43,34 @@ th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-a
 <div class="hp" aria-hidden="true"><label>Website<input id="website" tabindex="-1" autocomplete="off"></label></div>
 <button type="submit" id="send">Send quote test</button>
 </form>
+<section class="success" id="success" hidden aria-labelledby="success-title">
+<h2 id="success-title" tabindex="-1">Received.</h2>
+<p id="success-summary"></p>
+<ol class="steps">
+<li><div><strong>BidCo checks sellers by hand.</strong><span>Your specs, quantity, and delivery town go to sellers who can match them.</span></div></li>
+<li><div><strong>Quotes come back.</strong><span>Each quote is checked against the landed total you shared, delivery included.</span></div></li>
+<li><div><strong>You get one email.</strong><span>The best quote found, or a plain note if none beats your total. Reply to that email to approve or pass.</span></div></li>
+</ol>
+<p id="success-timing"></p>
+<button type="button" class="secondary" id="again">Submit another request</button>
+</section>
 <script>
 const started=Date.now(), $=id=>document.getElementById(id);
 $('f').addEventListener('submit',async e=>{e.preventDefault();$('send').disabled=true;$('status').textContent='Sending.';
 const r=await fetch('https://tumfspclwmftbtevqxjd.supabase.co/functions/v1/manual-intake',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_jkjohVV85czLkn30fwhFmQ_YkH6SIgF','Authorization':'Bearer sb_publishable_jkjohVV85czLkn30fwhFmQ_YkH6SIgF'},body:JSON.stringify({buyer_name:$('name').value,buyer_email:$('email').value,title:$('title').value,specs:$('specs').value,quantity:Number($('qty').value),unit:$('unit').value,landed_total:Number($('landed').value),deadline:$('deadline').value,delivery_location:$('loc').value,website:$('website').value,started_at:started})});
 const d=await r.json().catch(()=>({}));
-$('status').textContent=r.ok?'Received. BidCo replies to your email with the best quote found, or a plain note if none beats your total.':'Not sent: '+(d.error||r.status)+'. Check the fields and try again.';
-$('send').disabled=false;if(r.ok)$('f').reset();});
+if(r.ok){
+$('success-summary').textContent='Quote test received for '+$('title').value.trim()+'.';
+$('success-timing').textContent='Expect a reply at '+$('email').value.trim()+' within two business days.';
+$('f').hidden=true;$('status').hidden=true;$('success').hidden=false;
+window.scrollTo({top:0});$('success-title').focus();
+}else{
+$('status').textContent='Not sent: '+(d.error||r.status)+'. Your entries are still here. Check the fields and try again.';
+$('send').disabled=false;
+}});
+$('again').addEventListener('click',()=>{
+$('f').reset();$('success').hidden=true;$('f').hidden=false;$('status').hidden=false;
+$('status').textContent='Takes about two minutes. No account needed.';
+$('send').disabled=false;window.scrollTo({top:0});$('name').focus();
+});
 </script></main></body></html>
