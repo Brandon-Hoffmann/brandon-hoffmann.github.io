@@ -37,6 +37,7 @@ summary{cursor:pointer;font-weight:600}
 <div class="row"><div><label for="qship">Shipping, dollars</label><input id="qship" type="number" min="0" step="0.01" value="0"></div>
 <div><label for="qlead">Lead time, days</label><input id="qlead" type="number" min="0" max="365"></div></div>
 <label for="qterms">Terms</label><input id="qterms">
+<label for="qfile">Quote file, optional. PDF or photo, 5 MB max.</label><input id="qfile" type="file" accept="application/pdf,image/png,image/jpeg,image/webp">
 <button>Add quote</button></form>
 <h2>Quotes</h2><div id="quotes"></div>
 <h2>Best-deal queue</h2><div id="queue"></div>
@@ -71,13 +72,19 @@ async function load(){
   const {data,error}=await sb.storage.from('manual-attachments').createSignedUrl(btn.dataset.file,600);
   if(error){$('status').textContent='File link failed: '+error.message;return}
   window.open(data.signedUrl,'_blank');});
- $('qreq').innerHTML=reqs.map(x=>`<option value="${x.id}">${esc(x.title)}</option>`).join('');
+ $('qreq').innerHTML=reqs.map(x=>`<option value="${x.id}">${esc(x.title)} (${esc(x.status)})</option>`).join('');
+ const openReq=reqs.find(x=>!['closed','rejected','approved'].includes(x.status));
+ if(openReq)$('qreq').value=openReq.id;
  $('quotes').innerHTML='<table><tr><th>Seller</th><th>Total</th><th>Lead</th><th></th></tr>'+
-  quotes.map(x=>`<tr><td>${esc(x.seller_name)}</td><td>${money(x.total_cents)}</td><td>${x.lead_time_days??''}</td><td><button class="secondary" data-choose="${x.id}">Choose best deal</button></td></tr>`).join('')+'</table>';
+  quotes.map(x=>`<tr><td>${esc(x.seller_name)}${x.attachment_name?'<br>'+esc(x.attachment_name):''}</td><td>${money(x.total_cents)}</td><td>${x.lead_time_days??''}</td><td>${x.attachment_path?`<button class="secondary" data-qfile="${esc(x.attachment_path)}">View quote file</button> `:''}<button class="secondary" data-choose="${x.id}">Choose best deal</button></td></tr>`).join('')+'</table>';
  $('queue').innerHTML=(b.data||[]).map(x=>`<div class="status"><b>${esc(x.subject)}</b> to ${esc(x.to_email)}<br>${esc(x.approval_status)} / ${esc(x.send_status)}<pre>${esc(x.body_text)}</pre></div>`).join('')||'<p>Queue empty.</p>';
  document.querySelectorAll('[data-research]').forEach(btn=>btn.onclick=()=>research(btn.dataset.research));
  document.querySelectorAll('[data-link]').forEach(btn=>btn.onclick=()=>quoteLink(btn.dataset.link));
  document.querySelectorAll('[data-choose]').forEach(btn=>btn.onclick=()=>choose(btn.dataset.choose));
+ document.querySelectorAll('[data-qfile]').forEach(btn=>btn.onclick=async()=>{
+  const {data,error}=await sb.storage.from('manual-quote-files').createSignedUrl(btn.dataset.qfile,600);
+  if(error){$('status').textContent='Quote file link failed: '+error.message;return}
+  window.open(data.signedUrl,'_blank');});
 }
 
 function packetText(r){
@@ -174,9 +181,22 @@ $('login').addEventListener('submit',async e=>{e.preventDefault();
  if(error){$('status').textContent='Sign-in failed: '+error.message;return}
  $('login').hidden=true;$('app').hidden=false;load();});
 $('quote').addEventListener('submit',async e=>{e.preventDefault();const r=reqs.find(x=>x.id===$('qreq').value);
+ if(!r){$('status').textContent='Pick a request first.';return}
+ const file=$('qfile').files[0]||null;let path=null;
+ if(file){
+  if(!['application/pdf','image/png','image/jpeg','image/webp'].includes(file.type)){$('status').textContent='Quote file must be a PDF or photo (PNG, JPEG, WebP).';return}
+  if(file.size>5242880){$('status').textContent='Quote file is over 5 MB. Pick a smaller file.';return}
+  const safe=file.name.replace(/[^A-Za-z0-9._-]+/g,'-').slice(-120);
+  path=r.id+'/'+crypto.randomUUID()+'-'+safe;
+  $('status').textContent='Uploading quote file.';
+  const up=await sb.storage.from('manual-quote-files').upload(path,file,{contentType:file.type});
+  if(up.error){$('status').textContent='Quote file upload failed: '+up.error.message;return}}
  const {error}=await sb.from('manual_quotes').insert({request_id:r.id,seller_name:$('qseller').value,quantity:r.quantity,
   total_cents:Math.round(Number($('qtotal').value)*100),shipping_cents:Math.round(Number($('qship').value)*100),
-  lead_time_days:$('qlead').value?Number($('qlead').value):null,terms:$('qterms').value||null});
- $('status').textContent=error?'Quote failed: '+error.message:'Quote added.';
- if(!error){await sb.from('manual_requests').update({status:'quoted'}).eq('id',r.id);load();}});
+  lead_time_days:$('qlead').value?Number($('qlead').value):null,terms:$('qterms').value||null,
+  attachment_path:path,attachment_name:file?file.name:null,
+  attachment_type:file?file.type:null,attachment_size_bytes:file?file.size:null});
+ if(error&&path)await sb.storage.from('manual-quote-files').remove([path]);
+ $('status').textContent=error?'Quote failed: '+error.message:'Quote added'+(file?' with file.':'.');
+ if(!error){e.target.reset();await sb.from('manual_requests').update({status:'quoted'}).eq('id',r.id);load();}});
 </script></main></body></html>

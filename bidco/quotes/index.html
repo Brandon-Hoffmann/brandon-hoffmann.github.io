@@ -64,9 +64,15 @@ function render(d){
    <div class="total">${money(q.total_cents)}</div>
    ${q.savings_cents!=null?(q.savings_cents>0?`<div class="save">${money(q.savings_cents)} under your last total cost</div>`:`<div class="meta">${money(-q.savings_cents)} over your last total cost</div>`):''}
    <p class="meta">${esc(lines.join('\n'))}</p>
+   ${q.has_file?`<button class="secondary" data-file="${q.id}">View quote file</button> `:''}
    ${d.decision==='pending'?`<button data-approve="${q.id}">Approve this quote</button>`:''}
   </section>`}).join('');
  $('decline').hidden=d.decision!=='pending'||!d.quotes.length;
+ document.querySelectorAll('[data-file]').forEach(btn=>btn.onclick=async()=>{
+  const {ok,data}=await call({action:'file',quote_id:btn.dataset.file});
+  if(ok&&data.url)window.open(data.url,'_blank');
+  else $('status').textContent='Quote file did not open. Refresh and try again, or reply to the BidCo email.';
+ });
  document.querySelectorAll('[data-approve]').forEach(btn=>btn.onclick=async()=>{
   if(!confirm('Approve this quote? BidCo will set up the order details with you.'))return;
   $('status').textContent='Saving your pick.';
