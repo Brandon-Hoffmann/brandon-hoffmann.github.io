@@ -59,7 +59,7 @@ async function load(){
    +line('Delivery',[x.delivery_location,x.delivery_zip].filter(Boolean).join(' '))
    +line('Access',x.delivery_access&&x.delivery_access.replace(/_/g,' + '))
    +line('File',x.attachment_name);
-  return `<details><summary>${esc(x.title)} — ${esc(x.buyer_name)}, ${x.quantity} ${esc(x.unit)}, ${money(x.current_landed_total_cents)}, ${esc(x.status)}</summary>
+  return `<details><summary>${esc(x.title)} — ${esc(x.buyer_name)}, ${x.quantity} ${esc(x.unit)}, invoice total ${money(x.current_landed_total_cents)}, ${esc(x.status)}</summary>
   <p class="detail">${esc(x.buyer_email)}\n${esc(d)}</p>
   ${x.attachment_path?`<button class="secondary" data-file="${esc(x.attachment_path)}">Open file</button>`:''}</details>`}).join('')||'<p>No requests.</p>';
  document.querySelectorAll('[data-file]').forEach(btn=>btn.onclick=async()=>{
@@ -74,7 +74,7 @@ async function load(){
 }
 async function choose(qid){const q=quotes.find(x=>x.id===qid),r=reqs.find(x=>x.id===q.request_id);
  const save=r.current_landed_total_cents!=null?r.current_landed_total_cents-q.total_cents:null;
- const body=`Hi ${r.buyer_name},\n\nBest quote found for ${r.title} (${r.quantity} ${r.unit}): ${money(q.total_cents)} landed from ${q.seller_name}${q.lead_time_days!=null?', lead time '+q.lead_time_days+' days':''}.${save!=null?' That is '+money(save)+' under your last total of '+money(r.current_landed_total_cents)+'.':''}\n\nReply approve and BidCo will set up the order details with you. Reply no and nothing happens.\n\nBrandon Hoffmann, BidCo, 202-417-7831`;
+ const body=`Hi ${r.buyer_name},\n\nBest quote found for ${r.title} (${r.quantity} ${r.unit}): ${money(q.total_cents)} invoice total from ${q.seller_name}${q.lead_time_days!=null?', lead time '+q.lead_time_days+' days':''}.${save!=null?' That is '+money(save)+' under your last invoice total of '+money(r.current_landed_total_cents)+'.':''}\n\nReply approve and BidCo will set up the order details with you. Reply no and nothing happens.\n\nBrandon Hoffmann, BidCo, 202-417-7831`;
  const {error}=await sb.from('manual_best_deal_queue').insert({request_id:r.id,quote_id:q.id,to_email:r.buyer_email,subject:'Best quote: '+r.title,body_text:body,savings_cents:save});
  $('status').textContent=error?'Queue failed: '+error.message:'Best deal queued. Email draft below, nothing sent.';
  if(!error){await sb.from('manual_quotes').update({status:'chosen'}).eq('id',q.id);

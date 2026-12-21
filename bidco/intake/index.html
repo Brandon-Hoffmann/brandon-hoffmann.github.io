@@ -43,9 +43,9 @@ legend{font-family:Georgia,serif;font-size:19px;padding-right:12px}
 <fieldset><legend>The item</legend>
 <label for="title">Item you reorder</label><input id="title" required maxlength="300" placeholder="Mailer boxes">
 <label for="sku">Brand, model, or SKU <span class="hint">(optional)</span></label><input id="sku" maxlength="300">
-<label for="specs">Exact specs a seller must match</label><textarea id="specs" rows="3" maxlength="4000" placeholder="Size, material, grade, weight, color, anything that must match"></textarea>
-<div class="row"><div><label for="qty">Quantity</label><input id="qty" type="number" min="1" step="any" required></div>
-<div><label for="unit">Unit</label><input id="unit" value="each" maxlength="40"></div></div>
+<label for="specs">Exact specs a seller must match</label><textarea id="specs" rows="3" maxlength="4000" placeholder="Size first, then material, grade, weight, color. Example: 24 x 24 x 12 in, 32 ECT kraft"></textarea>
+<div class="row"><div><label for="qty">How many?</label><input id="qty" type="number" min="1" step="any" required placeholder="500"></div>
+<div><label for="unit">Of what?</label><input id="unit" maxlength="40" placeholder="boxes"></div></div>
 <label for="freq">How often do you reorder? <span class="hint">(optional)</span></label><input id="freq" maxlength="120" placeholder="Monthly, every 6 weeks, twice a year">
 <label class="check"><input type="checkbox" id="subs"> Substitutes are OK if specs match</label>
 <label for="certs">Certifications or compliance needed <span class="hint">(optional)</span></label><input id="certs" maxlength="1000" placeholder="Food safe, FSC, FDA, UL, none">
@@ -53,7 +53,7 @@ legend{font-family:Georgia,serif;font-size:19px;padding-right:12px}
 <label for="file">Photo or spec sheet <span class="hint">(optional, PDF or photo, 5 MB max)</span></label><input id="file" type="file" accept=".pdf,image/png,image/jpeg,image/webp">
 </fieldset>
 <fieldset><legend>Price and delivery</legend>
-<div class="row"><div><label for="landed">Last landed total, dollars</label><input id="landed" type="number" min="0" step="0.01" placeholder="720.00"></div>
+<div class="row"><div><label for="landed">Last invoice total, dollars</label><input id="landed" type="number" min="0" step="0.01" placeholder="720.00"><p class="hint">Price + shipping + tax for that quantity.</p></div>
 <div><label for="deadline">Need it by</label><input id="deadline" type="date"></div></div>
 <label for="supplier">Current supplier <span class="hint">(optional, stays private)</span></label><input id="supplier" maxlength="300">
 <div class="row"><div><label for="loc">Delivery town and state</label><input id="loc" maxlength="300" placeholder="College Park, MD"></div>
@@ -72,7 +72,7 @@ legend{font-family:Georgia,serif;font-size:19px;padding-right:12px}
 <p id="success-summary"></p>
 <ol class="steps">
 <li><div><strong>BidCo checks sellers by hand.</strong><span>Your specs, quantity, and delivery town go to sellers who can match them.</span></div></li>
-<li><div><strong>Quotes come back.</strong><span>Each quote is checked against the landed total you shared, delivery included.</span></div></li>
+<li><div><strong>Quotes come back.</strong><span>Each quote is checked against the invoice total you shared, delivery included.</span></div></li>
 <li><div><strong>You get one email.</strong><span>The best quote found, or a plain note if none beats your total. Reply to that email to approve or pass.</span></div></li>
 </ol>
 <p id="success-timing"></p>
