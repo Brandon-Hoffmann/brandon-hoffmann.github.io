@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>BidCo manual RFQ admin</title><style>:root{--paper:#faf8f3;--ink:#1c2420;--muted:#5a6660;--line:#ddd8cc;--green:#1e5c3f;--green-ink:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+h1{font-family:Georgia,serif;font-size:34px;line-height:1.15;margin:0 0 8px}
+.lede{color:var(--muted);margin:0 0 28px;max-width:34em}
+label{display:block;font-size:13px;font-weight:600;margin:16px 0 4px}
+input,textarea,select{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);background:#fff;font:inherit;color:inherit}
+button{min-height:44px;padding:10px 20px;border:0;background:var(--green);color:var(--green-ink);font:inherit;font-weight:600;cursor:pointer;margin-top:20px}
+button.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+.status{margin:16px 0;padding:12px 16px;border:1px solid var(--line);background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.hp{position:absolute;left:-9999px}
+main{max-width:980px}</style></head><body><main>
+<h1>Manual RFQ admin</h1><p class="lede">Open requests, quotes, best-deal queue. Admin sign-in required.</p>
+<div class="status" id="status" aria-live="polite">Sign in.</div>
+<form id="login"><div class="row"><div><label for="email">Email</label><input id="email" type="email" required></div>
+<div><label for="pw">Password</label><input id="pw" type="password" required></div></div>
+<button>Sign in</button></form>
+<section id="app" hidden>
+<h2>Requests</h2><div id="requests"></div>
+<h2>Add quote</h2><form id="quote">
+<label for="qreq">Request</label><select id="qreq"></select>
+<div class="row"><div><label for="qseller">Seller</label><input id="qseller" required></div>
+<div><label for="qtotal">Total, dollars</label><input id="qtotal" type="number" min="0" step="0.01" required></div></div>
+<div class="row"><div><label for="qship">Shipping, dollars</label><input id="qship" type="number" min="0" step="0.01" value="0"></div>
+<div><label for="qlead">Lead time, days</label><input id="qlead" type="number" min="0" max="365"></div></div>
+<label for="qterms">Terms</label><input id="qterms">
+<button>Add quote</button></form>
+<h2>Quotes</h2><div id="quotes"></div>
+<h2>Best-deal queue</h2><div id="queue"></div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const sb=supabase.createClient('https://tumfspclwmftbtevqxjd.supabase.co','sb_publishable_jkjohVV85czLkn30fwhFmQ_YkH6SIgF'), $=id=>document.getElementById(id);
+const money=c=>c==null?'':('$'+(c/100).toFixed(2)), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let reqs=[],quotes=[];
+async function load(){
+ const [r,q,b]=await Promise.all([sb.from('manual_requests').select('*').order('created_at',{ascending:false}),
+  sb.from('manual_quotes').select('*').order('total_cents'),sb.from('manual_best_deal_queue').select('*').order('created_at',{ascending:false})]);
+ if(r.error){$('status').textContent='Load failed: '+r.error.message;return}
+ reqs=r.data;quotes=q.data||[];
+ $('status').textContent=reqs.length?reqs.length+' request(s).':'No requests visible. Admin row may be missing.';
+ $('requests').innerHTML='<table><tr><th>Item</th><th>Buyer</th><th>Qty</th><th>Current</th><th>Status</th></tr>'+
+  reqs.map(x=>`<tr><td>${esc(x.title)}</td><td>${esc(x.buyer_name)}<br>${esc(x.buyer_email)}</td><td>${x.quantity} ${esc(x.unit)}</td><td>${money(x.current_landed_total_cents)}</td><td>${esc(x.status)}</td></tr>`).join('')+'</table>';
+ $('qreq').innerHTML=reqs.map(x=>`<option value="${x.id}">${esc(x.title)}</option>`).join('');
+ $('quotes').innerHTML='<table><tr><th>Seller</th><th>Total</th><th>Lead</th><th></th></tr>'+
+  quotes.map(x=>`<tr><td>${esc(x.seller_name)}</td><td>${money(x.total_cents)}</td><td>${x.lead_time_days??''}</td><td><button class="secondary" data-choose="${x.id}">Choose best deal</button></td></tr>`).join('')+'</table>';
+ $('queue').innerHTML=(b.data||[]).map(x=>`<div class="status"><b>${esc(x.subject)}</b> to ${esc(x.to_email)}<br>${esc(x.approval_status)} / ${esc(x.send_status)}<pre>${esc(x.body_text)}</pre></div>`).join('')||'<p>Queue empty.</p>';
+ document.querySelectorAll('[data-choose]').forEach(btn=>btn.onclick=()=>choose(btn.dataset.choose));
+}
+async function choose(qid){const q=quotes.find(x=>x.id===qid),r=reqs.find(x=>x.id===q.request_id);
+ const save=r.current_landed_total_cents!=null?r.current_landed_total_cents-q.total_cents:null;
+ const body=`Hi ${r.buyer_name},\n\nBest quote found for ${r.title} (${r.quantity} ${r.unit}): ${money(q.total_cents)} landed from ${q.seller_name}${q.lead_time_days!=null?', lead time '+q.lead_time_days+' days':''}.${save!=null?' That is '+money(save)+' under your last total of '+money(r.current_landed_total_cents)+'.':''}\n\nReply approve and BidCo will set up the order details with you. Reply no and nothing happens.\n\nBrandon Hoffmann, BidCo, 202-417-7831`;
+ const {error}=await sb.from('manual_best_deal_queue').insert({request_id:r.id,quote_id:q.id,to_email:r.buyer_email,subject:'Best quote: '+r.title,body_text:body,savings_cents:save});
+ $('status').textContent=error?'Queue failed: '+error.message:'Best deal queued. Email draft below, nothing sent.';
+ if(!error){await sb.from('manual_quotes').update({status:'chosen'}).eq('id',q.id);
+  await sb.from('manual_requests').update({status:'best_deal_queued'}).eq('id',r.id);load();}}
+$('login').addEventListener('submit',async e=>{e.preventDefault();
+ const {error}=await sb.auth.signInWithPassword({email:$('email').value,password:$('pw').value});
+ if(error){$('status').textContent='Sign-in failed: '+error.message;return}
+ $('login').hidden=true;$('app').hidden=false;load();});
+$('quote').addEventListener('submit',async e=>{e.preventDefault();const r=reqs.find(x=>x.id===$('qreq').value);
+ const {error}=await sb.from('manual_quotes').insert({request_id:r.id,seller_name:$('qseller').value,quantity:r.quantity,
+  total_cents:Math.round(Number($('qtotal').value)*100),shipping_cents:Math.round(Number($('qship').value)*100),
+  lead_time_days:$('qlead').value?Number($('qlead').value):null,terms:$('qterms').value||null});
+ $('status').textContent=error?'Quote failed: '+error.message:'Quote added.';
+ if(!error){await sb.from('manual_requests').update({status:'quoted'}).eq('id',r.id);load();}});
+</script></main></body></html>

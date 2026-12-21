@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BidCo quote test</title><meta name="description" content="Share one item you reorder. BidCo looks for a lower quote by hand. Free first test.">
+<style>:root{--paper:#faf8f3;--ink:#1c2420;--muted:#5a6660;--line:#ddd8cc;--green:#1e5c3f;--green-ink:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+h1{font-family:Georgia,serif;font-size:34px;line-height:1.15;margin:0 0 8px}
+.lede{color:var(--muted);margin:0 0 28px;max-width:34em}
+label{display:block;font-size:13px;font-weight:600;margin:16px 0 4px}
+input,textarea,select{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);background:#fff;font:inherit;color:inherit}
+button{min-height:44px;padding:10px 20px;border:0;background:var(--green);color:var(--green-ink);font:inherit;font-weight:600;cursor:pointer;margin-top:20px}
+button.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+.status{margin:16px 0;padding:12px 16px;border:1px solid var(--line);background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.hp{position:absolute;left:-9999px}
+</style></head><body><main>
+<h1>One item. One quote test.</h1>
+<p class="lede">Share an item you reorder, its specs, quantity, and what you paid with delivery. BidCo looks for a lower quote by hand. The first test is free either way. Supplier name not needed.</p>
+<div class="status" id="status" aria-live="polite">Takes about two minutes. No account needed.</div>
+<form id="f">
+<label for="name">Your name or business</label><input id="name" required maxlength="200" autocomplete="organization">
+<label for="email">Contact email</label><input id="email" type="email" required maxlength="320" autocomplete="email">
+<label for="title">Item you reorder</label><input id="title" required maxlength="300" placeholder="Mailer boxes, 12 x 9 x 4">
+<label for="specs">Specs</label><textarea id="specs" rows="3" maxlength="4000" placeholder="Size, material, print, anything a seller must match"></textarea>
+<div class="row"><div><label for="qty">Quantity</label><input id="qty" type="number" min="1" step="any" required></div>
+<div><label for="unit">Unit</label><input id="unit" value="each" maxlength="40"></div></div>
+<div class="row"><div><label for="landed">Last landed total, dollars</label><input id="landed" type="number" min="0" step="0.01" placeholder="720.00"></div>
+<div><label for="deadline">Need it by</label><input id="deadline" type="date"></div></div>
+<label for="loc">Delivery town and state</label><input id="loc" maxlength="300">
+<div class="hp" aria-hidden="true"><label>Website<input id="website" tabindex="-1" autocomplete="off"></label></div>
+<button type="submit" id="send">Send quote test</button>
+</form>
+<script>
+const started=Date.now(), $=id=>document.getElementById(id);
+$('f').addEventListener('submit',async e=>{e.preventDefault();$('send').disabled=true;$('status').textContent='Sending.';
+const r=await fetch('https://tumfspclwmftbtevqxjd.supabase.co/functions/v1/manual-intake',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_jkjohVV85czLkn30fwhFmQ_YkH6SIgF','Authorization':'Bearer sb_publishable_jkjohVV85czLkn30fwhFmQ_YkH6SIgF'},body:JSON.stringify({buyer_name:$('name').value,buyer_email:$('email').value,title:$('title').value,specs:$('specs').value,quantity:Number($('qty').value),unit:$('unit').value,landed_total:Number($('landed').value),deadline:$('deadline').value,delivery_location:$('loc').value,website:$('website').value,started_at:started})});
+const d=await r.json().catch(()=>({}));
+$('status').textContent=r.ok?'Received. BidCo replies to your email with the best quote found, or a plain note if none beats your total.':'Not sent: '+(d.error||r.status)+'. Check the fields and try again.';
+$('send').disabled=false;if(r.ok)$('f').reset();});
+</script></main></body></html>
