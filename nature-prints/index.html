@@ -30,11 +30,13 @@
   a { color: #fff; }
   .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
   nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; max-width: 1100px; margin: 0 auto; }
-  nav a.brand { font-family: "Libre Caslon Text", Georgia, serif; color: #fff; text-decoration: none; font-size: 20px; letter-spacing: 0.03em; }
-  nav a.book { background: #fff; color: #000; text-decoration: none; padding: 8px 18px; border-radius: 999px; font-size: 16px; }
+  nav a.brand { font-family: "Libre Caslon Text", Georgia, serif; color: #fff; text-decoration: none; font-size: 20px; letter-spacing: 0.01em; display: inline-flex; align-items: center; min-height: 44px; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  h2, h3 { font-weight: 500; }
+  nav a.book { background: #fff; color: #000; text-decoration: none; padding: 8px 18px; border-radius: 8px; font-size: 16px; display: inline-flex; align-items: center; min-height: 44px; }
   header.hero { text-align: center; padding: 64px 20px 40px; }
-  .kicker { text-transform: uppercase; letter-spacing: 0.22em; font-size: 14px; color: #a1a1aa; margin-bottom: 14px; }
-  h1 { font-family: "Libre Caslon Text", Georgia, serif; font-size: 44px; line-height: 1.15; font-weight: 700; }
+  .kicker { letter-spacing: 0.01em; font-size: 15px; color: #a1a1aa; margin-bottom: 14px; }
+  h1 { font-family: "Libre Caslon Text", Georgia, serif; font-size: 44px; line-height: 1.15; font-weight: 500; }
   .tagline { font-size: 21px; font-style: italic; color: #d4d4d8; max-width: 620px; margin: 18px auto 0; }
   section { padding: 44px 0; }
   h2 { font-family: "Libre Caslon Text", Georgia, serif; font-size: 30px; margin-bottom: 12px; text-align: center; }
@@ -49,9 +51,9 @@
   .format p { color: #a1a1aa; font-size: 17px; }
   form { max-width: 560px; margin: 0 auto; }
   label { display: block; font-size: 17px; margin: 16px 0 6px; color: #d4d4d8; }
-  input, select, textarea { width: 100%; background: #111; border: 1px solid #3f3f46; border-radius: 8px; color: #fff; font-family: "EB Garamond", Georgia, serif; font-size: 18px; padding: 12px; }
+  input, select, textarea { width: 100%; min-height: 48px; background: #111; border: 1px solid #3f3f46; border-radius: 8px; color: #fff; font-family: "EB Garamond", Georgia, serif; font-size: 18px; padding: 12px; }
   textarea { min-height: 120px; resize: vertical; }
-  button[type="submit"] { display: block; width: 100%; margin-top: 22px; background: #fff; color: #000; border: none; border-radius: 999px; padding: 14px; font-family: "EB Garamond", Georgia, serif; font-size: 19px; cursor: pointer; }
+  button[type="submit"] { display: block; width: 100%; min-height: 52px; margin-top: 22px; background: #fff; color: #000; border: none; border-radius: 8px; padding: 14px; font-family: "EB Garamond", Georgia, serif; font-size: 19px; cursor: pointer; }
   footer { text-align: center; padding: 36px 20px 48px; color: #71717a; font-size: 16px; border-top: 1px solid #27272a; }
   footer a { color: #71717a; }
   @media (max-width: 700px) {
@@ -64,7 +66,7 @@
 <body>
 <nav>
   <a class="brand" href="https://brandonhoffmann.com/photo/">BKH Photo</a>
-  <a class="book" href="#order">Order a Print</a>
+  <a class="book" href="#order">Order a print</a>
 </nav>
 
 <header class="hero">

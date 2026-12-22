@@ -12,7 +12,7 @@
 
     body {
         margin: 0;
-        font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif;
+        font-family: system-ui, -apple-system, Segoe UI, sans-serif;
         color: #1c1917;
         background: #faf7f2;
         line-height: 1.55
@@ -34,7 +34,7 @@
     .logo {
         font-family: Georgia, serif;
         font-size: 28px;
-        font-weight:700
+        font-weight: 500
     }
 
     .tag {
@@ -43,11 +43,14 @@
     }
 
     .btn {
-        display: inline-block;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
         background: #1c1917;
         color: #fff;
         padding: 13px 22px;
-        border-radius: 999px;
+        border-radius: 10px;
         text-decoration: none;
         font-weight: 600;
         border: 0;
@@ -81,7 +84,18 @@
     }
 
     h3 {
-        margin: 0 0 8px
+        margin: 0 0 8px;
+        font-weight: 500
+    }
+
+    b, strong {
+        font-weight: 600
+    }
+
+    a:focus-visible, button:focus-visible, input:focus-visible,
+    select:focus-visible, textarea:focus-visible {
+        outline: 2px solid #7c2d12;
+        outline-offset: 3px
     }
 
     .lede {
@@ -134,12 +148,13 @@
 
     label {
         display: block;
-        font-weight: 600;
+        font-weight: 500;
         margin:16px 0 6px
     }
 
     input, select, textarea {
         width: 100%;
+        min-height: 48px;
         padding: 13px;
         border: 1px solid #d6d3d1;
         border-radius: 12px;
@@ -162,7 +177,7 @@
         padding: 6px 12px;
         border-radius: 999px;
         font-size: 13px;
-        font-weight: 700
+        font-weight: 500
     }
 
     footer {
@@ -266,47 +281,47 @@
             <h2>Request a founding order</h2>
             <p>Ten spots. Tell us the memory. We reply with fit, timing, and payment details before anything is made.</p>
             <form id="orderForm">
-                <label>
+                <label for="f-name">
                     Your name
-                    <input name="name" required>
+                    <input id="f-name" name="name" required>
                 </label>
-                <label>
+                <label for="f-email">
                     Email
-                    <input name="email" type="email" required>
+                    <input id="f-email" name="email" type="email" required>
                 </label>
-                <label>
+                <label for="f-product">
                     Product
-                    <select name="product">
+                    <select id="f-product" name="product">
                         <option>Memory Pillow, $79</option>
                         <option>Story Blanket, $129</option>
                         <option>Everyday Tote, $89</option>
                         <option>Not sure yet</option>
                     </select>
                 </label>
-                <label>
+                <label for="f-occasion">
                     Occasion
-                    <select name="occasion">
+                    <select id="f-occasion" name="occasion">
                         <option>Housewarming</option>
                         <option>Anniversary or wedding</option>
                         <option>Pet gift or remembrance</option>
                         <option>Other</option>
                     </select>
                 </label>
-                <label>
+                <label for="f-recipient">
                     Recipient and date needed
-                    <input name="recipient" placeholder="For Mom, needed by March 1">
+                    <input id="f-recipient" name="recipient" placeholder="For Mom, needed by March 1">
                 </label>
-                <label>
+                <label for="f-story">
                     The memory
-                    <textarea name="story" rows="5" required placeholder="What happened, where, who is it for, what should it feel like?"></textarea>
+                    <textarea id="f-story" name="story" rows="5" required placeholder="What happened, where, who is it for, what should it feel like?"></textarea>
                 </label>
-                <label>
+                <label for="f-photo">
                     Photo link or description
-                    <input name="photo" placeholder="Link, or: I will attach it to the email">
+                    <input id="f-photo" name="photo" placeholder="Link, or: I will attach it to the email">
                 </label>
-                <label>
+                <label for="f-details">
                     Colors and words
-                    <input name="details" placeholder="Warm cream and green. Include: Est. 2026">
+                    <input id="f-details" name="details" placeholder="Warm cream and green. Include: Est. 2026">
                 </label>
                 <p>
                     <button class="btn" type="submit">Open email with my request</button>

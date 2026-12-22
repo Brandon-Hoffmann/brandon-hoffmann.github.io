@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
     <title>BidCo - One query, best deal | Buyer query and seller onboarding</title>
     <style>
     body {
@@ -34,12 +35,13 @@
     label {
         display: block;
         font-size: 13px;
-        font-weight: 600;
+        font-weight:500;
         margin:12px 0 4px
     }
 
     input, textarea, select {
         width: 100%;
+        min-height: 44px;
         box-sizing: border-box;
         padding: 11px;
         border: 1px solid #bbb;
@@ -70,7 +72,7 @@
 
     .ok {
         color: #14532d;
-        font-weight: 600
+        font-weight:500
     }
 
     pre {
@@ -94,10 +96,14 @@
             grid-template-columns: 1fr
         }
     }
-    </style>
+    
+        h1, h2 { font-weight: 500 }
+        button { min-height: 44px }
+        :focus-visible { outline: 2px solid #14532d; outline-offset: 2px }
+</style>
 </head>
 <body>
-    <p style="letter-spacing:.08em;text-transform:uppercase;color:#666;font-size:12px">BidCo - Agentic RFQ Exchange</p>
+    <p style="color:#666;font-size:12px">BidCo - Agentic RFQ Exchange</p>
     <h1>One query. Agents negotiate. One best-deal email. You approve.</h1>
     <p>Buyer: type what you need, with a budget cap. Seller: onboard once, set private price floors, your agent bids inside them. No payment is taken here and BidCo never holds money.</p>
 

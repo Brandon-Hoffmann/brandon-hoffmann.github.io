@@ -62,7 +62,7 @@
 
     .logo {
         font-size: 22px;
-        font-weight: 800;
+        font-weight:500;
         letter-spacing: -.03em;
         color: var(--ink)
     }
@@ -74,7 +74,7 @@
     nav a {
         color: var(--muted);
         font-size: 14px;
-        font-weight: 600;
+        font-weight:500;
         margin-left: 24px
     }
 
@@ -94,7 +94,7 @@
         font-size: clamp(42px, 7vw, 64px);
         line-height: 1.02;
         letter-spacing: -.045em;
-        font-weight: 800;
+        font-weight:500;
         margin: 14px 0 16px
     }
 
@@ -157,7 +157,7 @@
 
     .price {
         font-size: 17px;
-        font-weight: 700
+        font-weight:500
     }
 
     .btn {
@@ -165,9 +165,9 @@
         background: var(--ink);
         color: #fff;
         padding: 12px 26px;
-        border-radius: 999px;
+        border-radius: 12px;
         font-size: 15px;
-        font-weight: 700;
+        font-weight:600;
         border: 1px solid var(--ink);
         cursor: pointer;
         font-family: inherit
@@ -207,14 +207,14 @@
 
     .summary .total {
         font-size: 22px;
-        font-weight: 800;
+        font-weight:500;
         white-space: nowrap
     }
 
     label {
         display: block;
         font-size: 13px;
-        font-weight: 700;
+        font-weight:500;
         margin: 22px 0 8px
     }
 
@@ -248,12 +248,12 @@
     summary {
         cursor: pointer;
         font-size: 14px;
-        font-weight: 700;
+        font-weight:500;
         color: var(--muted)
     }
 
     .check {
-        font-weight: 600;
+        font-weight:500;
         font-size: 14px
     }
 
@@ -263,7 +263,7 @@
     }
 
     .bundle label {
-        font-weight: 600;
+        font-weight:500;
         font-size: 15px;
         margin: 12px 0
     }
@@ -320,7 +320,15 @@
             padding: 18px
         }
     }
-    </style>
+    
+    b, strong, h2, h3 { font-weight: 500 }
+    nav a { display: inline-flex; align-items: center; min-height: 44px }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px }
+    summary { min-height: 44px; display: flex; align-items: center }
+    .bundle label, .check { min-height: 44px; display: flex; align-items: center }
+    input, select, textarea { min-height: 44px }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+</style>
 </head>
 <body>
     <header>

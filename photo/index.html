@@ -85,13 +85,21 @@
         color: var(--ink);
         line-height: 1.7;
         background: var(--bg);
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
+    }
+
+    a:focus-visible, button:focus-visible, input:focus-visible,
+    select:focus-visible, textarea:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
+    }
+
+    b, strong {
+        font-weight: 600;
     }
 
     h1, h2, h3, .btn, nav a, .tab-btn, .field label {
         font-family: 'Libre Caslon Text', Georgia, serif;
-        letter-spacing: 0.18em;
+        letter-spacing: 0.01em;
     }
 
     input, textarea, select {
@@ -131,7 +139,10 @@
 
     .nav-brand {
         font-size: 1.3rem;
-        font-weight: 700;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
         color: var(--ink);
         text-decoration: none;
         margin-right: auto;
@@ -147,9 +158,11 @@
     .nav-links a {
         color: var(--muted);
         text-decoration: none;
-        font-size: 0.85rem;
-        font-weight: 600;
-        text-transform: none;
+        font-size: 0.95rem;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
     }
 
     .nav-links a:hover {
@@ -159,10 +172,6 @@
     .nav-links .btn {
         padding: 9px 20px;
         font-size: 0.85rem;
-    }
-
-    .nav-links a.btn {
-        text-transform: uppercase;
     }
 
     .nav-links a.btn-primary, .nav-links a.btn-primary:hover {
@@ -176,7 +185,10 @@
     }/* ---------- Buttons ---------- */
 
     .btn {
-        display: inline-block;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
         padding: 13px 28px;
         border-radius: 0;
         text-decoration: none;
@@ -269,7 +281,7 @@
 
     .hero-content h1 {
         font-size: clamp(2rem, 9vw, 5rem);
-        font-weight: 700;
+        font-weight: 500;
         line-height: 1.05;
         margin-bottom: 18px;
         white-space: nowrap;
@@ -286,7 +298,7 @@
 
     .hero-content .sub {
         font-size: 0.95rem;
-        letter-spacing: 0.28em;
+        letter-spacing: 0.01em;
         color: rgba(255, 255, 255, 0.82);
         margin-bottom: 34px;
         text-transform: none;
@@ -323,7 +335,7 @@
         text-align: center;
         color: var(--muted);
         font-size: 0.95rem;
-        letter-spacing: 0.18em;
+        letter-spacing: normal;
         margin-bottom: 36px;
         text-transform: none;
     }
@@ -332,7 +344,7 @@
         text-align: center;
         color: var(--muted);
         font-size: 0.95rem;
-        letter-spacing: 0.06em;
+        letter-spacing: normal;
         margin: -20px auto 36px;
         max-width: 640px;
         text-transform: none;
@@ -362,11 +374,11 @@
         border: none;
         border-bottom: 1px solid transparent;
         padding: 10px 14px;
-        font-size: 0.85rem;
-        font-weight: 600;
+        min-height: 44px;
+        font-size: 0.95rem;
+        font-weight: 500;
         color: var(--muted);
         cursor: pointer;
-        text-transform: uppercase;
     }
 
     .tab-btn:hover {
@@ -455,14 +467,14 @@
         display: block;
         font-size: 0.82rem;
         color: var(--muted);
-        letter-spacing: 0.1em;
+        letter-spacing: normal;
         margin-top: 2px;
         text-transform: none;
     }
 
     .price-note {
         font-size: 0.92rem;
-        letter-spacing: 0.1em;
+        letter-spacing: normal;
         margin-top: 14px;
     }
 
@@ -508,7 +520,7 @@
         font-family: 'Libre Caslon Text', Georgia, serif;
         font-weight: 400;
         font-size: 1.05rem;
-        letter-spacing: 0.1em;
+        letter-spacing: normal;
         color: var(--ink);
     }
 
@@ -517,7 +529,7 @@
         font-weight: 500;
         display: block;
         margin-bottom: 2px;
-        letter-spacing: 0.12em;
+        letter-spacing: normal;
     }/* ---------- Form ---------- */
 
     form {
@@ -542,12 +554,13 @@
     .field label {
         display: block;
         margin-bottom: 7px;
-        font-weight: 600;
-        font-size: 0.8rem;
+        font-weight: 500;
+        font-size: 0.95rem;
     }
 
     .field input, .field select, .field textarea {
         width: 100%;
+        min-height: 48px;
         padding: 12px 13px;
         border: 1px solid var(--ink);
         border-radius: 0;
@@ -564,16 +577,16 @@
     }
 
     .field input:focus, .field select:focus, .field textarea:focus {
-        outline: none;
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
         border-color: var(--ink);
-        box-shadow: 0 0 0 1px var(--ink);
     }
 
     .email-line {
         text-align: center;
         margin-top: 28px;
         font-size: 0.95rem;
-        letter-spacing: 0.14em;
+        letter-spacing: normal;
     }
 
     .email-line a {
@@ -585,7 +598,7 @@
         color: var(--muted);
         font-size: 0.85rem;
         text-align: center;
-        letter-spacing: 0.2em;
+        letter-spacing: normal;
         text-transform: none;
     }
     </style>
@@ -598,7 +611,7 @@
             <div class="nav-links">
                 <a href="#gallery">Gallery</a>
                 <a href="#pricing">Pricing</a>
-                <a href="/nature-prints">Nature Prints</a>
+                <a href="/nature-prints">Nature prints</a>
                 <a class="btn btn-primary" href="#book">Book</a>
             </div>
         </div>
@@ -624,8 +637,8 @@
             <p class="motto">Simplified Elegance</p>
             <p class="sub">Portraits &middot; Family &middot; Engagements &middot; Corporate &middot; Nature &middot; Weddings &middot; Editorial</p>
             <div class="hero-buttons">
-                <a class="btn btn-outline" href="#gallery">View the Work</a>
-                <a class="btn btn-primary" href="#book">Get a Quote</a>
+                <a class="btn btn-outline" href="#gallery">View the work</a>
+                <a class="btn btn-primary" href="#book">Get a quote</a>
             </div>
         </div>
     </header>
@@ -1074,12 +1087,12 @@
                         <input type="tel" id="q-phone" name="Phone">
                     </div>
                     <div class="field">
-                        <label for="q-date">Preferred Date</label>
+                        <label for="q-date">Preferred date</label>
                         <input type="text" id="q-date" name="Preferred date">
                     </div>
                 </div>
                 <div class="field">
-                    <label for="q-type">Session Type</label>
+                    <label for="q-type">Session type</label>
                     <select id="q-type" name="Session Type">
                         <option>Portrait</option>
                         <option>Family</option>
@@ -1091,10 +1104,10 @@
                     </select>
                 </div>
                 <div class="field">
-                    <label for="q-notes">Tell Us More</label>
+                    <label for="q-notes">Tell us more</label>
                     <textarea id="q-notes" name="Tell us more" placeholder="Location, number of people, anything that matters for your session"></textarea>
                 </div>
-                <button class="btn btn-primary" type="submit">Send My Request</button>
+                <button class="btn btn-primary" type="submit">Send my request</button>
             </form>
             <p id="formStatus" role="status" style="display:none;margin-top:12px;"></p>
             <p class="email-line">

@@ -4,30 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
 <title>Karl Cleaning, Residential Cleaning in Washington, DC, Prince George's County, and Montgomery County, MD</title>
 <meta name="description" content="Karl Cleaning, owner-operated residential cleaning in Washington, DC, Prince George's County, and Montgomery County, Maryland. Flat-rate pricing by home size. No hourly clock.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Karl Cleaning, Residential Cleaning in Washington, DC, Prince George's County, and Montgomery County, MD">
-<meta property="og:description" content="Owner-operated residential cleaning in Washington, DC, Prince George's County, and Montgomery County, Maryland. Flat-rate pricing by home size. No hourly clock.">
-<meta property="og:url" content="https://brandonhoffmann.com/karlcleaning">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "HouseCleaning",
-  "name": "Karl Cleaning",
-  "url": "https://brandonhoffmann.com/karlcleaning",
-  "description": "Owner-operated residential cleaning in Washington, DC, Prince George's County, and Montgomery County, Maryland. Flat-rate Standard and Deep Cleans, priced by home size, no hourly rates.",
-  "priceRange": "$195 - $479",
-  "areaServed": [
-    { "@type": "City", "name": "Washington, DC" },
-    { "@type": "AdministrativeArea", "name": "Prince George's County, Maryland" },
-    { "@type": "AdministrativeArea", "name": "Montgomery County, Maryland" },
-    { "@type": "City", "name": "College Park, Maryland" },
-    { "@type": "City", "name": "Berwyn Heights, Maryland" },
-    { "@type": "City", "name": "Greenbelt, Maryland" }
-  ]
-}
-</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
@@ -72,7 +51,7 @@
   }
   .nav-brand {
     font-size: 1.25rem;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.3px;
     color: var(--text);
     text-decoration: none;
@@ -92,7 +71,7 @@
     .nav-links a:not(.btn) { display: none; }
   }
   header.hero { padding: 56px 0 48px; border-bottom: 1px solid var(--line); }
-  header.hero h1 { font-size: 2.4rem; line-height: 1.2; margin-bottom: 12px; font-weight: 700; }
+  header.hero h1 { font-size: 2.4rem; line-height: 1.2; margin-bottom: 12px; font-weight: 500; }
   header.hero .lede { font-size: 1.15rem; color: var(--muted); max-width: 640px; margin-bottom: 8px; }
   .hero-img {
     width: 100%;
@@ -118,7 +97,7 @@
   .btn-primary:hover { background: var(--accent-dark); }
   .btn-outline { border: 2px solid var(--accent); color: var(--accent); background: transparent; }
   section { padding: 48px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 70px; }
-  section h2 { font-size: 1.6rem; margin-bottom: 16px; font-weight: 700; }
+  section h2 { font-size: 1.6rem; margin-bottom: 16px; font-weight: 600; }
   section p { color: var(--muted); margin-bottom: 12px; }
   section a { color: var(--accent); }
   .cards { display: grid; gap: 16px; margin-top: 20px; }
@@ -137,7 +116,7 @@
     display: block;
     margin-bottom: 14px;
   }
-  .card h3 { font-size: 1.15rem; margin-bottom: 8px; font-weight: 700; }
+  .card h3 { font-size: 1.15rem; margin-bottom: 8px; font-weight: 600; }
   .card .best { font-size: 0.95rem; color: var(--muted); margin-bottom: 12px; }
   .card ul { list-style: none; }
   .card ul li { padding: 4px 0 4px 20px; position: relative; font-size: 0.95rem; color: var(--muted); }
@@ -146,11 +125,11 @@
     position: absolute;
     left: 0; top: 4px;
     color: var(--accent);
-    font-weight: 700;
+    font-weight: 600;
   }
   table { width: 100%; border-collapse: collapse; margin: 16px 0 8px; font-size: 0.98rem; }
   th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); }
-  th { font-family: 'Montserrat', 'Inter', sans-serif; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); }
+  th { font-family: 'Montserrat', 'Inter', sans-serif; font-size: 0.9rem; color: var(--muted); }
   td.price, th.price { text-align: right; font-weight: 600; color: var(--text); white-space: nowrap; }
   tr:nth-child(even) td { background: var(--card); }
   .price-note { font-size: 0.95rem; }
@@ -175,7 +154,7 @@
     background: var(--accent);
     color: #fff;
     font-family: 'Montserrat', 'Inter', sans-serif;
-    font-weight: 700;
+    font-weight: 600;
     font-size: 0.9rem;
     text-align: center;
     line-height: 28px;
@@ -207,13 +186,17 @@
   .field input:focus,
   .field select:focus,
   .field textarea:focus {
-    outline: none;
+    outline: 2px solid var(--accent); outline-offset: 2px;
     border-color: var(--accent);
   }
   .faq-item { margin-bottom: 20px; }
-  .faq-item h3 { font-size: 1.05rem; margin-bottom: 4px; font-weight: 700; }
+  .faq-item h3 { font-size: 1.05rem; margin-bottom: 4px; font-weight: 600; }
   .faq-item p { margin-bottom: 0; }
   footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; }
+
+  h1 { font-weight: 500; } h2, h3, strong, b { font-weight: 600; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .nav-brand, .nav-links a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
 </style>
 </head>
 <body>
@@ -224,7 +207,7 @@
     <div class="nav-links">
       <a href="#services">Services</a>
       <a href="#pricing">Pricing</a>
-      <a href="#area">Service Area</a>
+      <a href="#area">Service area</a>
       <a href="#faq">FAQ</a>
       <a class="btn btn-primary" href="#book">Book</a>
     </div>
@@ -236,8 +219,8 @@
     <h1>A clean home, done right.</h1>
     <p class="lede">Residential cleaning in Washington, DC, Prince George's County, and Montgomery County.</p>
     <div class="buttons">
-      <a class="btn btn-primary" href="#book">Get My Price</a>
-      <a class="btn btn-outline" href="#pricing">See Pricing</a>
+      <a class="btn btn-primary" href="#book">Get my price</a>
+      <a class="btn btn-outline" href="#pricing">See pricing</a>
     </div>
     <img class="hero-img" src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1600&q=80" alt="Bright, clean modern living room" loading="lazy">
   </div>
@@ -431,7 +414,7 @@
       </div>
       <input type="hidden" name="business" value="Karl Cleaning">
       <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn btn-primary" type="submit">Send My Request</button>
+      <button class="btn btn-primary" type="submit">Send my request</button>
     </form>
     <p id="formStatus" role="status" style="display:none;margin-top:12px;"></p>
     <p style="margin-top:16px;">Prefer email? <a class="js-email" href="#book">Email us directly</a></p>

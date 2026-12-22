@@ -7,7 +7,7 @@
     <title>Brandon Hoffmann</title>
     <meta name="description" content="Brandon Hoffmann builds products, writes poetry, and makes photographs in the Washington, DC area.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
     * {
         box-sizing: border-box;
@@ -58,9 +58,12 @@
     }
 
     .nav a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
         color: #14532d;
         text-decoration: none;
-        font-weight: 600;
+        font-weight:500;
         font-size:.95rem
     }
 
@@ -72,8 +75,8 @@
 
     .social a {
         display: inline-flex;
-        width: 34px;
-        height: 34px;
+        width: 44px;
+        height: 44px;
         align-items: center;
         justify-content: center;
         border: 1px solid #d8cbb8;
@@ -89,8 +92,6 @@
 
     h2 {
         font-size: .82rem;
-        letter-spacing: .13em;
-        text-transform: uppercase;
         color: #6b6259;
         margin: 34px 0 14px
     }
@@ -134,7 +135,7 @@
 
     .tag {
         color: #14532d;
-        font-weight: 600;
+        font-weight:500;
         font-size: .86rem;
         display: block;
         margin: 5px 0 8px
@@ -196,6 +197,7 @@
 
     input, select, textarea {
         width: 100%;
+        min-height: 44px;
         padding: 9px;
         border: 1px solid #e3d9cb;
         border-radius: 8px;
@@ -208,8 +210,9 @@
         background: #14532d;
         color: #fff;
         border: 0;
-        border-radius: 999px;
+        border-radius: 8px;
         padding: 9px 16px;
+        min-height: 44px;
         font-weight: 600;
         cursor: pointer;
         white-space: nowrap
@@ -272,7 +275,10 @@
             gap: 12px
         }
     }
-    </style>
+    
+    h1, h2, .card b, .panel b { font-weight: 500 }
+    :focus-visible { outline: 2px solid #14532d; outline-offset: 2px }
+</style>
 </head>
 <body>
     <div class="wrap">
@@ -374,7 +380,7 @@
         <h2>Archive</h2>
         <div class="grid grid3 archive">
             <a class="card" href="/dirtydough">
-                <b>Dirty Dough</b>
+                <b>Karl Sweets LLC</b>
                 <span>Franchise cookie shop in Laurel, 2023-2025.</span>
             </a>
             <a class="card" href="/karu">

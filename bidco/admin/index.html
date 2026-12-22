@@ -5,7 +5,7 @@
 main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
 h1{font-family:Georgia,serif;font-size:34px;line-height:1.15;margin:0 0 8px}
 .lede{color:var(--muted);margin:0 0 28px;max-width:34em}
-label{display:block;font-size:13px;font-weight:600;margin:16px 0 4px}
+label{display:block;font-size:13px;font-weight:500;margin:16px 0 4px}
 input,textarea,select{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);background:#fff;font:inherit;color:inherit}
 button{min-height:44px;padding:10px 20px;border:0;background:var(--green);color:var(--green-ink);font:inherit;font-weight:600;cursor:pointer;margin-top:20px}
 button.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
@@ -18,10 +18,12 @@ th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-a
 .hp{position:absolute;left:-9999px}
 main{max-width:980px}
 details{border-bottom:1px solid var(--line);padding:10px 0}
-summary{cursor:pointer;font-weight:600}
+summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center}
 .detail{font-size:14px;color:var(--muted);margin:8px 0 0;white-space:pre-wrap}
 .packet{border:1px solid var(--line);background:#fff;padding:16px;margin:12px 0;white-space:pre-wrap;font-size:14px}
-.packet textarea{width:100%;min-height:120px;margin-top:8px}</style></head><body><main>
+.packet textarea{width:100%;min-height:120px;margin-top:8px}
+h1,h2{font-weight:500}
+</style></head><body><main>
 <h1>Manual RFQ admin</h1><p class="lede">Open requests, quotes, best-deal queue. Admin sign-in required. New here? Create an account below. Data stays hidden until admin access is granted.</p>
 <div class="status" id="status" aria-live="polite">Sign in, or create an account.</div>
 <form id="login"><div class="row"><div><label for="email">Email</label><input id="email" type="email" required autocomplete="email"></div>
@@ -72,7 +74,7 @@ async function load(){
    +line('Savings',x.savings_cents!=null?money(x.savings_cents):'')
    +line('Fee',x.fee_cents!=null?money(x.fee_cents):'')
    +line('Completion notes',x.completion_notes);
-  return `<details><summary>${esc(x.title)} — ${esc(x.buyer_name)}, ${x.quantity} ${esc(x.unit)}, total cost ${money(x.current_landed_total_cents)}, ${esc(LABEL[x.status]||x.status)}</summary>
+  return `<details><summary>${esc(x.title)}, ${esc(x.buyer_name)}, ${x.quantity} ${esc(x.unit)}, total cost ${money(x.current_landed_total_cents)}, ${esc(LABEL[x.status]||x.status)}</summary>
   <p class="detail">${esc(x.buyer_email)}\n${esc(d)}</p>
   ${x.attachment_path?`<button class="secondary" data-file="${esc(x.attachment_path)}">Open file</button>`:''}
   <button class="secondary" data-research="${x.id}">Research packet</button>

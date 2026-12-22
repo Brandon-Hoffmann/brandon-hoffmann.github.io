@@ -28,7 +28,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Zilla+Slab:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600&family=Zilla+Slab:wght@500&display=swap" rel="stylesheet">
 <style>
   :root {
     --accent: #166534;
@@ -49,7 +49,7 @@
     background: #ffffff;
   }
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-  h1, h2, h3 { font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; line-height: 1.2; }
+  h1, h2, h3 { font-family: 'Zilla Slab', Georgia, serif; font-weight:500; line-height: 1.2; }
   h2 { font-size: 2rem; margin-bottom: 12px; }
   h3 { font-size: 1.35rem; margin-bottom: 8px; }
   p { margin-bottom: 16px; }
@@ -70,7 +70,7 @@
     height: 64px;
   }
   nav .brand {
-    font-weight: 800;
+    font-weight:500;
     font-size: 1.4rem;
     color: var(--text);
     text-decoration: none;
@@ -81,7 +81,7 @@
     color: var(--muted);
     text-decoration: none;
     font-size: 1rem;
-    font-weight: 600;
+    font-weight:500;
   }
   nav .links a:hover { color: var(--accent); }
   .btn {
@@ -158,7 +158,7 @@
     margin-top: 12px;
     font-size: 0.95rem;
     color: var(--text);
-    font-weight: 600;
+    font-weight:500;
   }
 
   /* Pricing */
@@ -180,7 +180,7 @@
   }
   .price-card .price {
     font-size: 2.4rem;
-    font-weight: 800;
+    font-weight:500;
     color: var(--accent);
     margin: 8px 0 12px;
   }
@@ -189,7 +189,7 @@
     margin-top: 24px;
     text-align: center;
     font-size: 1.15rem;
-    font-weight: 600;
+    font-weight:500;
   }
 
   /* How it works */
@@ -204,7 +204,7 @@
   }
   .step .num {
     font-size: 2rem;
-    font-weight: 800;
+    font-weight:500;
     color: var(--accent);
     margin-bottom: 8px;
   }
@@ -217,7 +217,7 @@
     font-size: 1.15rem;
   }
   .area-list li { margin-bottom: 8px; }
-  .area-list li::before { content: "\2713  "; color: var(--accent); font-weight: 800; }
+  .area-list li::before { content: "\2713  "; color: var(--accent); font-weight:500; }
 
   /* Form */
   form { margin-top: 24px; }
@@ -232,7 +232,7 @@
   .field { margin-bottom: 16px; }
   .field label {
     display: block;
-    font-weight: 600;
+    font-weight:500;
     margin-bottom: 6px;
   }
   .field input,
@@ -260,6 +260,11 @@
     text-align: center;
     color: var(--muted);
   }
+
+  nav .links a { display: inline-flex; align-items: center; min-height: 44px }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px }
+  .field input, .field select, .field textarea { min-height: 44px }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
 </style>
 </head>
 <body>

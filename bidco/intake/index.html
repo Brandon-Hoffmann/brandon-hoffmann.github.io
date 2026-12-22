@@ -6,7 +6,7 @@
 main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
 h1{font-family:Georgia,serif;font-size:34px;line-height:1.15;margin:0 0 8px}
 .lede{color:var(--muted);margin:0 0 28px;max-width:34em}
-label{display:block;font-size:13px;font-weight:600;margin:16px 0 4px}
+label{display:block;font-size:13px;font-weight:500;margin:16px 0 4px}
 input,textarea,select{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);background:#fff;font:inherit;color:inherit}
 button{min-height:44px;padding:10px 20px;border:0;background:var(--green);color:var(--green-ink);font:inherit;font-weight:600;cursor:pointer;margin-top:20px}
 button.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
@@ -20,7 +20,7 @@ th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-a
 fieldset{border:0;border-top:1px solid var(--line);margin:28px 0 0;padding:4px 0 0}
 legend{font-family:Georgia,serif;font-size:19px;padding-right:12px}
 .hint{color:var(--muted);font-size:13px;margin:2px 0 0}
-.check{display:flex;gap:10px;align-items:center;font-weight:400;font-size:15px;margin-top:12px}
+.check{display:flex;gap:10px;align-items:center;font-weight:400;font-size:15px;margin-top:12px;min-height:44px}
 .check input{width:20px;min-height:20px}
 [hidden]{display:none!important}
 .success{border:1px solid var(--line);background:#fff;padding:28px;margin-top:8px}
@@ -31,6 +31,8 @@ legend{font-family:Georgia,serif;font-size:19px;padding-right:12px}
 .steps li::before{content:counter(step);font-family:Georgia,serif;font-size:20px;color:var(--green);line-height:1.2}
 .steps strong{display:block}
 .steps span{color:var(--muted)}
+
+strong,h1,h2{font-weight:500}
 </style></head><body><main>
 <h1>One item. One quote test.</h1>
 <p class="lede">Share an item you reorder, its specs, quantity, and what you paid with delivery. BidCo looks for a lower quote by hand. The first test is free either way. Only the starred basics are required. The rest saves a second email.</p>

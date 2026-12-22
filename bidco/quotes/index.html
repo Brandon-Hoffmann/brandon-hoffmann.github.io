@@ -9,15 +9,17 @@ h1{font-family:Georgia,serif;font-size:34px;line-height:1.15;margin:0 0 8px}
 .status{margin:16px 0;padding:12px 16px;border:1px solid var(--line);background:#fff}
 .card{border:1px solid var(--line);background:#fff;padding:20px;margin:16px 0}
 .card.best{border-color:var(--green);border-width:2px}
-.seller{font-weight:700}.tag{color:var(--green);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.seller{font-weight:500}.tag{color:var(--green);font-weight:500;font-size:13px;}
 .total{font-family:Georgia,serif;font-size:32px;margin:6px 0;font-variant-numeric:tabular-nums}
 .meta{color:var(--muted);font-size:14px;white-space:pre-wrap}
-.save{font-weight:700;color:var(--green)}
+.save{font-weight:500;color:var(--green)}
 button{min-height:44px;padding:10px 20px;border:0;background:var(--green);color:#fff;font:inherit;font-weight:600;cursor:pointer;margin-top:16px}
 button.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
 :focus-visible{outline:2px solid var(--green);outline-offset:2px}
-label{display:block;font-size:13px;font-weight:600;margin:24px 0 4px}
+label{display:block;font-size:13px;font-weight:500;margin:24px 0 4px}
 textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);background:#fff;font:inherit;color:inherit}
+
+h1{font-weight:500}
 </style></head><body><main>
 <h1>Your quotes</h1>
 <p class="lede" id="lede">Loading your quotes.</p>
@@ -61,7 +63,7 @@ function render(d){
   if(q.quote_expires_at)lines.push('Quote good until '+new Date(q.quote_expires_at).toLocaleDateString());
   return `<section class="card${i===0?' best':''}">
    ${i===0?'<div class="tag">Lowest total</div>':''}
-   <div class="seller">${esc(q.seller)}${q.chosen?' — your pick':''}</div>
+   <div class="seller">${esc(q.seller)}${q.chosen?', your pick':''}</div>
    <div class="total">${money(q.total_cents)}</div>
    ${q.savings_cents!=null?(q.savings_cents>0?`<div class="save">${money(q.savings_cents)} under your last total cost</div>`:`<div class="meta">${money(-q.savings_cents)} over your last total cost</div>`):''}
    <p class="meta">${esc(lines.join('\n'))}</p>

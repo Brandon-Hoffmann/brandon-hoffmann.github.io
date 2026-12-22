@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+    <meta name="robots" content="noindex, nofollow">
     <meta name="color-scheme" content="light dark"/>
     <link rel="icon" href="data:,"/>
     <title>Loomy - Memories to keepsakes | Prototype</title>
@@ -70,11 +71,24 @@
 
     .kicker {
         font-family: system-ui, sans-serif;
-        font-size: 12px;
-        letter-spacing: .14em;
-        text-transform: uppercase;
+        font-size: 13px;
+        letter-spacing: .01em;
         color: var(--accent2);
-        font-weight: 700
+        font-weight: 500
+    }
+
+    h2, h3 {
+        font-weight: 500
+    }
+
+    b, strong {
+        font-weight: 600
+    }
+
+    a:focus-visible, button:focus-visible, input:focus-visible,
+    select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px
     }
 
     h1 {
@@ -179,7 +193,7 @@
         display: block;
         font-family: system-ui, sans-serif;
         font-size: 13px;
-        font-weight: 700;
+        font-weight: 500;
         margin: 16px 0 6px
     }
 
@@ -295,10 +309,10 @@
 
     .btn {
         border: 0;
-        border-radius: 999px;
+        border-radius: 10px;
         padding: 12px 22px;
         font-size: 15px;
-        font-weight: 700;
+        font-weight: 500;
         cursor: pointer;
         min-height: 48px
     }
@@ -358,8 +372,7 @@
     }
 
     .concept[aria-checked="true"] {
-        border-color: var(--accent);
-        box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent)
+        border-color: var(--accent)
     }
 
     .concept .body {
@@ -382,15 +395,13 @@
     .concept .pick {
         margin-top: 10px;
         font-family: system-ui, sans-serif;
-        font-size: 12px;
-        font-weight: 800;
-        letter-spacing: .06em;
-        text-transform: uppercase;
+        font-size: 13px;
+        font-weight: 500;
         color: var(--accent)
     }/* CSS product mockups */
 
     .stage {
-        background: linear-gradient(180deg, var(--surface2), var(--bg));
+        background: var(--surface2);
         padding: 22px 14px;
         display: flex;
         justify-content: center
@@ -523,8 +534,7 @@
 
     .cB .side b {
         font-size: 12px;
-        letter-spacing: .08em;
-        text-transform: uppercase;
+        font-weight: 500;
         font-family: system-ui, sans-serif;
         color: #8a6d1f
     }
@@ -564,9 +574,8 @@
         display: block;
         font-style: normal;
         font-family: system-ui, sans-serif;
-        font-size: 10.5px;
-        letter-spacing: .1em;
-        text-transform: uppercase;
+        font-size: 11px;
+        font-weight: 500;
         color: #e8c96a
     }
 
@@ -632,7 +641,7 @@
     ul.check li::before {
         content: "✓";
         color: var(--accent);
-        font-weight: 900
+        font-weight: 600
     }
 
     .rowbtns {
@@ -650,10 +659,8 @@
     .badge {
         display: inline-block;
         font-family: system-ui, sans-serif;
-        font-size: 11px;
-        font-weight: 800;
-        letter-spacing: .06em;
-        text-transform: uppercase;
+        font-size: 12px;
+        font-weight: 500;
         padding: 4px 10px;
         border-radius: 999px;
         background: var(--surface2);
@@ -755,7 +762,7 @@
         font-size: 14px;
         font-weight: 600;
         padding: 12px 20px;
-        border-radius: 999px;
+        border-radius: 10px;
         box-shadow: var(--shadow);
         opacity: 0;
         pointer-events: none;
@@ -809,7 +816,7 @@
     }
 
     .sheet td:first-child {
-        font-weight: 700;
+        font-weight: 500;
         width: 150px;
         color: var(--muted)
     }
@@ -843,7 +850,7 @@
                 <br/>
                 <em>something you can hold.</em>
             </h1>
-            <p class="lede">Upload a photo, tell its story, pick a keepsake — pillow, tote, or blanket. We generate three design concepts, you approve the proof, and the order goes to a print supplier with a story card included.</p>
+            <p class="lede">Upload a photo, tell its story, pick a keepsake: pillow, tote, or blanket. We generate three design concepts, you approve the proof, and the order goes to a print supplier with a story card included.</p>
             <div class="steps no-print" role="list" aria-label="Progress">
                 <div class="step active" id="st1" role="listitem">
                     <b>1</b>
@@ -908,7 +915,7 @@
 
             <div class="card">
                 <h2>2 · Pick the keepsake</h2>
-                <p class="sub">Founding concierge pricing. Made to order by a print-on-demand supplier, story card in every box. Prototype — no payment is taken.</p>
+                <p class="sub">Founding concierge pricing. Made to order by a print-on-demand supplier, story card in every box. Prototype: no payment is taken.</p>
                 <div class="products" role="radiogroup" aria-label="Product">
                     <button type="button" class="prod" role="radio" aria-checked="true" data-product="Pillow" data-price="79">
                         <span class="ic" aria-hidden="true">
@@ -946,7 +953,7 @@
                 </div>
                 <label class="fl" for="giftNote">Gift note (optional)</label>
                 <input type="text" id="giftNote" placeholder="Printed on the story card"/>
-                <button class="btn btn-primary" id="generateBtn" type="button">Generate 3 concepts →</button>
+                <button class="btn btn-primary" id="generateBtn" type="button">Generate 3 concepts</button>
                 <p class="hint">Concepts are layout mockups rendered live in your browser from your photo and story. The final print file is prepared by hand during the concierge test after you approve a proof.</p>
             </div>
         </section>
@@ -968,7 +975,7 @@
         <!-- STEP 3 PROOF -->
         <section class="card" style="margin-top:18px" aria-label="Proof approval">
             <h2>4 · Approve the proof</h2>
-            <p class="sub">This proof is the layout you are approving — photo placement, story text, and spelling of names. After approval, the supplier's print file is prepared from it by hand during the concierge test.</p>
+            <p class="sub">This proof is the layout you are approving: photo placement, story text, and spelling of names. After approval, the supplier's print file is prepared from it by hand during the concierge test.</p>
             <div id="proofEmpty" class="empty">Select a concept above and your proof appears here.</div>
             <div id="proofArea" style="display:none">
                 <div class="proofwrap">
@@ -1014,7 +1021,7 @@
             <div id="ordersEmpty" class="empty">No orders yet. Approve a proof and place the first founding order.</div>
             <div id="ordersList"></div>
             <div class="rowbtns no-print">
-                <button class="btn btn-secondary" id="exportBtn" type="button">⬇ Export orders CSV</button>
+                <button class="btn btn-secondary" id="exportBtn" type="button">Export orders CSV</button>
                 <button class="btn btn-secondary" id="clearBtn" type="button">Clear all orders</button>
             </div>
         </section>
@@ -1178,7 +1185,7 @@
         {
             id: "A",
             name: "Heritage Frame",
-            desc: "Centered portrait, double border, story set as a caption beneath — the classic family-album look."
+            desc: "Centered portrait, double border, story set as a caption beneath, the classic family-album look."
         },
         {
             id: "B",
@@ -1195,11 +1202,11 @@
         $("generateBtn").addEventListener("click", function() {
             var v = inputs();
             if (!state.photoData) {
-                toast("Add a photo first — it's the heart of the piece.");
+                toast("Add a photo first. It's the heart of the piece.");
                 return;
             }
             if (!v.story) {
-                toast("Add the story — even two sentences makes it an heirloom.");
+                toast("Add the story. Even two sentences makes it an heirloom.");
                 $("story").focus();
                 return;
             }
@@ -1269,11 +1276,11 @@
             $("orderBtn").disabled = !state.approved;
             $("approveBtn").disabled = state.approved;
             $("proofCheck").innerHTML =
-            "<li><span><strong>" + esc(state.product) + "</strong> — " + esc(c.name) + " design, $" + state.price + "</span></li>" +
+            "<li><span><strong>" + esc(state.product) + "</strong>: " + esc(c.name) + " design, $" + state.price + "</span></li>" +
             "<li><span>Occasion: <strong>" + esc(v.occasion) + "</strong> · For: <strong>" + esc(v.recipient) + "</strong></span></li>" +
             "<li><span>Story card text: “" + esc(v.story.slice(0, 140)) + (v.story.length > 140 ? "…" : "") + "”</span></li>" +
             (v.giftNote ? "<li><span>Gift note: “" + esc(v.giftNote) + "”</span></li>" : "") +
-            "<li><span>Photo: " + esc(state.photoName || "uploaded image") + " — check faces are clear and uncropped</span></li>";
+            "<li><span>Photo: " + esc(state.photoName || "uploaded image") + ": check faces are clear and uncropped</span></li>";
         }
 
         $("changeBtn").addEventListener("click", function() {
@@ -1285,7 +1292,7 @@
             }
             state.approved = false;
             renderProof();
-            toast("Change noted: “" + n.slice(0, 60) + "” — we'll revise the proof before printing.");
+            toast("Change noted: “" + n.slice(0, 60) + "”. We'll revise the proof before printing.");
             $("changeNote").value = "";
         });
         $("approveBtn").addEventListener("click", function() {
@@ -1293,7 +1300,7 @@
             renderProof();
             markStep(3, true);
             setActiveStep(4);
-            toast("Proof approved ✓ — ready to place the order.");
+            toast("Proof approved ✓. Ready to place the order.");
         });
 
         /* --- Orders (localStorage) --- */
@@ -1331,7 +1338,7 @@
                 photoName: state.photoName || "uploaded image",
                 story: v.story,
                 giftNote: v.giftNote,
-                status: "Proof approved — awaiting supplier"
+                status: "Proof approved, awaiting supplier"
             };
             orders.unshift(order);
             saveOrders(orders);
@@ -1356,7 +1363,7 @@
             orders.forEach(function(o, idx) {
                 var d = document.createElement("div");
                 d.className = "order";
-                d.innerHTML = '<header><h3>' + esc(o.id) + ' · ' + esc(o.product) + ' — $' + esc(o.price) + '</h3><span class="badge ok">' + esc(o.status) + '</span></header>' +
+                d.innerHTML = '<header><h3>' + esc(o.id) + ' · ' + esc(o.product) + ', $' + esc(o.price) + '</h3><span class="badge ok">' + esc(o.status) + '</span></header>' +
                 '<div class="meta">' + new Date(o.date).toLocaleString() + ' · ' + esc(o.concept) + ' · ' + esc(o.occasion) + ' for <strong>' + esc(o.recipient) + '</strong><br />Buyer: ' + esc(o.buyer) + ' · ' + esc(o.email) + ' · Photo: ' + esc(o.photoName) + '</div>' +
                 (o.story ? '<p class="story">“' + esc(o.story) + '”</p>' : "") +
                 '<div class="rowbtns"><button class="btn btn-warm" type="button" data-handoff="' + idx + '">Supplier handoff sheet</button></div>';
@@ -1374,7 +1381,7 @@
             currentSheetText = "";
         function sheetText(o) {
             return [
-            "LOOMY — SUPPLIER HANDOFF SHEET",
+            "Loomy supplier handoff sheet",
             "Order: " + o.id + "   Date: " + new Date(o.date).toLocaleString(),
             "----------------------------------------",
             "Product:        " + o.product + " ($" + o.price + ")",
@@ -1401,9 +1408,9 @@
                 return;
             currentSheet = o;
             currentSheetText = sheetText(o);
-            $("sheetBody").innerHTML = "<h2>Supplier handoff — " + esc(o.id) + "</h2><p style='color:var(--muted);margin:0'>Send this to the print supplier with the customer's photo file attached.</p>" +
+            $("sheetBody").innerHTML = "<h2>Supplier handoff, " + esc(o.id) + "</h2><p style='color:var(--muted);margin:0'>Send this to the print supplier with the customer's photo file attached.</p>" +
             "<table>" +
-            "<tr><td>Product</td><td>" + esc(o.product) + " — $" + esc(o.price) + "</td></tr>" +
+            "<tr><td>Product</td><td>" + esc(o.product) + ", $" + esc(o.price) + "</td></tr>" +
             "<tr><td>Design</td><td>" + esc(o.concept) + "</td></tr>" +
             "<tr><td>Artwork file</td><td>" + esc(o.photoName) + "</td></tr>" +
             "<tr><td>Occasion</td><td>" + esc(o.occasion) + "</td></tr>" +
@@ -1436,7 +1443,7 @@
                     document.execCommand("copy");
                     done();
                 } catch (e) {
-                    toast("Copy failed — use Download instead.");
+                    toast("Copy failed. Use Download instead.");
                 }
                 document.body.removeChild(ta);
             }
@@ -1478,7 +1485,7 @@
             download(new Blob([csv], {
                 type: "text/csv"
             }), "loomy-orders.csv");
-            toast("CSV exported — " + orders.length + " order(s) ✓");
+            toast("CSV exported, " + orders.length + " order(s) ✓");
         });
         $("clearBtn").addEventListener("click", function() {
             if (!loadOrders().length) {
