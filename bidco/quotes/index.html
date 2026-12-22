@@ -28,7 +28,7 @@ textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--lin
 <textarea id="note" rows="2" maxlength="1000"></textarea>
 <button class="secondary" id="declineBtn">Decline all three</button>
 </div>
-<p class="meta">Questions: reply to the BidCo email, or call Brandon Hoffmann, 202-417-7831. Seller names are shared after you approve, so quotes stay fair.</p>
+<p class="meta">Questions: reply to the BidCo email, or call Brandon Hoffmann, 202-417-7831. Seller names and quote files are shared after you approve, so quotes stay fair.</p>
 <script>
 const $=id=>document.getElementById(id);
 const money=c=>c==null?'':'$'+(c/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -54,7 +54,8 @@ function render(d){
   const lines=[];
   if(q.lead_time_days!=null)lines.push('Lead time: '+q.lead_time_days+' days');
   if(q.delivery_date)lines.push('Delivery date: '+q.delivery_date);
-  if(q.shipping_cents)lines.push('Shipping included in total: '+money(q.shipping_cents));
+  if(q.price_cents!=null)lines.push('Price '+money(q.price_cents)+' + shipping '+money(q.shipping_cents||0)+' + tax '+money(q.tax_cents||0)+' = '+money(q.total_cents));
+  else if(q.shipping_cents)lines.push('Shipping included in total: '+money(q.shipping_cents));
   if(q.substitute_offered)lines.push('Substitute offered, not the exact item');
   if(q.terms)lines.push('Terms: '+q.terms);
   if(q.quote_expires_at)lines.push('Quote good until '+new Date(q.quote_expires_at).toLocaleDateString());
@@ -71,7 +72,9 @@ function render(d){
  document.querySelectorAll('[data-file]').forEach(btn=>btn.onclick=async()=>{
   const {ok,data}=await call({action:'file',quote_id:btn.dataset.file});
   if(ok&&data.url)window.open(data.url,'_blank');
-  else $('status').textContent='Quote file did not open. Refresh and try again, or reply to the BidCo email.';
+  else $('status').textContent=data.error==='file_hidden_until_approval'
+   ?'Quote files open after you approve a quote.'
+   :'Quote file did not open. Refresh and try again, or reply to the BidCo email.';
  });
  document.querySelectorAll('[data-approve]').forEach(btn=>btn.onclick=async()=>{
   if(!confirm('Approve this quote? BidCo will set up the order details with you.'))return;

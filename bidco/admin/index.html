@@ -32,10 +32,12 @@ summary{cursor:pointer;font-weight:600}
 <h2>Requests</h2><div id="requests"></div>
 <h2>Add quote</h2><form id="quote">
 <label for="qreq">Request</label><select id="qreq"></select>
-<div class="row"><div><label for="qseller">Seller</label><input id="qseller" required></div>
-<div><label for="qtotal">Total, dollars</label><input id="qtotal" type="number" min="0" step="0.01" required></div></div>
-<div class="row"><div><label for="qship">Shipping, dollars</label><input id="qship" type="number" min="0" step="0.01" value="0"></div>
-<div><label for="qlead">Lead time, days</label><input id="qlead" type="number" min="0" max="365"></div></div>
+<label for="qseller">Seller</label><input id="qseller" required>
+<div class="row"><div><label for="qprice">Price, dollars. Full price for the quantity.</label><input id="qprice" type="number" min="0" step="0.01" required></div>
+<div><label for="qship">Shipping, dollars</label><input id="qship" type="number" min="0" step="0.01" value="0" required></div></div>
+<div class="row"><div><label for="qtax">Tax, dollars</label><input id="qtax" type="number" min="0" step="0.01" value="0" required></div>
+<div><label for="qtotal">Total cost, dollars. Price + shipping + tax.</label><input id="qtotal" type="number" min="0" step="0.01" readonly aria-readonly="true"></div></div>
+<label for="qlead">Lead time, days</label><input id="qlead" type="number" min="0" max="365">
 <label for="qterms">Terms</label><input id="qterms">
 <label for="qfile">Quote file, optional. PDF or photo, 5 MB max.</label><input id="qfile" type="file" accept="application/pdf,image/png,image/jpeg,image/webp">
 <button>Add quote</button></form>
@@ -75,8 +77,8 @@ async function load(){
  $('qreq').innerHTML=reqs.map(x=>`<option value="${x.id}">${esc(x.title)} (${esc(x.status)})</option>`).join('');
  const openReq=reqs.find(x=>!['closed','rejected','approved'].includes(x.status));
  if(openReq)$('qreq').value=openReq.id;
- $('quotes').innerHTML='<table><tr><th>Seller</th><th>Total</th><th>Lead</th><th></th></tr>'+
-  quotes.map(x=>`<tr><td>${esc(x.seller_name)}${x.attachment_name?'<br>'+esc(x.attachment_name):''}</td><td>${money(x.total_cents)}</td><td>${x.lead_time_days??''}</td><td>${x.attachment_path?`<button class="secondary" data-qfile="${esc(x.attachment_path)}">View quote file</button> `:''}<button class="secondary" data-choose="${x.id}">Choose best deal</button></td></tr>`).join('')+'</table>';
+ $('quotes').innerHTML='<table><tr><th>Seller</th><th>Price + shipping + tax = total</th><th>Lead</th><th></th></tr>'+
+  quotes.map(x=>`<tr><td>${esc(x.seller_name)}${x.attachment_name?'<br>'+esc(x.attachment_name):''}</td><td>${x.price_cents!=null?money(x.price_cents)+' + '+money(x.shipping_cents||0)+' + '+money(x.tax_cents||0)+' = ':''}${money(x.total_cents)}</td><td>${x.lead_time_days??''}</td><td>${x.attachment_path?`<button class="secondary" data-qfile="${esc(x.attachment_path)}">View quote file</button> `:''}<button class="secondary" data-choose="${x.id}">Choose best deal</button></td></tr>`).join('')+'</table>';
  $('queue').innerHTML=(b.data||[]).map(x=>`<div class="status"><b>${esc(x.subject)}</b> to ${esc(x.to_email)}<br>${esc(x.approval_status)} / ${esc(x.send_status)}<pre>${esc(x.body_text)}</pre></div>`).join('')||'<p>Queue empty.</p>';
  document.querySelectorAll('[data-research]').forEach(btn=>btn.onclick=()=>research(btn.dataset.research));
  document.querySelectorAll('[data-link]').forEach(btn=>btn.onclick=()=>quoteLink(btn.dataset.link));
@@ -108,7 +110,7 @@ ${searches.map(x=>'   - '+x).join('\n')}
 2. Pick 5 sellers. Local first, then ones who ship here. Skip ads that hide who they are.
 3. On each seller's OWN website, find their email. If the email is only on a directory site, skip that seller. Never guess an email.
 4. Send each seller the email below. Change only the name. Send one at a time, a few minutes apart.
-5. When a seller replies, log it in Add quote above: seller, total cost, shipping, lead days, terms. If shipping or tax is missing, ask: "What is the full total cost delivered?"
+5. When a seller replies, log it in Add quote above: seller, price, shipping, tax, lead days, terms. The total adds itself up. If shipping or tax is missing, ask: "What is the full total cost delivered?"
 6. Compare total costs only. Cheapest full total wins, not cheapest item price.
 7. Pick the top 3 lowest. Click Make quote link on this request, copy the email draft, send it to the buyer. Nothing sends by itself.
 8. If nobody beats ${last}, tell the buyer plainly. No quote is a fine answer.
@@ -180,8 +182,16 @@ $('login').addEventListener('submit',async e=>{e.preventDefault();
  const {error}=await sb.auth.signInWithPassword({email:$('email').value,password:$('pw').value});
  if(error){$('status').textContent='Sign-in failed: '+error.message;return}
  $('login').hidden=true;$('app').hidden=false;load();});
+const cents=id=>Math.round(Number($(id).value)*100);
+function quoteTotal(){const p=cents('qprice'),sh=cents('qship'),t=cents('qtax');
+ const ok=[p,sh,t].every(v=>Number.isFinite(v)&&v>=0);
+ $('qtotal').value=ok?((p+sh+t)/100).toFixed(2):'';return ok?p+sh+t:null}
+['qprice','qship','qtax'].forEach(id=>$(id).addEventListener('input',quoteTotal));
 $('quote').addEventListener('submit',async e=>{e.preventDefault();const r=reqs.find(x=>x.id===$('qreq').value);
  if(!r){$('status').textContent='Pick a request first.';return}
+ const price=cents('qprice'),ship=cents('qship'),tax=cents('qtax'),total=quoteTotal();
+ if(total==null||price<0||ship<0||tax<0){$('status').textContent='Price, shipping, and tax must be zero or more. Check the numbers.';return}
+ if(ship>total||tax>total){$('status').textContent='Shipping or tax is more than the total. Check the numbers.';return}
  const file=$('qfile').files[0]||null;let path=null;
  if(file){
   if(!['application/pdf','image/png','image/jpeg','image/webp'].includes(file.type)){$('status').textContent='Quote file must be a PDF or photo (PNG, JPEG, WebP).';return}
@@ -192,11 +202,11 @@ $('quote').addEventListener('submit',async e=>{e.preventDefault();const r=reqs.f
   const up=await sb.storage.from('manual-quote-files').upload(path,file,{contentType:file.type});
   if(up.error){$('status').textContent='Quote file upload failed: '+up.error.message;return}}
  const {error}=await sb.from('manual_quotes').insert({request_id:r.id,seller_name:$('qseller').value,quantity:r.quantity,
-  total_cents:Math.round(Number($('qtotal').value)*100),shipping_cents:Math.round(Number($('qship').value)*100),
+  price_cents:price,tax_cents:tax,total_cents:total,shipping_cents:ship,
   lead_time_days:$('qlead').value?Number($('qlead').value):null,terms:$('qterms').value||null,
   attachment_path:path,attachment_name:file?file.name:null,
   attachment_type:file?file.type:null,attachment_size_bytes:file?file.size:null});
  if(error&&path)await sb.storage.from('manual-quote-files').remove([path]);
  $('status').textContent=error?'Quote failed: '+error.message:'Quote added'+(file?' with file.':'.');
- if(!error){e.target.reset();await sb.from('manual_requests').update({status:'quoted'}).eq('id',r.id);load();}});
+ if(!error){e.target.reset();$('qship').value='0';$('qtax').value='0';$('qtotal').value='';await sb.from('manual_requests').update({status:'quoted'}).eq('id',r.id);load();}});
 </script></main></body></html>
