@@ -29,7 +29,7 @@ summary{cursor:pointer;font-weight:600}
 <button>Sign in</button>
 <button type="button" class="secondary" id="signup">Create account</button></form>
 <section id="app" hidden>
-<h2>Requests</h2><div id="requests"></div>
+<h2>Requests</h2><label style="font-weight:400"><input type="checkbox" id="showclosed" style="width:auto;min-height:0"> Show closed (archived)</label><div id="requests"></div>
 <h2>Add quote</h2><form id="quote">
 <label for="qreq">Request</label><select id="qreq"></select>
 <label for="qseller">Seller</label><input id="qseller" required>
@@ -49,37 +49,49 @@ summary{cursor:pointer;font-weight:600}
 const sb=supabase.createClient('https://tumfspclwmftbtevqxjd.supabase.co','sb_publishable_jkjohVV85czLkn30fwhFmQ_YkH6SIgF'), $=id=>document.getElementById(id);
 const money=c=>c==null?'':('$'+(c/100).toFixed(2)), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let reqs=[],quotes=[];
+const FLOW=['new','researching','quotes_sent','approved','ordered','delivered','closed'];
+const LABEL={new:'New',researching:'Researching',quotes_sent:'Quotes sent',approved:'Approved',ordered:'Ordered',delivered:'Delivered',closed:'Closed',quoting:'Researching',quoted:'Researching',best_deal_queued:'Quotes sent',rejected:'Rejected',cancelled:'Cancelled'};
+const NEXT={new:'researching',quoting:'quotes_sent',quoted:'quotes_sent',researching:'quotes_sent',best_deal_queued:'approved',quotes_sent:'approved',approved:'ordered',ordered:'delivered'};
 async function load(){
  const [r,q,b]=await Promise.all([sb.from('manual_requests').select('*').order('created_at',{ascending:false}),
   sb.from('manual_quotes').select('*').order('total_cents'),sb.from('manual_best_deal_queue').select('*').order('created_at',{ascending:false})]);
  if(r.error){$('status').textContent='Load failed: '+r.error.message;return}
  reqs=r.data;quotes=q.data||[];
- $('status').textContent=reqs.length?reqs.length+' request(s).':'No requests visible. Admin row may be missing.';
+ const showClosed=$('showclosed').checked, visible=reqs.filter(x=>showClosed||x.status!=='closed');
+ $('status').textContent=reqs.length?visible.length+' request(s) shown'+(showClosed?'':', closed hidden.'):'No requests visible. Admin row may be missing.';
  const line=(k,v)=>v?k+': '+v+'\n':'';
- $('requests').innerHTML=reqs.map(x=>{
+ $('requests').innerHTML=visible.map(x=>{
   const d=line('Brand/model/SKU',x.brand_model_sku)+line('Specs',x.specs&&x.specs.detail)
    +line('Reorder',x.reorder_frequency)+line('Substitutes',x.substitutes_allowed==null?'':(x.substitutes_allowed?'allowed':'exact only'))
    +line('Certifications',x.certifications)+line('Print/custom',x.print_custom)
    +line('Current supplier',x.current_supplier)+line('Need by',x.deadline)
    +line('Delivery',[x.delivery_location,x.delivery_zip].filter(Boolean).join(' '))
    +line('Access',x.delivery_access&&x.delivery_access.replace(/_/g,' + '))
-   +line('File',x.attachment_name);
-  return `<details><summary>${esc(x.title)} — ${esc(x.buyer_name)}, ${x.quantity} ${esc(x.unit)}, total cost ${money(x.current_landed_total_cents)}, ${esc(x.status)}</summary>
+   +line('File',x.attachment_name)
+   +line('Completed',x.completed_at?new Date(x.completed_at).toLocaleDateString():'')
+   +line('Savings',x.savings_cents!=null?money(x.savings_cents):'')
+   +line('Fee',x.fee_cents!=null?money(x.fee_cents):'')
+   +line('Completion notes',x.completion_notes);
+  return `<details><summary>${esc(x.title)} — ${esc(x.buyer_name)}, ${x.quantity} ${esc(x.unit)}, total cost ${money(x.current_landed_total_cents)}, ${esc(LABEL[x.status]||x.status)}</summary>
   <p class="detail">${esc(x.buyer_email)}\n${esc(d)}</p>
   ${x.attachment_path?`<button class="secondary" data-file="${esc(x.attachment_path)}">Open file</button>`:''}
   <button class="secondary" data-research="${x.id}">Research packet</button>
   <button class="secondary" data-link="${x.id}">Make quote link</button>
-  <div id="panel-${x.id}"></div></details>`}).join('')||'<p>No requests.</p>';
+  ${NEXT[x.status]?`<button class="secondary" data-advance="${x.id}">Move to ${LABEL[NEXT[x.status]]}</button>`:''}
+  ${x.status!=='closed'?`<button data-complete="${x.id}">Mark complete</button>`:''}
+  <div id="panel-${x.id}"></div></details>`}).join('')||'<p>No open requests. Tick Show closed to see archived.</p>';
  document.querySelectorAll('[data-file]').forEach(btn=>btn.onclick=async()=>{
   const {data,error}=await sb.storage.from('manual-attachments').createSignedUrl(btn.dataset.file,600);
   if(error){$('status').textContent='File link failed: '+error.message;return}
   window.open(data.signedUrl,'_blank');});
- $('qreq').innerHTML=reqs.map(x=>`<option value="${x.id}">${esc(x.title)} (${esc(x.status)})</option>`).join('');
- const openReq=reqs.find(x=>!['closed','rejected','approved'].includes(x.status));
+ $('qreq').innerHTML=reqs.filter(x=>x.status!=='closed').map(x=>`<option value="${x.id}">${esc(x.title)} (${esc(LABEL[x.status]||x.status)})</option>`).join('');
+ const openReq=reqs.find(x=>!['closed','rejected','cancelled'].includes(x.status));
  if(openReq)$('qreq').value=openReq.id;
  $('quotes').innerHTML='<table><tr><th>Seller</th><th>Price + shipping + tax = total</th><th>Lead</th><th></th></tr>'+
   quotes.map(x=>`<tr><td>${esc(x.seller_name)}${x.attachment_name?'<br>'+esc(x.attachment_name):''}</td><td>${x.price_cents!=null?money(x.price_cents)+' + '+money(x.shipping_cents||0)+' + '+money(x.tax_cents||0)+' = ':''}${money(x.total_cents)}</td><td>${x.lead_time_days??''}</td><td>${x.attachment_path?`<button class="secondary" data-qfile="${esc(x.attachment_path)}">View quote file</button> `:''}<button class="secondary" data-choose="${x.id}">Choose best deal</button></td></tr>`).join('')+'</table>';
  $('queue').innerHTML=(b.data||[]).map(x=>`<div class="status"><b>${esc(x.subject)}</b> to ${esc(x.to_email)}<br>${esc(x.approval_status)} / ${esc(x.send_status)}<pre>${esc(x.body_text)}</pre></div>`).join('')||'<p>Queue empty.</p>';
+ document.querySelectorAll('[data-advance]').forEach(btn=>btn.onclick=()=>advance(btn.dataset.advance));
+ document.querySelectorAll('[data-complete]').forEach(btn=>btn.onclick=()=>completeForm(btn.dataset.complete));
  document.querySelectorAll('[data-research]').forEach(btn=>btn.onclick=()=>research(btn.dataset.research));
  document.querySelectorAll('[data-link]').forEach(btn=>btn.onclick=()=>quoteLink(btn.dataset.link));
  document.querySelectorAll('[data-choose]').forEach(btn=>btn.onclick=()=>choose(btn.dataset.choose));
@@ -89,6 +101,27 @@ async function load(){
   window.open(data.signedUrl,'_blank');});
 }
 
+async function advance(id){const r=reqs.find(x=>x.id===id),next=NEXT[r.status];if(!next)return;
+ const {error}=await sb.from('manual_requests').update({status:next}).eq('id',id);
+ $('status').textContent=error?'Status failed: '+error.message:'Moved to '+LABEL[next]+'.';
+ if(!error)load();}
+function completeForm(id){const r=reqs.find(x=>x.id===id),panel=$('panel-'+id);
+ const chosen=quotes.filter(q=>q.request_id===id&&q.status==='chosen').sort((a,b)=>a.total_cents-b.total_cents)[0]
+  ||quotes.filter(q=>q.request_id===id).sort((a,b)=>a.total_cents-b.total_cents)[0];
+ const save=r.current_landed_total_cents!=null&&chosen?((r.current_landed_total_cents-chosen.total_cents)/100).toFixed(2):'';
+ panel.innerHTML=`<div class="packet"><b>Mark complete.</b> Archive this request. Nothing is deleted.
+ <label>Savings, dollars</label><input id="csave-${id}" type="number" step="0.01" value="${save}">
+ <label>Fee, dollars</label><input id="cfee-${id}" type="number" min="0" step="0.01" value="0">
+ <label>Notes</label><textarea id="cnotes-${id}" placeholder="Delivered, paid, anything to remember"></textarea>
+ <button id="csavebtn-${id}">Save and close</button></div>`;
+ $('csavebtn-'+id).onclick=async()=>{
+  const fee=Math.round(Number($('cfee-'+id).value)*100);
+  const sav=$('csave-'+id).value===''?null:Math.round(Number($('csave-'+id).value)*100);
+  if(!Number.isFinite(fee)||fee<0||(sav!=null&&!Number.isFinite(sav))){$('status').textContent='Fee must be zero or more. Check the numbers.';return}
+  const {error}=await sb.from('manual_requests').update({status:'closed',savings_cents:sav,fee_cents:fee,
+   completion_notes:$('cnotes-'+id).value||null,completed_at:new Date().toISOString()}).eq('id',id);
+  $('status').textContent=error?'Complete failed: '+error.message:'Marked complete and archived.';
+  if(!error)load();};}
 function packetText(r){
  const item=r.title, spec=(r.specs&&r.specs.detail)||'', zip=r.delivery_zip||'';
  const near=[r.delivery_location,zip].filter(Boolean).join(' ');
@@ -145,6 +178,7 @@ async function quoteLink(id){const r=reqs.find(x=>x.id===id),panel=$('panel-'+id
  const hash=[...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join('');
  const {error}=await sb.from('manual_quote_links').insert({request_id:id,token_hash:hash});
  if(error){panel.innerHTML='<div class="packet">Link failed: '+esc(error.message)+'</div>';return}
+ await sb.from('manual_requests').update({status:'quotes_sent'}).eq('id',id);
  const url='https://brandonhoffmann.com/bidco/quotes/?t='+token;
  const top=mine.slice().sort((a,b)=>a.total_cents-b.total_cents).slice(0,3);
  const draft=`Subject: Your quotes: ${r.title}\n\nHi ${r.buyer_name},\n\nBidCo found ${top.length} quote(s) for ${r.title} (${r.quantity} ${r.unit}). Lowest total cost: ${money(top[0].total_cents)}${r.current_landed_total_cents!=null?', against your last total cost of '+money(r.current_landed_total_cents):''}.\n\nSee all quotes and pick one here:\n${url}\n\nSeller names show after you approve. Reply to this email with questions, or reply no and nothing happens.\n\nBrandon Hoffmann\nBidCo\n202-417-7831`;
@@ -158,7 +192,8 @@ async function choose(qid){const q=quotes.find(x=>x.id===qid),r=reqs.find(x=>x.i
  const {error}=await sb.from('manual_best_deal_queue').insert({request_id:r.id,quote_id:q.id,to_email:r.buyer_email,subject:'Best quote: '+r.title,body_text:body,savings_cents:save});
  $('status').textContent=error?'Queue failed: '+error.message:'Best deal queued. Email draft below, nothing sent.';
  if(!error){await sb.from('manual_quotes').update({status:'chosen'}).eq('id',q.id);
-  await sb.from('manual_requests').update({status:'best_deal_queued'}).eq('id',r.id);load();}}
+  await sb.from('manual_requests').update({status:'quotes_sent'}).eq('id',r.id);load();}}
+$('showclosed').addEventListener('change',load);
 $('signup').addEventListener('click',async()=>{
  const email=$('email').value.trim(),password=$('pw').value;
  if(!email||!password){$('status').textContent='Enter an email and password, then choose Create account.';return}
@@ -208,5 +243,5 @@ $('quote').addEventListener('submit',async e=>{e.preventDefault();const r=reqs.f
   attachment_type:file?file.type:null,attachment_size_bytes:file?file.size:null});
  if(error&&path)await sb.storage.from('manual-quote-files').remove([path]);
  $('status').textContent=error?'Quote failed: '+error.message:'Quote added'+(file?' with file.':'.');
- if(!error){e.target.reset();$('qship').value='0';$('qtax').value='0';$('qtotal').value='';await sb.from('manual_requests').update({status:'quoted'}).eq('id',r.id);load();}});
+ if(!error){e.target.reset();$('qship').value='0';$('qtax').value='0';$('qtotal').value='';await sb.from('manual_requests').update({status:'researching'}).eq('id',r.id);load();}});
 </script></main></body></html>
