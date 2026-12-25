@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>Estate Downsizing, Handled | Brandon Hoffmann</title>
+<title>Help clearing a home | Brandon Hoffmann</title>
 <meta name="description" content="One trusted local person coordinates the whole downsizing job in the DMV. Photo inventory, family decisions, donation, sale, haul, and cleanout for a flat price agreed in writing." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,7 +51,7 @@
   .place{font-size:14px;font-weight:500;color:var(--muted);text-align:right;line-height:1.5}
 
   /* ---------- headline ---------- */
-  .hero{display:grid;grid-template-columns:1.72fr 1fr;gap:40px;padding:36px 0 32px}
+  .hero{padding:36px 0 32px;max-width:42em}
   h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:72px;line-height:.98;letter-spacing:-.005em;margin:0;color:var(--evergreen)}
   h1 em{font-style:italic;font-weight:500;color:var(--brass)}
   .lede{margin:16px 0 0;font-size:18px;line-height:1.55;color:#33413b;max-width:31em}
@@ -76,9 +76,9 @@
   .sec-head .note{font-size:14px;font-weight:500;color:var(--muted);white-space:nowrap}
 
   /* pricing */
-  .tiers{display:grid;grid-template-columns:repeat(3,1fr)}
-  .tier{padding:4px 24px 0 0}
-  .tier + .tier{border-left:1px solid var(--rule);padding-left:24px}
+  .tiers{display:grid;grid-template-columns:repeat(5,1fr)}
+  .tier{padding:4px 20px 0 0}
+  .tier + .tier{border-left:1px solid var(--rule);padding-left:20px}
   .tier h3{margin:0;font-size:17px;font-weight:500;color:var(--ink);line-height:1.4;min-height:48px}
   .price{font-family:"Cormorant Garamond",Georgia,serif;font-size:44px;font-weight:500;color:var(--evergreen);line-height:1;margin:8px 0 6px}
   .price small{font-size:24px;font-weight:500;color:var(--brass);vertical-align:12px;margin-right:1px}
@@ -98,7 +98,7 @@
   .included b{color:var(--evergreen);font-weight:500}
 
   /* process */
-  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:0;padding:0;list-style:none;counter-reset:step}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0;padding:0;list-style:none;counter-reset:step}
   .steps li{padding:0 20px 0 0;position:relative}
   .steps li + li{padding-left:20px;border-left:1px solid var(--rule)}
   .steps .num{font-family:"Cormorant Garamond",Georgia,serif;font-size:32px;font-weight:500;font-style:italic;color:var(--brass);line-height:1;display:block}
@@ -110,6 +110,15 @@
   .bounds h2{font-size:26px;padding-top:2px}
   .bounds p{margin:0;font-size:17px;line-height:1.55;color:var(--muted)}
   .bounds b{color:#3d4a44}
+
+
+  /* optional add-ons */
+  .addons{margin:0;padding:0;list-style:none}
+  .addons li{display:grid;grid-template-columns:1fr auto;gap:8px 32px;padding:20px 0;border-bottom:1px dotted #e2e6e2}
+  .addons h3{margin:0;font-size:17px;font-weight:500;color:var(--evergreen);line-height:1.4}
+  .addons p{margin:4px 0 0;font-size:17px;line-height:1.55;color:#3d4a44;max-width:38em}
+  .addons .cost{font-family:"Cormorant Garamond",Georgia,serif;font-size:28px;font-weight:500;color:var(--evergreen);line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .addons-note{margin:16px 0 0;font-size:16px;line-height:1.55;color:var(--muted)}
 
   /* ---------- footer ---------- */
   footer{margin-top:36px;background:var(--evergreen);color:#fff;padding:28px 32px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:32px}
@@ -151,6 +160,8 @@
     .steps h3{margin:4px 0 6px;font-size:17px}
     .steps p{font-size:16px}
     .bounds{grid-template-columns:1fr;gap:12px}
+    .addons li{grid-template-columns:1fr;gap:4px}
+    .addons .cost{font-size:24px}
     .sec-head .note{display:none}
     footer{grid-template-columns:1fr;gap:20px;padding:24px}.addon{grid-template-columns:1fr;gap:6px}
     .contact{text-align:left}
@@ -161,6 +172,28 @@
   :focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 
   b, strong { font-weight: 500 }
+.book{display:inline-flex;align-items:center;min-height:52px;padding:12px 22px;background:var(--evergreen);color:#fff;text-decoration:none;font-weight:600;border-radius:8px;margin-top:24px}.call{display:inline-flex;align-items:center;min-height:52px;padding:12px 6px;margin-left:12px;font-weight:600}.askbox{background:var(--wash);padding:32px}.askbox form{margin:0!important}@media(max-width:680px){.call{margin-left:0}.askbox{padding:24px 20px}}
+
+/* Top fills the page, balanced on phone and desktop */
+.sheet{width:100%;max-width:1120px;padding:clamp(28px,6vw,64px) clamp(20px,6vw,64px) 64px}
+.hero{max-width:none;width:100%;text-align:center;padding:clamp(28px,6vw,56px) 0 clamp(28px,5vw,44px);display:flex;flex-direction:column;align-items:center}
+.hero h1{font-size:clamp(48px,11vw,84px);max-width:12ch;text-wrap:balance}
+.hero .lede{font-size:clamp(17px,4.5vw,20px);max-width:38em;margin:20px auto 0;text-wrap:balance}
+.hero .book,.hero .call{justify-content:center;text-align:center}
+.hero .book{min-width:min(320px,100%)}
+.promises{grid-template-columns:repeat(3,1fr);text-align:center;width:100%}
+.promises div{padding:18px 12px}
+.promises div + div{border-left:1px solid var(--rule);padding-left:12px}
+@media(max-width:680px){
+  .sheet{padding:24px 20px 40px}
+  .hero{padding:32px 0 28px}
+  .hero h1{font-size:clamp(44px,13vw,56px);line-height:1.02}
+  .hero .book{width:100%;min-height:56px;margin-top:28px}
+  .hero .call{width:100%;margin:4px 0 0;min-height:52px}
+  .promises{grid-template-columns:1fr}
+  .promises div{padding:14px 8px}
+  .promises div + div{border-left:0;border-top:1px solid var(--rule);padding-left:8px}
+}
 </style>
 </head>
 <body>
@@ -170,96 +203,119 @@
     
 
     <div class="hero">
-      <div>
-        <h1>Estate downsizing,<br><em>handled.</em></h1>
-        <p class="lede">One trusted local person runs the whole job: <strong>photo inventory, family decisions, donation, sale, haul, cleanout, deadline met.</strong> You approve every decision by photo, from wherever you are. Flat price, in writing, before work starts.</p>
-      </div>
-      <aside class="forwho">
-        <p class="label">Who this is for</p>
-        <p>Adult children and personal representatives facing a date someone else set.</p>
-        <p>A parent moves to assisted living, downsizes, or has passed, and the home must be empty on time.</p>
-      </aside>
-    </div>
-
+<h1>Need a home cleared? <em>I can help.</em></h1>
+<p class="lede">A parent moved, downsized, or passed away. The home must be empty by a set date. I take photos, help your family choose, and line up the people who donate, sell, haul, and clean.</p>
+<a class="book" href="#ask">Ask me to help</a><a class="call" href="tel:+12024177831">Call 202-417-7831</a>
+</div>
     <div class="promises">
-      <div><b>One point of contact</b></div>
       <div><b>Flat price in writing</b></div>
       <div><b>Decisions by photo</b></div>
       <div><b>Vendors at cost</b></div>
     </div>
 
     <section aria-labelledby="pricing">
-      <div class="sec-head"><h2 id="pricing">Flat pricing</h2><div class="line"></div><div class="note">Agreed before work starts</div></div>
+      <div class="sec-head"><h2 id="pricing">Prices</h2><div class="line"></div><div class="note">Flat price in writing</div></div>
       <div class="tiers">
         <div class="tier">
-          <h3>Decision Day</h3>
+          <h3>First visit</h3>
           <div class="price"><small>$</small>495</div>
-          <p class="scope">Credited toward a full package</p>
-          <p>One visit, up to 3 hours. Photo inventory of every room, keep / sell / donate plan, vendor list, written flat quote. <strong>Credited in full</strong> if you book within 14 days.</p>
+          <p class="scope">Comes off the price if you book</p>
+          <p>I visit for up to 3 hours. I take photos, make a plan, and give you a flat price in writing. Book in 14 days and this $495 comes off the price.</p>
         </div>
         <div class="tier">
-          <h3>Apartment or Condo Clear</h3>
+          <h3>Up to 1,200 sq ft</h3>
           <div class="price"><small>$</small>1,495</div>
-          <p class="scope">Up to 2 bedrooms</p>
-          <p>Sorting coordination, family decisions by photo, donation routing, estate sale partner handoff, haul coordination, final walkthrough photos.</p>
+          <p class="scope">Small home</p>
+          <p>Sorting, family choices by photo, donation, sale help, haul help, and final photos.</p>
         </div>
         <div class="tier">
-          <h3>Full Home Transition</h3>
-          <div class="price"><small>$</small>2,995</div>
-          <p class="scope">3 to 4 bedrooms</p>
-          <p>Everything above for the home, plus multi-day coordination, realtor and attorney updates, and a listing-ready before and after report.</p>
+          <h3>1,201 to 2,500 sq ft</h3>
+          <div class="price"><small>$</small>2,495</div>
+          <p class="scope">Most homes</p>
+          <p>All of the above, plus updates for your realtor or attorney and before and after photos.</p>
+        </div>
+        <div class="tier">
+          <h3>2,501 to 3,500 sq ft</h3>
+          <div class="price"><small>$</small>3,495</div>
+          <p class="scope">Large home</p>
+          <p>All of the above, with more time for more rooms and more choices.</p>
+        </div>
+        <div class="tier">
+          <h3>Over 3,500 sq ft</h3>
+          <div class="price" style="font-size:32px;line-height:1.15">Custom quote</div>
+          <p>I visit, take photos, and give you one flat price in writing before work starts.</p>
         </div>
       </div>
-      <div class="addon">
-        <p><b>Estate Record add-on, $495.</b> Heirlooms and valuables photographed before anything leaves, with family story notes. <b>Haulers, movers, and cleaners are paid by you at cost.</b></p>
-        <p class="terms">50% to book &middot; balance at final walkthrough</p>
-      </div>
-    </section>
+      <div class="addon"><p><strong>Simple terms.</strong> Half to book. Half when the home is done. Movers, haulers, and cleaners are paid by you at cost. No markup. No hidden fees.</p></div>
+</section>
 
     <section aria-labelledby="included">
-      <div class="sec-head"><h2 id="included">What is included</h2><div class="line"></div></div>
+      <div class="sec-head"><h2 id="included">What I do</h2><div class="line"></div></div>
       <ul class="included">
-        <li><b>Photo inventory,</b> room by room, before anything moves</li>
-        <li><b>Donation routing</b> locally, receipts collected</li>
-        <li><b>Decision plan</b> approved in writing, one approver</li>
-        <li><b>Saleable contents</b> to a licensed sale partner</li>
-        <li><b>Sorting and packing</b> coordination on site</li>
-        <li><b>Deadline management</b> with building, realtor, attorney</li>
-        <li><b>Haul and cleanout</b> vendors sequenced to your date</li>
-        <li><b>Final report:</b> photos and receipts file for the estate</li>
+        <li><b>Take photos</b> of each room</li>
+        <li><b>Send donations</b> to local groups</li>
+        <li><b>Help family choose</b> by photo</li>
+        <li><b>Hand sale items</b> to a licensed seller</li>
+        <li><b>Line up sorting</b> and packing</li>
+        <li><b>Watch the deadline</b> for you</li>
+        <li><b>Line up haul</b> and cleanout</li>
+        <li><b>Send final photos</b> and receipts</li>
       </ul>
     </section>
 
     <section aria-labelledby="process">
-      <div class="sec-head"><h2 id="process">How it works</h2><div class="line"></div><div class="note">Five steps, one approver</div></div>
-      <ol class="steps">
-        <li><span class="num">1</span><h3>A 20-minute call</h3><p>Situation, deadline, home size, and who has legal authority.</p></li>
-        <li><span class="num">2</span><h3>Decision Day</h3><p>Photo inventory, decision plan, flat quote in writing.</p></li>
-        <li><span class="num">3</span><h3>Family decides</h3><p>Relatives claim items from the photo set. One approver signs off.</p></li>
-        <li><span class="num">4</span><h3>Clear week</h3><p>Donation, sale partner, hauler, cleaner. Daily photo update.</p></li>
-        <li><span class="num">5</span><h3>Final walkthrough</h3><p>Empty and broom-clean, receipts file, before and after report.</p></li>
-      </ol>
-    </section>
+<div class="sec-head"><h2 id="process">How it works</h2><div class="line"></div></div>
+<ol class="steps">
+<li><span class="num">1</span><h3>We talk</h3><p>One short call. Tell me the home, the date, and who can say yes.</p></li>
+<li><span class="num">2</span><h3>You choose by photo</h3><p>I take photos of each room. Your family picks keep, sell, or donate.</p></li>
+<li><span class="num">3</span><h3>The home gets cleared</h3><p>I line up donation, sale, haul, and clean. You get photo updates and receipts.</p></li>
+</ol></section>
 
-    <div class="bounds">
-      <h2>Plain boundaries</h2>
-      <p>Coordination only: <b>not a mover, auctioneer, appraiser, attorney, or realtor.</b> Registered movers and licensed sale partners are hired by you directly. No valuations for tax or probate. Client property is never bought, and there are no gifts or undisclosed referral fees. Firearms, medications, and hazardous materials are routed to proper channels. <b>Nothing is disposed of without written authorization</b> from the person with legal authority.</p>
-    </div>
+    <div class="bounds"><h2>What I do not do</h2><p>I am not a mover, seller, appraiser, attorney, or realtor. You hire those people direct. I do not buy your things. <b>Nothing is thrown away or given away unless the person with legal rights says yes in writing.</b></p></div>
   </div>
 
 
-    <section aria-labelledby="ask">
-      <div class="sec-head"><h2 id="ask">Ask about a home</h2><div class="line"></div><div class="note">Reply within one business day</div></div>
+
+    <section aria-labelledby="addons">
+      <div class="sec-head"><h2 id="addons">Extra help, if you want it</h2><div class="line"></div></div>
+      <ul class="addons">
+        <li>
+          <div>
+            <h3>Family record</h3>
+            <p>Photos of special items, with your family notes. No appraisal.</p>
+          </div>
+          <div class="cost">$495</div>
+        </li>
+        <li>
+          <div>
+            <h3>Tech setup in the new home</h3>
+            <p>Phone, TV, Wi-Fi, printer, and video calls set up. You type your passwords. No bank access. Later visits $75.</p>
+          </div>
+          <div class="cost">$125</div>
+        </li>
+        <li>
+          <div>
+            <h3>Staying home plan</h3>
+            <p>Photo review and a plain list of fixes. I line up licensed workers. Book a clear in 14 days and this $495 comes off the price.</p>
+          </div>
+          <div class="cost">$495</div>
+        </li>
+      </ul>
+      <p class="addons-note"></p>
+    </section>
+
+    <section class="askbox" id="ask" aria-labelledby="ask">
+      <div class="sec-head"><h2 id="ask">Ask about a home</h2><div class="line"></div><div class="note">I reply in one business day</div></div>
       <form id="askform" style="display:grid;gap:16px;width:min(560px,100%);margin:0 auto">
         <label style="font-size:14px;font-weight:500">Your name<input required name="name" style="display:block;width:100%;margin-top:4px;padding:12px;min-height:44px;border:1px solid var(--rule);font:inherit"></label>
-        <label style="font-size:14px;font-weight:500">Deadline and home size<textarea required name="msg" rows="4" style="display:block;width:100%;margin-top:4px;padding:12px;min-height:44px;border:1px solid var(--rule);font:inherit"></textarea></label>
-        <button type="submit" style="background:var(--evergreen);color:#fff;border:0;padding:12px;min-height:44px;font:inherit;font-weight:600;cursor:pointer">Send by email</button>
+        <label style="font-size:14px;font-weight:500">Date and home size in sq ft<textarea required name="msg" rows="4" style="display:block;width:100%;margin-top:4px;padding:12px;min-height:44px;border:1px solid var(--rule);font:inherit"></textarea></label>
+        <p style="margin:0 0 16px">Tell me the date and home size in sq ft. If I cannot meet your date, I will say so plainly.</p><button type="submit" style="background:var(--evergreen);color:#fff;border:0;padding:12px;min-height:44px;font:inherit;font-weight:600;cursor:pointer">Send by email</button>
       </form>
       <script>document.getElementById('askform').addEventListener('submit',function(e){e.preventDefault();var f=new FormData(e.target);var a=['karlcreativestudios','gmail.com'].join('@');location.href='mailto:'+a+'?subject='+encodeURIComponent('Estate downsizing: '+f.get('name'))+'&body='+encodeURIComponent(f.get('msg'));});</script>
     </section>
   <footer>
-    <p class="cta">Start with a 20-minute call.
-      <span>Tell me the deadline. I will tell you plainly whether I can meet it.</span>
+    <p class="cta">Start with a short call.
+      <span>Tell me the date. I will tell you if I can meet it.</span>
     </p>
     <div class="contact">
       <a class="phone" href="tel:+12024177831">202-417-7831</a>
