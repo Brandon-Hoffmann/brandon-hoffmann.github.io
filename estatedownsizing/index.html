@@ -309,7 +309,7 @@
       <form id="askform" style="display:grid;gap:16px;width:min(560px,100%);margin:0 auto">
         <label style="font-size:14px;font-weight:500">Your name<input required name="name" style="display:block;width:100%;margin-top:4px;padding:12px;min-height:44px;border:1px solid var(--rule);font:inherit"></label>
         <label style="font-size:14px;font-weight:500">Date and home size in sq ft<textarea required name="msg" rows="4" style="display:block;width:100%;margin-top:4px;padding:12px;min-height:44px;border:1px solid var(--rule);font:inherit"></textarea></label>
-        <p style="margin:0 0 16px">Tell me the date and home size in sq ft. If I cannot meet your date, I will say so plainly.</p><button type="submit" style="background:var(--evergreen);color:#fff;border:0;padding:12px;min-height:44px;font:inherit;font-weight:600;cursor:pointer">Send by email</button>
+        <p style="margin:0 0 16px">Tell me the home size and what date you need it completed.</p><button type="submit" style="background:var(--evergreen);color:#fff;border:0;padding:12px;min-height:44px;font:inherit;font-weight:600;cursor:pointer">Send by email</button>
       </form>
       <script>document.getElementById('askform').addEventListener('submit',function(e){e.preventDefault();var f=new FormData(e.target);var a=['karlcreativestudios','gmail.com'].join('@');location.href='mailto:'+a+'?subject='+encodeURIComponent('Estate downsizing: '+f.get('name'))+'&body='+encodeURIComponent(f.get('msg'));});</script>
     </section>
